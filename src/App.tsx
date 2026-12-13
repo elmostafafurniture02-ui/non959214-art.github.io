@@ -749,7 +749,7 @@ function ProductPage({ product }: { product: Product }) {
                 </section>
 
                 {/* المطبخ: جملة المقاسات واللون بقت في وصف المنتج، فمش بنكرّرها تحت الكود */}
-                {product.categoryId !== '720' && <p className="pdp-color-note">يتم تنفيذ اللون حسب رغبة العميل.</p>}
+                {product.categoryId !== '720' && <p className="pdp-color-note">يتم التنفيذ اللون حسب ذوق العميل</p>}
                 {product.priceLabel && <p className="pdp-price pdp-price-range">{product.priceLabel}</p>}
                 {product.priceNote && <p className="pdp-price-note">{product.priceNote}</p>}
 
