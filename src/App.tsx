@@ -625,6 +625,8 @@ function CategoryPage({ cat }: { cat: Category }) {
 
 function ProductPage({ product }: { product: Product }) {
     const [notice, setNotice] = useState('');
+    // لوحة معلومات قصيرة بتفتح من لينكات الفوتر (الخصوصية / الشروط / الاسترجاع)
+    const [infoPanel, setInfoPanel] = useState<'' | 'privacy' | 'terms' | 'returns'>('');
     const { add } = useCart();
     // الموديل ممكن يكون ليه أكتر من صورة (نفس الموديل من زوايا مختلفة): بنعرضهم كمعرض
     const shots = product.photos && product.photos.length > 1 ? product.photos : [product.image];
@@ -776,11 +778,21 @@ function ProductPage({ product }: { product: Product }) {
                 />
 
                 <div className="pdp-links">
-                    <a href="#order">الخصوصية</a>
-                    <a href="#order">الشروط</a>
-                    <a href="#order">الاسترجاع</a>
+                    <button type="button" className="pdp-link-btn" onClick={() => setInfoPanel('privacy')}>الخصوصية</button>
+                    <button type="button" className="pdp-link-btn" onClick={() => setInfoPanel('terms')}>الشروط</button>
+                    <button type="button" className="pdp-link-btn" onClick={() => setInfoPanel('returns')}>الاسترجاع</button>
                     <Link to="/contact">تواصل معنا</Link>
                     </div>
+
+                {infoPanel && (
+                    <div className="pdp-info-backdrop" role="dialog" aria-modal="true" onClick={() => setInfoPanel('')}>
+                        <div className="pdp-info-card" onClick={(e) => e.stopPropagation()}>
+                            <button type="button" className="pdp-info-close" aria-label="إغلاق" onClick={() => setInfoPanel('')}>✕</button>
+                            <h2 className="pdp-info-title">{infoPanel === 'privacy' ? 'الخصوصية' : infoPanel === 'terms' ? 'الشروط' : 'الاسترجاع'}</h2>
+                            <p className="pdp-info-body">{infoPanel === 'privacy' ? 'حقوق النشر محفوظة' : infoPanel === 'terms' ? 'متاح للجميع' : 'بالإتفاق مع الإدارة'}</p>
+                        </div>
+                    </div>
+                )}
             </div>
 
             <div className="pdp-bar">
@@ -1006,7 +1018,6 @@ function ContactPage() {
                 <img className="store-map-img" src={mapImg} alt="موقع المتجر على الخريطة" />
                 <span className="store-map-credit">© OpenStreetMap</span>
             </div>
-            <p className="store-map-note">الموقع على الخريطة بالعنوان، وهيتظبط أكتر لما يوصلنا اللوكيشن بالظبط.</p>
 
             <div className="store-contact-card">
                 <p className="store-contact-label">العنوان</p>
