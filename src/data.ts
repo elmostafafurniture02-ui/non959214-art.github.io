@@ -277,13 +277,13 @@ const defaultCategories: Category[] = [
     { id: '720', name: 'مطبخ', count: 1, image: k03 },
     { id: '721', name: 'سفره', count: 0, image: d03 },
     { id: '722', name: 'نوم', count: 0, image: b02 },
+    { id: '730', name: 'صالون', count: 0, image: '/photos/salon/a57.jpg' },
     { id: '723', name: 'نوم اطفال', count: 0, image: n01 },
     { id: '724', name: 'ركنه', count: 0, image: r01 },
     { id: '725', name: 'انتريه', count: 0, image: a03 },
     { id: '727', name: 'وحدات تخزين', count: 0, image: u01 },
     { id: '728', name: 'مكتب', count: 0, image: m01 },
     { id: '729', name: 'ديكورات خشبية', count: 0, image: '/photos/decor/o01.jpg' },
-    { id: '730', name: 'صالون', count: 0, image: '/photos/salon/a57.jpg' },
 ];
 
 export const categories: Category[] = LIVE && Array.isArray(LIVE.categories) && LIVE.categories.length > 0 ? LIVE.categories : defaultCategories;
