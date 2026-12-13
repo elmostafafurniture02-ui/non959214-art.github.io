@@ -1,6 +1,6 @@
 {
  "origin": "https://elmostafa-furniture.pages.dev",
- "count": 740,
+ "count": 741,
  "models": {
   "MOS100": {
    "code": "MOS100",
@@ -7422,6 +7422,18 @@
    "photos": [],
    "page": "https://elmostafa-furniture.pages.dev/product/mos-1328/",
    "caption": "سرير خشب بني بظهر منجد بيج\nالكود: MOS1328\n\nسرير بخشب بني بظهر منجد بقماش بيج وإطار خشب غامق، وقاعدة خشب مرتفعة على أربع أرجل.\n\nمن مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1328/"
+  },
+  "MOS1329": {
+   "code": "MOS1329",
+   "name": "صالون كلاسيك كريمي بكنبة وكرسيين وإطار خشب منقوش",
+   "categoryId": "730",
+   "short": "كنبة كلاسيك كريمي بمخدات مخططة وإطار خشب منقوش، وكرسيين بنفس الطراز، وترابيزة خشب دائرية.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/salon/a103.jpg",
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/salon/a104.jpg"
+   ],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1329/",
+   "caption": "صالون كلاسيك كريمي بكنبة وكرسيين وإطار خشب منقوش\nالكود: MOS1329\n\nكنبة كلاسيك كريمي بمخدات مخططة وإطار خشب منقوش، وكرسيين بنفس الطراز، وترابيزة خشب دائرية.\n\nصالون من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1329/"
   }
  }
 }
