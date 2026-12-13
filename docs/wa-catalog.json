@@ -1,6 +1,6 @@
 {
  "origin": "https://elmostafa-furniture.pages.dev",
- "count": 684,
+ "count": 685,
  "models": {
   "MOS100": {
    "code": "MOS100",
@@ -6856,6 +6856,19 @@
    "photos": [],
    "page": "https://elmostafa-furniture.pages.dev/product/mos-1274/",
    "caption": "طقم مدخل خشب بمقعد مبطّن ومراية محفورة\nالكود: MOS1274\n\nمقعد خشب مبطّن بقماش كريمي ومسامير، مع مراية كبيرة بإطار خشب محفور وكونسول خشب جانبي.\n\nمقعد خشب مبطّن بقماش كريمي ومسامير، مع مراية كبيرة بإطار خشب محفور وكونسول خشب جانبي. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1274/"
+  },
+  "MOS1275": {
+   "code": "MOS1275",
+   "name": "غرفة أطفال بينك بسرير ودولاب ومكتب بنور",
+   "categoryId": "723",
+   "short": "غرفة أطفال بينك كاملة: سرير بظهر مبطّن على شكل قلب، ودولاب بأبواب سحاب وأرفف مفتوحة، ومكتب بتسريحة بنور وإضاءة.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/kids/n77.jpg",
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/kids/n78.jpg",
+    "https://elmostafa-furniture.pages.dev/photos/kids/n79.jpg"
+   ],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1275/",
+   "caption": "غرفة أطفال بينك بسرير ودولاب ومكتب بنور\nالكود: MOS1275\n\nغرفة أطفال بينك كاملة: سرير بظهر مبطّن على شكل قلب، ودولاب بأبواب سحاب وأرفف مفتوحة، ومكتب بتسريحة بنور وإضاءة.\n\nغرفة نوم اطفال من مجموعة موبيليات المصطفى. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1275/"
   }
  }
 }
