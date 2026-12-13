@@ -149,8 +149,8 @@ body { background: #0d0d0f; }
     display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line);
     border-radius: 22px; overflow: hidden; background: var(--card); color: var(--ink); text-decoration: none;
 }
-.store-offer-media { position: relative; aspect-ratio: 4 / 5; background: #26262a; }
-.store-offer-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.store-offer-media { position: relative; aspect-ratio: 4 / 5; background: var(--card); }
+.store-offer-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .store-offer-flag {
     position: absolute; inset-inline-start: 10px; top: 10px; padding: 4px 10px; border-radius: 999px;
     background: var(--gold-bright); color: #1a1509; font-size: 13px; font-weight: 700;
@@ -167,10 +167,11 @@ body { background: #0d0d0f; }
     .store-offer-media { aspect-ratio: 16 / 10; }
 }
 .store-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
-.store-card-media { position: relative; aspect-ratio: 4 / 3; background: #26262a; overflow: hidden; }
+.store-card-media { position: relative; aspect-ratio: 4 / 3; background: var(--card); overflow: hidden; }
 /* الصورة بتتقفل جوّه الكارت: من غير كده الصورة الطولية بتكبّر الكارت، وكروت الصف الواحد بتطلع بارتفاعات مختلفة */
 .store-card-media > a { position: absolute; inset: 0; display: block; }
-.store-card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* الصورة بتظهر كاملة جوّه الكارت من غير قص: المساحة الفاضية بلون الكارت نفسه فمفيش إطار غريب */
+.store-card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .store-card-video {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; display: block;
