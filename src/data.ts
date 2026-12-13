@@ -310,8 +310,8 @@ export const categoryCoverForDay = (catId: string, day: number, fallback: string
     return pool[((step % pool.length) + pool.length) % pool.length];
 };
 
-// ترتيب الفئات في الصفحة الرئيسية زي ما طلبته: مطبخ، ركنة، انتريه، غرف نوم، غرف اطفال، سفرة، وبعدهم الباقي.
-const homeCategoryOrder = ['720', '724', '725', '722', '723', '721'];
+// ترتيب الفئات في الصفحة الرئيسية زي ما طلبته: مطبخ، ركنة، انتريه، غرف نوم، صالون، غرف اطفال، سفرة، وبعدهم الباقي.
+const homeCategoryOrder = ['720', '724', '725', '722', '730', '723', '721'];
 export const orderedCategories: Category[] = [
     ...homeCategoryOrder.map((id) => categories.find((c) => c.id === id)).filter((c): c is Category => !!c),
     ...categories.filter((c) => !homeCategoryOrder.includes(c.id)),
