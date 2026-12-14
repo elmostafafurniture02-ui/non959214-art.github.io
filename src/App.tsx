@@ -3,7 +3,7 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams
 const logo = '/photos/logo.webp';
 const mapImg = '/photos/map-minya.jpg';
 const phHero = '/photos/hero-living-room.jpg';
-import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, mapDirectionsUrl, money, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- عنوان ووصف وصورة المشاركة ---------- */
@@ -1030,9 +1030,6 @@ function ContactPage() {
                 <p className="store-contact-addr">{store.address}</p>
             </div>
 
-            <a className="store-btn store-btn-gold store-wide-btn" href={mapDirectionsUrl} target="_blank" rel="noreferrer">
-                <IconPin size={18} /> افتح الاتجاهات على جوجل ماب
-            </a>
             <a className="store-wa store-wa-wide" href={store.whatsappLink} target="_blank" rel="noopener noreferrer">
                 <IconWhatsApp size={18} /> للتواصل
             </a>
