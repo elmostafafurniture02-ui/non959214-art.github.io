@@ -254,6 +254,9 @@ const defaultStore = {
     aboutText: 'دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.',
     // العنوان اللي بعته صاحب المصنع. اللوكيشن بالظبط لسه، فبنبحث بالعنوان.
     mapQuery: 'المنطقة الصناعية، المنيا الجديدة، المنيا، مصر',
+    // لينك الورشة على خرايط جوجل اللي بعته (ورشة موبليات المصطفى، المطاهره القبلية، أبيوها، المنيا).
+    // اتأكدنا إنه بيفتح على نفس المكان قبل ما يتحط.
+    mapPlaceUrl: 'https://maps.app.goo.gl/DfcsK3iZh7PDeXZH9',
     url: 'https://files.instinct.com/bxkpejqpxwmt',
     facebookShare: 'https://www.facebook.com/share/19peh5WdTj/',
 };

@@ -546,6 +546,10 @@ body { background: #0d0d0f; }
     padding: 1px 5px; border-radius: 6px;
 }
 .store-map-note { color: var(--ink-2); font-size: 12px; margin-top: 8px; }
+/* لينك «موقعنا على الخريطة»: الخريطة نفسها بقت لينك، وتحتها زرار واضح */
+.store-map-link { display: block; color: inherit; text-decoration: none; }
+.store-map-btn { margin-top: 10px; }
+.store-foot-map { color: var(--gold); font-weight: 600; }
 .store-contact-card { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
 .store-contact-label { color: var(--ink-2); font-size: 11.5px; }
 .store-contact-addr { font-size: 14px; font-weight: 600; margin-top: 2px; }
@@ -759,6 +763,8 @@ body { background: #0d0d0f; }
 }
 .store-codeband-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .store-codeband-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.store-codeband-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.store-codeband-more { font-size: 11.5px; font-weight: 600; color: var(--gold); white-space: nowrap; }
 .store-codeband-sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
 .store-codeband-go { flex: 0 0 auto; color: var(--gold); font-size: 18px; }
 @media (min-width: 768px) {
@@ -773,6 +779,8 @@ body { background: #0d0d0f; }
     .store-codeband-icon { width: 30px; height: 30px; border-radius: 9px; }
     .store-codeband-icon svg { width: 15px; height: 15px; }
     .store-codeband-title { font-size: 13.5px; }
+    .store-codeband-head { gap: 6px; }
+    .store-codeband-more { font-size: 10.5px; }
     .store-codeband-sub { font-size: 11px; line-height: 1.45; }
     .store-codeband-go { font-size: 15px; }
 }

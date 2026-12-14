@@ -173,6 +173,7 @@ function SiteFooter() {
                 <div>
                     <h2 className="store-foot-h">تواصل معنا</h2>
                     <p className="store-foot-addr">{store.address}</p>
+                    <a className="store-foot-link store-foot-map" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
                     <Link className="store-foot-link" to="/contact">صفحة التواصل والموقع</Link>
                     </div>
             </div>
@@ -203,7 +204,6 @@ function CategoryCard({ cat }: { cat: Category }) {
             <img className="store-catrow-img" src={cat.image} alt="" />
             <span className="store-catrow-txt">
                 <span className="store-catrow-name">{cat.name}</span>
-                <span className="store-catrow-count">{`${products.filter((p) => p.categoryId === cat.id).length} منتج`}</span>
             </span>
             <span className="store-catrow-go">دخول</span>
         </Link>
@@ -212,8 +212,6 @@ function CategoryCard({ cat }: { cat: Category }) {
 
 // مربع القسم زي الصورة اللي بعتتها: صورة كبيرة، واللوجو شفاف عليها، والاسم وتحته خط وفوقه سهم.
 function CategoryTile({ cat, image, empty = false }: { cat: Category; image: string; empty?: boolean }) {
-    // عدد الموديلات بيتحسب من المنتجات نفسها وقت العرض، مش رقم مكتوب في الكود، عشان يفضل مظبوط دايمًا
-    const n = products.filter((p) => p.categoryId === cat.id).length;
     return (
         <Link to={`/category/${cat.id}`} className="store-cattile">
             <span className={`store-cattile-media${empty ? ' store-cattile-media-empty' : ''}`}>
@@ -225,7 +223,6 @@ function CategoryTile({ cat, image, empty = false }: { cat: Category; image: str
             <span className="store-cattile-foot">
                 <span className="store-cattile-txt">
                     <span className="store-cattile-name">{cat.name}</span>
-                    {n > 0 && <span className="store-cattile-count">{`${arabicNum(n)} موديل`}</span>}
                 </span>
                 <span className="store-cattile-arrow" aria-hidden="true">←</span>
             </span>
@@ -458,7 +455,10 @@ function Home() {
                 <a className="store-codeband" href="/lookup/">
                     <span className="store-codeband-icon" aria-hidden="true"><IconSearch size={20} /></span>
                     <span className="store-codeband-txt">
-                        <span className="store-codeband-title">بحث بالكود</span>
+                        <span className="store-codeband-head">
+                            <span className="store-codeband-title">بحث بالكود</span>
+                            <span className="store-codeband-more">أكثر من 3000 موديل</span>
+                        </span>
                         <span className="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span>
                     </span>
                     <span className="store-codeband-go" aria-hidden="true">←</span>
@@ -597,7 +597,7 @@ function CategoryPage({ cat }: { cat: Category }) {
                 <Link to="/">الرئيسية</Link><span>‹</span><Link to="/categories">الفئات</Link><span>‹</span><span>{cat.name}</span>
             </nav>
             <h1 className="store-title">{cat.name}</h1>
-            <p className="store-count">{`${arabicNum(items.length)} موديل`}</p>
+            <p className="store-count">أكثر من 2000 تصميم</p>
             <select className="store-select" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="ترتيب">
                 <option value="day">ترتيب اليوم</option>
                 <option value="newest">الأحدث</option>
@@ -1014,10 +1014,16 @@ function ContactPage() {
             <h1 className="store-title">تواصل معنا</h1>
             <p className="store-lead">كلم صاحب المصنع على طول على واتساب، أو تعالى لنا في المعرض.</p>
 
-            <div className="store-map">
-                <img className="store-map-img" src={mapImg} alt="موقع المتجر على الخريطة" />
-                <span className="store-map-credit">© OpenStreetMap</span>
-            </div>
+            <a className="store-map-link" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer" aria-label="موقعنا على الخريطة على جوجل ماب">
+                <div className="store-map">
+                    <img className="store-map-img" src={mapImg} alt="موقع المتجر على الخريطة" />
+                    <span className="store-map-credit">© OpenStreetMap</span>
+                </div>
+            </a>
+
+            <a className="store-btn store-btn-gold store-wide-btn store-map-btn" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer">
+                <IconPin size={18} /> موقعنا على الخريطة
+            </a>
 
             <div className="store-contact-card">
                 <p className="store-contact-label">العنوان</p>
