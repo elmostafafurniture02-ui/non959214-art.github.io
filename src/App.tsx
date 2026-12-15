@@ -78,6 +78,9 @@ const IconBag = ({ size }: { size?: number }) => svg(<><path d="M5 8h14l-1 12H6z
 const IconGame = ({ size }: { size?: number }) => svg(<><path d="M7 8.5h10a4.5 4.5 0 0 1 4.4 5.4l-.6 3a3 3 0 0 1-5.2 1.4l-1-1.1a2 2 0 0 0-3 0l-1 1.1a3 3 0 0 1-5.2-1.4l-.6-3A4.5 4.5 0 0 1 7 8.5z" /><path d="M9 12v2.4M7.8 13.2h2.4" /><circle cx="15.6" cy="12.6" r="0.9" /><circle cx="17.6" cy="14.4" r="0.9" /></>, size);
 const IconDownload = ({ size }: { size?: number }) => svg(<><path d="M12 4v10.4" /><path d="m8.2 10.8 3.8 3.8 3.8-3.8" /><path d="M5.5 19.5h13" /></>, size);
 const IconShare = ({ size }: { size?: number }) => svg(<><path d="M12 3.6v10.8" /><path d="m8.2 7.4 3.8-3.8 3.8 3.8" /><path d="M6.2 12.6v6a1.8 1.8 0 0 0 1.8 1.8h8a1.8 1.8 0 0 0 1.8-1.8v-6" /></>, size);
+const IconTelegram = ({ size }: { size?: number }) => svg(<><path d="M20.6 4.4 3.6 10.9c-.9.4-.9 1.6.1 1.9l3.8 1.2 1.5 4.5c.3.9 1.4 1 1.9.3l2.1-2.5 3.9 2.8c.8.6 1.9.1 2.1-.8l2.4-12.4c.2-1-.8-1.8-1.8-1.5z" /><path d="m7.5 14 9.7-7.1-7.5 7.7" /></>, size);
+const IconX = ({ size }: { size?: number }) => svg(<><path d="M4.6 4.6l14.8 14.8" /><path d="M19.4 4.6 4.6 19.4" /></>, size);
+const IconCopy = ({ size }: { size?: number }) => svg(<><rect x="9.2" y="9.2" width="10.8" height="10.8" rx="2.2" /><path d="M14.8 5.4A1.8 1.8 0 0 0 13.2 4H6.2A2.2 2.2 0 0 0 4 6.2v7c0 .8.4 1.4 1.1 1.7" /></>, size);
 
 const IconFacebook = ({ size = 18 }: { size?: number }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.2-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2H7.5v3h2.7V21z" /></svg>
@@ -331,25 +334,65 @@ function InstallStrip() {
 }
 
 const STORE_URL = 'https://elmostafa-furniture.pages.dev/';
+const STORE_URL_ENC = encodeURIComponent(STORE_URL);
+const SHARE_LINKS = {
+    whatsapp: `https://wa.me/?text=${STORE_URL_ENC}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${STORE_URL_ENC}`,
+    telegram: `https://t.me/share/url?url=${STORE_URL_ENC}`,
+    x: `https://twitter.com/intent/tweet?url=${STORE_URL_ENC}`,
+};
 
-async function shareStore() {
-    const payload = { title: store.name, text: store.tagline, url: STORE_URL };
+function hasNativeShare() {
+    return typeof navigator !== 'undefined' && typeof (navigator as Navigator & { share?: unknown }).share === 'function';
+}
+
+async function nativeShareStore() {
     const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
-    if (typeof nav.share === 'function') {
-        try {
-            await nav.share(payload);
-            return;
-        } catch (err) {
-            // المستخدم قفل نافذة المشاركة بنفسه: منعملش حاجة تانية
-            if ((err as Error)?.name === 'AbortError') return;
-        }
+    if (typeof nav.share !== 'function') return;
+    try {
+        await nav.share({ title: store.name, text: store.tagline, url: STORE_URL });
+    } catch {
+        // المستخدم قفل نافذة المشاركة بنفسه: مفيش حاجة تتعمل
     }
-    window.open(`https://wa.me/?text=${encodeURIComponent(STORE_URL)}`, '_blank', 'noopener,noreferrer');
 }
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
     const { count } = useCart();
     const install = useInstallPrompt();
+    const [shareOpen, setShareOpen] = useState(false);
+    const [copied, setCopied] = useState(false);
+    const shareWrap = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        if (!shareOpen) return;
+        const onDown = (e: MouseEvent) => {
+            if (shareWrap.current && !shareWrap.current.contains(e.target as Node)) setShareOpen(false);
+        };
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShareOpen(false); };
+        document.addEventListener('mousedown', onDown);
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.removeEventListener('mousedown', onDown);
+            document.removeEventListener('keydown', onKey);
+        };
+    }, [shareOpen]);
+
+    const copyStoreLink = async () => {
+        try {
+            await navigator.clipboard.writeText(STORE_URL);
+        } catch {
+            const box = document.createElement('textarea');
+            box.value = STORE_URL;
+            box.style.position = 'fixed';
+            box.style.opacity = '0';
+            document.body.appendChild(box);
+            box.select();
+            try { document.execCommand('copy'); } catch { /* المتصفح رافض */ }
+            box.remove();
+        }
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2200);
+    };
     return (
         <header className="store-top">
             <div className="store-brand-row">
@@ -364,9 +407,36 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                 )}
             </div>
             <div className="store-top-actions">
-                <button type="button" className="store-iconbtn store-sharebtn" onClick={shareStore} aria-label="مشاركة المتجر" title="مشاركة المتجر">
-                    <IconShare size={22} />
-                </button>
+                <div className="store-share" ref={shareWrap}>
+                    <button type="button" className="store-iconbtn store-sharebtn" onClick={() => setShareOpen((v) => !v)}
+                        aria-label="مشاركة المتجر" title="مشاركة المتجر" aria-haspopup="menu" aria-expanded={shareOpen}>
+                        <IconShare size={22} />
+                    </button>
+                    {shareOpen && (
+                        <div className="store-share-menu" role="menu" aria-label="مشاركة المتجر">
+                            {hasNativeShare() && (
+                                <button type="button" role="menuitem" className="store-share-item" onClick={() => { setShareOpen(false); nativeShareStore(); }}>
+                                    <IconShare size={17} /><span>مشاركة من الموبايل</span>
+                                </button>
+                            )}
+                            <a className="store-share-item" role="menuitem" href={SHARE_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => setShareOpen(false)}>
+                                <IconWhatsApp size={17} /><span>واتساب</span>
+                            </a>
+                            <a className="store-share-item" role="menuitem" href={SHARE_LINKS.facebook} target="_blank" rel="noopener noreferrer" onClick={() => setShareOpen(false)}>
+                                <IconFacebook size={17} /><span>فيسبوك</span>
+                            </a>
+                            <a className="store-share-item" role="menuitem" href={SHARE_LINKS.telegram} target="_blank" rel="noopener noreferrer" onClick={() => setShareOpen(false)}>
+                                <IconTelegram size={17} /><span>تيليجرام</span>
+                            </a>
+                            <a className="store-share-item" role="menuitem" href={SHARE_LINKS.x} target="_blank" rel="noopener noreferrer" onClick={() => setShareOpen(false)}>
+                                <IconX size={17} /><span>X</span>
+                            </a>
+                            <button type="button" role="menuitem" className="store-share-item" onClick={copyStoreLink}>
+                                <IconCopy size={17} /><span>{copied ? 'اتنسخ اللينك ✓' : 'نسخ اللينك'}</span>
+                            </button>
+                        </div>
+                    )}
+                </div>
                 <Link className="store-iconbtn store-cartbtn" to="/cart" aria-label={count > 0 ? `السلة، ${count} قطعة` : 'السلة'}>
                     <IconCart size={23} />
                     {count > 0 && <span className="store-cart-count">{count}</span>}

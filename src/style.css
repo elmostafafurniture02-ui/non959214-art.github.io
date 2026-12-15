@@ -113,6 +113,23 @@ body { background: #0d0d0f; }
 .store-sharebtn { color: var(--gold); }
 .store-sharebtn:hover { background: rgba(212, 184, 127, 0.14); }
 .store-sharebtn:active { transform: scale(0.94); }
+/* قائمة المشاركة: absolute جوّه الزرار فمش بتأثر على مقاسات الهيدر */
+.store-share { position: relative; display: inline-flex; }
+.store-share-menu {
+    position: absolute; top: calc(100% + 8px); inset-inline-start: 0; z-index: 45;
+    width: 208px; padding: 6px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    display: flex; flex-direction: column; gap: 2px; text-align: start;
+}
+.store-share-item {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    padding: 9px 10px; border: 0; border-radius: 10px; background: transparent;
+    color: var(--ink); font-family: inherit; font-size: 13.5px; text-align: start;
+    cursor: pointer; white-space: nowrap;
+}
+.store-share-item:hover { background: rgba(212, 184, 127, 0.16); color: var(--gold-bright); }
+.store-share-item svg { flex: 0 0 auto; color: var(--gold); }
 /* على الموبايل الضيق الهيدر بقى فيه تلات أزرار (مشاركة + سلة + قائمة)،
    فبنصغّرهم شوية ونصغّر اسم المتجر عشان ميتقصّش. */
 @media (max-width: 430px) {
