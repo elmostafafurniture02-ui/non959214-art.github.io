@@ -19,7 +19,6 @@ content:
     # الإضافة والتعديل مفتوحين، والحذف مقفول: مفيش حذف لملف المنتجات ولا تغيير اسمه من اللوحة
     operations:
       create: true
-      rename: false
       delete: false
     fields:
       - name: products
@@ -72,15 +71,17 @@ content:
             label: صورة الموديل
             type: image
             required: true
+            description: 'الصورة اللي بتظهر على الكارت. خليها نفس أول صورة من «صور تانية»'
           - name: photos
             label: صور تانية لنفس الموديل
             type: image
             list: true
-            description: 'اختياري — لو الموديل ليه أكتر من صورة. سيبيه فاضي لو صورة واحدة'
+            description: 'كل صور الموديل بالترتيب، وأولها هي نفسها صورة الموديل. سيبيه فاضي لو صورة واحدة'
           - name: short
             label: وصف قصير
             type: text
-            description: 'سطر أو سطرين بيظهروا تحت اسم الموديل'
+            required: true
+            description: 'سطر واحد بيظهر تحت اسم الموديل على الكارت. خليه عن الموبيليا اللي في الصورة بس'
           - name: pdpShort
             label: وصف صفحة الموديل (سطر واحد)
             type: string
@@ -88,6 +89,8 @@ content:
           - name: long
             label: وصف كامل
             type: text
+            default: 'ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتساب.'
+            description: 'بيظهر في «عن المنتج» في صفحة الموديل. لو سيبته فاضي بيتكتب السطر الافتراضي'
           - name: colors
             label: الألوان المتاحة
             type: object
@@ -103,6 +106,24 @@ content:
                 pattern:
                   regex: '^#[0-9a-fA-F]{6}$'
                   message: 'اكتبي كود اللون بالشكل ده: #cbb79a'
+          - name: specs
+            label: المقاسات والمواصفات
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            description: 'اختياري — كل مجموعة بعنوان وبنودها، زي: المقاسات / العرض ١٨٠ سم'
+            fields:
+              - name: title
+                label: العنوان
+                type: string
+                required: true
+              - name: items
+                label: البنود
+                type: string
+                list: true
+                required: true
           - name: clip
             label: فيديو الموديل
             type: string
@@ -122,6 +143,7 @@ content:
           - name: fit
             label: طريقة عرض الصورة
             type: select
+            default: cover
             options:
               values:
                 - value: cover
@@ -131,7 +153,8 @@ content:
           - name: badge
             label: شارة صغيرة
             type: string
-            description: 'اختياري — زي: جديد أو عرض'
+            default: جديد
+            description: 'اختياري — زي: جديد أو عرض. بتظهر على الكارت فوق الصورة'
           - name: priceLabel
             label: السعر
             type: string
