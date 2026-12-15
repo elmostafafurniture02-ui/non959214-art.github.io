@@ -11,6 +11,82 @@ settings:
     merge: true
 
 content:
+  # الفورم السريع: صفحة واحدة فيها ٧ حقول بس، من غير قايمة ٧٨٠ موديل.
+  # اللي بيتكتب هنا بيتنقل لملف المنتجات أوتوماتيك بعد الحفظ (workflow: add-product).
+  - name: quickadd
+    label: إضافة موديل سريع
+    type: file
+    path: docs/inbox/queue.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: products
+        label: الموديلات الجديدة
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{name}'
+        fields:
+          - name: id
+            label: كود الموديل (mos-1369)
+            type: string
+            required: true
+            pattern:
+              regex: '^mos-\d+$'
+              message: 'اكتبي الكود بالشكل ده بالظبط: mos-1369'
+            description: 'كود جديد مش مستخدم قبل كده'
+          - name: name
+            label: اسم الموديل
+            type: string
+            required: true
+            description: 'الاسم اللي هيظهر للعميل، عن الموبيليا اللي في الصورة بس'
+          - name: categoryId
+            label: القسم (اللي الموديل هيظهر فيه)
+            type: select
+            required: true
+            options:
+              values:
+                - value: '720'
+                  label: مطبخ
+                - value: '721'
+                  label: سفره
+                - value: '722'
+                  label: نوم
+                - value: '723'
+                  label: نوم اطفال
+                - value: '724'
+                  label: ركنه
+                - value: '725'
+                  label: انتريه
+                - value: '727'
+                  label: وحدات تخزين
+                - value: '728'
+                  label: مكتب
+                - value: '729'
+                  label: ديكورات خشبية
+                - value: '730'
+                  label: صالون
+          - name: image
+            label: صورة الموديل (اللي على الكارت)
+            type: image
+            required: true
+          - name: photos
+            label: صور تانية لنفس الموديل (اختياري)
+            type: image
+            list: true
+            description: 'أول صورة هنا هي نفسها صورة الموديل. سيبيه فاضي لو صورة واحدة'
+          - name: short
+            label: وصف قصير (سطر تحت الاسم)
+            type: text
+            required: true
+          - name: long
+            label: وصف كامل (بيظهر في «عن المنتج»)
+            type: text
+            default: 'ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتساب.'
+            description: 'لو سيبته فاضي بيتكتب السطر الافتراضي'
   - name: products
     label: المنتجات
     type: file

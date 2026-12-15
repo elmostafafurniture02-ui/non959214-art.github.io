@@ -3,9 +3,13 @@
 // ومن غير 200.html (ده بتاع Surge) وملفات إعداد الاستضافات التانية.
 import fs from 'node:fs';
 import path from 'node:path';
+import { mergeQueue } from './inbox-merge.mjs';
 import { genLookup } from './gen-lookup.mjs';
 import { genStatic } from './gen-static.mjs';
 import { genWaCatalog } from './gen-wa-catalog.mjs';
+
+// الفورم السريع من الموبايل: بنضيف اللي فيه على المنتجات قبل أي توليد
+mergeQueue(process.cwd());
 
 const SRC = 'docs';
 const OUT = 'dist';
