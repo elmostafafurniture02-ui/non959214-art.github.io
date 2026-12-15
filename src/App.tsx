@@ -414,6 +414,23 @@ function CtaBand() {
     );
 }
 
+function QrBand() {
+    return (
+        <section className="store-qr" aria-label="افتح المتجر على الموبايل">
+            <p className="store-qr-line">لو فاتح من اللابتوب… اعمل اسكان من موبايلك</p>
+            <div className="store-qr-row">
+                <svg className="store-qr-arrow" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                    <path d="M13 14c0 24 13 38 31 38" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                    <path d="M36 45.5 53 52 36 58.5Z" fill="currentColor" />
+                </svg>
+                <div className="store-qr-plate">
+                    <img src="/photos/qr-store-home.svg" alt="كود QR لفتح المتجر" width={176} height={176} loading="lazy" />
+                </div>
+            </div>
+        </section>
+    );
+}
+
 function SiteFooter() {
     return (
         <footer className="store-foot">
@@ -803,6 +820,7 @@ function Home() {
                 <p className="store-road-cap">وصّل عربية الأثاث من المعرض لبيتك في ١٠ ثواني</p>
             </section>
             {roadOpen && <RoadGame onClose={() => setRoadOpen(false)} />}
+            <QrBand />
         </Shell>
     );
 }
