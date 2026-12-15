@@ -394,12 +394,16 @@ export function genLookup(root = process.cwd()) {
     );
     // مانيفست المتجر نفسه: صفحة البحث بالكود ليها مانيفستها فوق (اسمها «بحث بالكود»
     // وبتفتح /lookup/)، فالمتجر بياخد مانيفست باسمه بيفتح الرئيسية.
+    // الوصف والصور ده بيخلّوا شيت التثبيت على أندرويد يبان زي التطبيقات الحقيقية،
+    // والاختصار بيفتح «بحث بالكود» على طول من ضغطة طويلة على الأيقونة.
     fs.writeFileSync(
         path.join(root, 'docs/manifest-store.webmanifest'),
         JSON.stringify(
             {
+                id: '/',
                 name: 'موبيليات المصطفى',
                 short_name: 'المصطفى',
+                description: 'موبيليات المصطفى - مطابخ، انتريهات، ركنات، غرف نوم، سفرة، وحدات تخزين ومكاتب. اسأل عن أي موديل على واتساب.',
                 lang: 'ar',
                 dir: 'rtl',
                 start_url: '/',
@@ -407,9 +411,34 @@ export function genLookup(root = process.cwd()) {
                 display: 'standalone',
                 background_color: '#0d0d0f',
                 theme_color: '#0d0d0f',
+                prefer_related_applications: false,
                 icons: [
-                    { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+                    { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
                     { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+                ],
+                screenshots: [
+                    {
+                        src: '/screenshots/home-1080x1920.jpg',
+                        sizes: '1080x1920',
+                        type: 'image/jpeg',
+                        form_factor: 'narrow',
+                        label: 'الرئيسية',
+                    },
+                    {
+                        src: '/screenshots/product-1080x1920.jpg',
+                        sizes: '1080x1920',
+                        type: 'image/jpeg',
+                        form_factor: 'narrow',
+                        label: 'صفحة الموديل',
+                    },
+                ],
+                shortcuts: [
+                    {
+                        name: 'بحث بالكود',
+                        short_name: 'بحث بالكود',
+                        url: '/lookup/',
+                        icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }],
+                    },
                 ],
             },
             null,
