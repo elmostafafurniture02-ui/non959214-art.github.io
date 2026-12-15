@@ -35,8 +35,8 @@ content:
             type: string
             required: true
             pattern:
-              regex: '^mos-\d+$'
-              message: 'اكتبي الكود بالشكل ده بالظبط: mos-1369'
+              regex: '^[Mm][Oo][Ss]-[0-9]+$'
+              message: 'اكتبي الكود بالشكل ده: mos-1369 (حروف mos وبعدها شرطة وأرقام)'
             description: 'كود جديد مش مستخدم قبل كده'
           - name: name
             label: اسم الموديل

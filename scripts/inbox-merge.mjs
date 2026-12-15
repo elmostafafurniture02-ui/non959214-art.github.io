@@ -11,8 +11,8 @@ const ORDER = ['id', 'name', 'categoryId', 'short', 'priceLabel', 'priceShort', 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 export function normalizeProduct(raw) {
-    const id = String(raw.id || '').trim();
-    if (!/^mos-\d+$/i.test(id)) return null;
+    const id = String(raw.id || '').trim().replace(/^mos-/i, 'mos-');
+    if (!/^mos-\d+$/.test(id)) return null;
     if (!raw.name || !raw.categoryId || !raw.image) return null;
     const short = String(raw.short || raw.pdpShort || '').trim();
     const product = {
