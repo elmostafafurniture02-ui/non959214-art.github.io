@@ -4,6 +4,20 @@ import { BrowserRouter } from 'react-router-dom';
 import './fonts.css';
 import './style.css';
 
+// كروم بيبعت beforeinstallprompt مرة واحدة وبدري، غالبًا قبل ما الواجهة تتركّب
+// (الصفحة بتستنى products.json الأول). فبنمسك الحدث هنا على طول ونحتفظ بيه،
+// وزرار التثبيت في الهيدر بيقراه لما يظهر. لو مسكناهوش هنا الحدث بيضيع.
+const installSlot = window as any;
+installSlot.__INSTALL_PROMPT__ = installSlot.__INSTALL_PROMPT__ || null;
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installSlot.__INSTALL_PROMPT__ = e;
+    window.dispatchEvent(new Event('store-install-ready'));
+});
+window.addEventListener('appinstalled', () => {
+    installSlot.__INSTALL_PROMPT__ = null;
+});
+
 // كتالوج المنتجات في ملف واحد جانب الموقع (products.json)، ولوحة التحكم بتعدّله.
 // كل نسخة من الموقع بتقرأ ملفها هي من نفس الدومين اللي فاتح منه، فمفيش نسخة
 // معتمدة على التانية: أي استضافة يتحط عليها المتجر بتشتغل لوحدها.

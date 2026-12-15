@@ -85,10 +85,12 @@ const IconWhatsApp = ({ size = 18 }: { size?: number }) => (
 /* ---------- التثبيت على الشاشة الرئيسية ---------- */
 
 // كروم بيبعت beforeinstallprompt لما المتجر يبقى جاهز للتثبيت، والحدث ده
-// بيتستعمل مرة واحدة بس. الزرار مش بيظهر لو المتجر متثبت خلاص، ولا لو
-// المتصفح مش بيبعت الحدث أصلًا (سفاري على آيفون)، فالهيدر بيفضل زي ما هو.
+// بيتستعمل مرة واحدة بس. الحدث بيوصل بدري فيتمسك في main.tsx، والزرار هنا
+// بيقراه. الزرار مش بيظهر لو المتجر متثبت خلاص، ولا لو المتصفح مش بيبعت
+// الحدث أصلًا (سفاري على آيفون)، فالهيدر بيفضل زي ما هو.
 function useInstallPrompt() {
-    const [deferred, setDeferred] = useState<any>(null);
+    const slot = window as any;
+    const [deferred, setDeferred] = useState<any>(() => slot.__INSTALL_PROMPT__ || null);
     const [installed, setInstalled] = useState(() => {
         if (typeof window === 'undefined') return false;
         const standalone = window.matchMedia?.('(display-mode: standalone)').matches || (navigator as any).standalone === true;
@@ -96,18 +98,16 @@ function useInstallPrompt() {
     });
 
     useEffect(() => {
-        const onBeforeInstall = (e: Event) => {
-            e.preventDefault();
-            setDeferred(e);
-        };
+        const sync = () => setDeferred(slot.__INSTALL_PROMPT__ || null);
         const onInstalled = () => {
             setInstalled(true);
             setDeferred(null);
         };
-        window.addEventListener('beforeinstallprompt', onBeforeInstall);
+        window.addEventListener('store-install-ready', sync);
         window.addEventListener('appinstalled', onInstalled);
+        sync();
         return () => {
-            window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+            window.removeEventListener('store-install-ready', sync);
             window.removeEventListener('appinstalled', onInstalled);
         };
     }, []);
@@ -115,6 +115,7 @@ function useInstallPrompt() {
     const open = async () => {
         const ev = deferred;
         if (!ev) return;
+        slot.__INSTALL_PROMPT__ = null;
         setDeferred(null);
         try {
             await ev.prompt();
