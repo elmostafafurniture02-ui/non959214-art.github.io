@@ -36,7 +36,10 @@ body { background: #0d0d0f; }
     padding: 10px 16px; background: var(--bg);
     position: sticky; top: 0; z-index: 30;
 }
-.store-brand { order: 2; display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+/* صف البراند: اللوجو والاسم، وجنبه زرار التثبيت. الزرار بيقعد على ناحية اليمين
+   في RTL يعني بين اسم المتجر وأيقونة السلة، وجوه نفس ارتفاع الهيدر بالظبط. */
+.store-brand-row { order: 2; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.store-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .store-brand-name {
     font-family: "Cairo", system-ui, sans-serif; font-weight: 700; font-size: 15px;
     letter-spacing: 0.2px; color: var(--ink); white-space: nowrap;
@@ -44,6 +47,15 @@ body { background: #0d0d0f; }
 }
 .store-logo { height: 46px; width: auto; flex: 0 0 auto; }
 .store-top-actions { order: 1; display: inline-flex; align-items: center; gap: 2px; }
+.store-install {
+    order: -1; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; padding: 0; border-radius: 9px;
+    border: 1px solid rgba(212, 184, 127, 0.45); background: rgba(212, 184, 127, 0.1);
+    color: var(--gold); cursor: pointer;
+}
+.store-install:hover { background: rgba(212, 184, 127, 0.18); }
+.store-install:active { transform: scale(0.94); }
 .store-cartbtn { position: relative; }
 .store-cart-count {
     position: absolute; inset-block-start: 2px; inset-inline-end: 0;

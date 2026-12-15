@@ -82,14 +82,67 @@ const IconWhatsApp = ({ size = 18 }: { size?: number }) => (
 
 /* ---------- shell ---------- */
 
+/* ---------- التثبيت على الشاشة الرئيسية ---------- */
+
+// كروم بيبعت beforeinstallprompt لما المتجر يبقى جاهز للتثبيت، والحدث ده
+// بيتستعمل مرة واحدة بس. الزرار مش بيظهر لو المتجر متثبت خلاص، ولا لو
+// المتصفح مش بيبعت الحدث أصلًا (سفاري على آيفون)، فالهيدر بيفضل زي ما هو.
+function useInstallPrompt() {
+    const [deferred, setDeferred] = useState<any>(null);
+    const [installed, setInstalled] = useState(() => {
+        if (typeof window === 'undefined') return false;
+        const standalone = window.matchMedia?.('(display-mode: standalone)').matches || (navigator as any).standalone === true;
+        return !!standalone;
+    });
+
+    useEffect(() => {
+        const onBeforeInstall = (e: Event) => {
+            e.preventDefault();
+            setDeferred(e);
+        };
+        const onInstalled = () => {
+            setInstalled(true);
+            setDeferred(null);
+        };
+        window.addEventListener('beforeinstallprompt', onBeforeInstall);
+        window.addEventListener('appinstalled', onInstalled);
+        return () => {
+            window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+            window.removeEventListener('appinstalled', onInstalled);
+        };
+    }, []);
+
+    const open = async () => {
+        const ev = deferred;
+        if (!ev) return;
+        setDeferred(null);
+        try {
+            await ev.prompt();
+            await ev.userChoice;
+        } catch {
+            /* العميل قفل نافذة التثبيت */
+        }
+    };
+
+    return { ready: !!deferred && !installed, open };
+}
+
 function TopBar({ onMenu }: { onMenu: () => void }) {
     const { count } = useCart();
+    const install = useInstallPrompt();
     return (
         <header className="store-top">
-            <Link className="store-brand" to="/" aria-label={store.name}>
-                <span className="store-brand-name">{store.name}</span>
-                <img className="store-logo" src={logo} alt="" aria-hidden="true" />
-            </Link>
+            <div className="store-brand-row">
+                <Link className="store-brand" to="/" aria-label={store.name}>
+                    <span className="store-brand-name">{store.name}</span>
+                    <img className="store-logo" src={logo} alt="" aria-hidden="true" />
+                </Link>
+                {install.ready && (
+                    <button type="button" className="store-install" onClick={install.open} aria-label="تثبيت المتجر على الشاشة" title="تثبيت المتجر">
+                        <IconDownload size={15} />
+                    </button>
+                )}
+            </div>
             <div className="store-top-actions">
                 <Link className="store-iconbtn store-cartbtn" to="/cart" aria-label={count > 0 ? `السلة، ${count} قطعة` : 'السلة'}>
                     <IconCart size={23} />
