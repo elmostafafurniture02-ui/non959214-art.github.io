@@ -7933,7 +7933,7 @@
   "MOS-1378": {
    "code": "MOS-1378",
    "name": "كرسي بظهر بيضاوي بقماش بوكليه وأذرع خشب",
-   "categoryId": 729,
+   "categoryId": "729",
    "short": "كرسي بظهر بيضاوي منجّد بقماش بوكليه بيج، وأذرع خشب بني منحنية وقعدة مبطّنة.",
    "image": "https://elmostafa-furniture.pages.dev/photos/decor/o84.jpg",
    "photos": [],
@@ -7943,7 +7943,7 @@
   "MOS-1379": {
    "code": "MOS-1379",
    "name": "كرسي مخمل وردي بظهر بكسرات وأرجل سودا",
-   "categoryId": 729,
+   "categoryId": "729",
    "short": "كرسي منجّد بمخمل وردي، بظهر بكسرات طولية وقعدة عريضة، وأرجل معدنية سودا.",
    "image": "https://elmostafa-furniture.pages.dev/photos/decor/o85.jpg",
    "photos": [],
@@ -7953,7 +7953,7 @@
   "MOS-1380": {
    "code": "MOS-1380",
    "name": "كرسي مخمل بيج وردي بأرجل ذهبي",
-   "categoryId": 729,
+   "categoryId": "729",
    "short": "كرسي منجّد بمخمل بلون بيج وردي، بظهر بكسرات وقعدة مبطّنة، وأرجل معدنية ذهبي.",
    "image": "https://elmostafa-furniture.pages.dev/photos/decor/o86.jpg",
    "photos": [],
@@ -7963,7 +7963,7 @@
   "MOS-1381": {
    "code": "MOS-1381",
    "name": "كرسي منجّد كابيتونيه بأرجل خشب داكن",
-   "categoryId": 729,
+   "categoryId": "729",
    "short": "كرسي منجّد بقماش بيج بظهر كابيتونيه وأزرار، وقعدة مبطّنة وأرجل خشب داكنة.",
    "image": "https://elmostafa-furniture.pages.dev/photos/decor/o87.jpg",
    "photos": [],
@@ -7973,7 +7973,7 @@
   "MOS-1382": {
    "code": "MOS-1382",
    "name": "كرسي مخمل رمادي داكن بظهر كابيتونيه",
-   "categoryId": 729,
+   "categoryId": "729",
    "short": "كرسي منجّد بمخمل رمادي داكن، بظهر كابيتونيه عالي وأزرار وقعدة عريضة.",
    "image": "https://elmostafa-furniture.pages.dev/photos/decor/o88.jpg",
    "photos": [],
@@ -7983,7 +7983,7 @@
   "MOS-1383": {
    "code": "MOS-1383",
    "name": "كرسي مخمل أزرق فاتح بظهر كابيتونيه",
-   "categoryId": 729,
+   "categoryId": "729",
    "short": "كرسي منجّد بمخمل أزرق فاتح، بظهر كابيتونيه وأزرار، وأرجل خشب بلون بني فاتح.",
    "image": "https://elmostafa-furniture.pages.dev/photos/decor/o89.jpg",
    "photos": [],
@@ -7993,7 +7993,7 @@
   "MOS-1384": {
    "code": "MOS-1384",
    "name": "كرسي وينج باك كحلي بحواف أزرار نحاس",
-   "categoryId": 729,
+   "categoryId": "729",
    "short": "كرسي وينج باك منجّد بقماش كحلي، بظهر كابيتونيه وحواف بأزرار نحاس، وأرجل خشب داكنة.",
    "image": "https://elmostafa-furniture.pages.dev/photos/decor/o90.jpg",
    "photos": [],
@@ -8003,7 +8003,7 @@
   "MOS-1385": {
    "code": "MOS-1385",
    "name": "طقم كرسيين مخمل تركواز بأرجل ذهبي",
-   "categoryId": 729,
+   "categoryId": "729",
    "short": "طقم كرسيين منجّدين بمخمل تركوازي، بظهر كابيتونيه وحواف مبطّنة، وأرجل بلون ذهبي.",
    "image": "https://elmostafa-furniture.pages.dev/photos/decor/o91.jpg",
    "photos": [],
