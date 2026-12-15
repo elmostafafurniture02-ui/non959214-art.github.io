@@ -17374,6 +17374,28 @@
       "pdpShort": "سرير على شكل أرنب أبيض بوش مبتسم، مع أرفف جانبية وكومودينو أبيض."
     },
     {
+      "id": "mos-1356",
+      "name": "غرفة نوم بسرير بظهر مبطّن ودولاب أبيض MOS1356",
+      "categoryId": "722",
+      "short": "سرير بظهر مبطّن بخطوط طولية، ودولاب أبيض بأبواب سحب.",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": "",
+      "badge": "فيديو",
+      "image": "/photos/bedroom/mos-1356-cover.jpg",
+      "photos": [
+        "/photos/bedroom/mos-1356-cover.jpg"
+      ],
+      "fit": "cover",
+      "colors": [],
+      "long": "غرفة نوم بسرير بظهر مبطّن ودولاب بأبواب سحب. توجد لدينا مقاسات خاصة حسب طلب العميل. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتساب.",
+      "pdpShort": "سرير بظهر مبطّن بخطوط طولية، ودولاب أبيض بأبواب سحب.",
+      "clip": "/photos/clips/mos-1356-silent-edit.mp4",
+      "preview": "/photos/clips/mos-1356-silent-edit.mp4",
+      "videoItem": true,
+      "clipAspect": "9 / 16"
+    },
+    {
       "id": "mos-1357",
       "name": "صالون كلاسيك بكنبة كريمي كابيتونيه MOS1357",
       "categoryId": "730",
