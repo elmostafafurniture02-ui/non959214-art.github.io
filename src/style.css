@@ -56,6 +56,12 @@ body { background: #0d0d0f; }
 }
 .store-install:hover { background: rgba(212, 184, 127, 0.18); }
 .store-install:active { transform: scale(0.94); }
+/* على أضيق الشاشات الزرار بيصغر شوية عشان اسم المتجر ميتقصّش */
+@media (max-width: 374px) {
+    .store-brand-row { gap: 2px; }
+    .store-install { width: 24px; height: 24px; border-radius: 8px; }
+    .store-install svg { width: 13px; height: 13px; }
+}
 .store-cartbtn { position: relative; }
 .store-cart-count {
     position: absolute; inset-block-start: 2px; inset-inline-end: 0;
