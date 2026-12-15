@@ -26,7 +26,9 @@ type LiveData = { products: any[] };
 async function loadLiveData() {
     try {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 2500);
+        // الملف كبر مع كل موديل جديد (بقى حوالي ٨٠٠ كيلو)، و٢.٥ ثانية كانت بتقطع التحميل
+        // على نت بطيء فالصفحة كانت بتقع على بيانات الكود القديمة. ١٥ ثانية أمان.
+        const timer = setTimeout(() => ctrl.abort(), 15000);
         const res = await fetch(`/products.json?v=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
         clearTimeout(timer);
         if (!res.ok) return;

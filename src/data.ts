@@ -306,9 +306,35 @@ const categoryCoverPools: Record<string, string[]> = {
     '730': ['/photos/salon/a57.jpg', '/photos/salon/a20.jpg', '/photos/salon/a58.jpg', '/photos/salon/a22.jpg'],
 };
 
+// البول بتاع كل قسم = أحسن صوره الأول، وبعدها باقي صور موديلات القسم نفسه.
+// كل قسم بياخد من صوره هو بس، فمستحيل نفس الصورة تظهر على كارت قسمين.
+const coverPoolCache: Record<string, string[]> = {};
+
+const coverPoolFor = (catId: string, fallback: string): string[] => {
+    const cached = coverPoolCache[catId];
+    if (cached) return cached;
+    const pool: string[] = [];
+    const seen = new Set<string>();
+    for (const img of categoryCoverPools[catId] || []) {
+        if (!img || seen.has(img)) continue;
+        seen.add(img);
+        pool.push(img);
+    }
+    for (const p of products) {
+        if (p.categoryId !== catId) continue;
+        const img = p.image;
+        if (!img || seen.has(img) || p.fit === 'contain') continue;
+        seen.add(img);
+        pool.push(img);
+    }
+    if (pool.length === 0 && fallback) pool.push(fallback);
+    coverPoolCache[catId] = pool;
+    return pool;
+};
+
 export const categoryCoverForDay = (catId: string, day: number, fallback: string): string => {
-    const pool = categoryCoverPools[catId];
-    if (!pool || pool.length === 0) return fallback;
+    const pool = coverPoolFor(catId, fallback);
+    if (pool.length === 0) return fallback;
     const step = Math.floor(day / 3);
     return pool[((step % pool.length) + pool.length) % pool.length];
 };
