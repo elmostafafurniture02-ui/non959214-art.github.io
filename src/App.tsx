@@ -163,6 +163,14 @@ function InstallStrip() {
     const [steps, setSteps] = useState(false);
     const ios = useRef(isIOSDevice());
 
+    // الإخفاء التلقائي: الشريط بيقعد ٥ ثواني من أول ظهور وبعدين يختفي لوحده
+    // بفيد أوت. الإخفاء ده مش بيتسجل في الجهاز، فبيرجع تاني في أي زيارة جديدة.
+    // علامة ✕ بس هي اللي بتقفله بشكل دائم.
+    const barRef = useRef<HTMLDivElement | null>(null);
+    const autoTimer = useRef<number | null>(null);
+    const [hiding, setHiding] = useState(false);
+    const visible = !hidden && mobile;
+
     const hide = (remember: boolean) => {
         setHidden(true);
         if (remember) {
@@ -195,6 +203,58 @@ function InstallStrip() {
         if (deferred) setSteps(false);
     }, [deferred]);
 
+    // العدّاد بيبدأ من أول ظهور. تغيير حالة الخطوتين مش بيعيد تشغيله،
+    // لأن الشرط إن الـ٥ ثواني تتحسب من أول ظهور للشريط.
+    useEffect(() => {
+        if (!visible || hiding) return;
+        autoTimer.current = window.setTimeout(() => setHiding(true), 5000);
+        return () => {
+            if (autoTimer.current) {
+                window.clearTimeout(autoTimer.current);
+                autoTimer.current = null;
+            }
+        };
+    }, [visible, hiding]);
+
+    // الفيد أوت: بنقيس ارتفاع الشريط الحقيقي وننزّله لصفر مع الشفافية،
+    // عشان اللي تحته يطلع بسلاسة من غير نقلة مفاجئة، وبعدين يتشال من الصفحة.
+    useEffect(() => {
+        const el = barRef.current;
+        if (!el) return;
+        if (!hiding) {
+            el.style.transition = '';
+            el.style.height = '';
+            el.style.opacity = '';
+            el.style.overflow = '';
+            el.style.marginBottom = '';
+            el.style.paddingTop = '';
+            el.style.paddingBottom = '';
+            el.style.borderTopWidth = '';
+            el.style.borderBottomWidth = '';
+            el.style.pointerEvents = '';
+            return;
+        }
+        const h = el.getBoundingClientRect().height;
+        el.style.height = `${h}px`;
+        el.style.overflow = 'hidden';
+        el.style.pointerEvents = 'none';
+        const raf = requestAnimationFrame(() => {
+            el.style.transition = 'height 420ms ease, opacity 420ms ease, margin 420ms ease, padding 420ms ease, border-width 420ms ease';
+            el.style.height = '0px';
+            el.style.opacity = '0';
+            el.style.marginBottom = '0px';
+            el.style.paddingTop = '0px';
+            el.style.paddingBottom = '0px';
+            el.style.borderTopWidth = '0px';
+            el.style.borderBottomWidth = '0px';
+        });
+        const done = window.setTimeout(() => setHidden(true), 460);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.clearTimeout(done);
+        };
+    }, [hiding]);
+
     const onInstall = async () => {
         const ev = deferred;
         if (!ev) {
@@ -213,6 +273,7 @@ function InstallStrip() {
             await ev.prompt();
         } catch {
             // النافذة ما اتفتحتش (حدث قديم أو المتصفح رفض): نرجّع الشريط بالخطوتين.
+            setHiding(false);
             setHidden(false);
             setSteps(true);
             try {
@@ -232,7 +293,7 @@ function InstallStrip() {
     if (hidden || !mobile) return null;
 
     return (
-        <div className="store-installbar" role="region" aria-label="تثبيت المتجر على الموبايل">
+        <div className="store-installbar" role="region" aria-label="تثبيت المتجر على الموبايل" ref={barRef}>
             <div className="store-installbar-main">
                 <span className="store-installbar-ic"><IconDownload size={17} /></span>
                 <span className="store-installbar-txt">ثبّت المتجر على موبايلك</span>
