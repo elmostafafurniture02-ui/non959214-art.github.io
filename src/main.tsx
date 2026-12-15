@@ -43,8 +43,53 @@ async function loadLiveData() {
     }
 }
 
+// ألوان الموقع واللوجو: ملف صغير (theme.json) بيتقرأ قبل ما الواجهة تتركّب،
+// ولوحة التحكم بتعدّله. لو الملف مش موجود أو فيه قيمة غلط، بنكمل بألوان الكود زي ما هي.
+const THEME_VARS: Record<string, string> = {
+    bg: '--bg',
+    card: '--card',
+    ink: '--ink',
+    gold: '--gold',
+    goldBright: '--gold-bright',
+    foot: '--foot',
+};
+const isHex = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v.trim());
+
+function applyTheme(theme: Record<string, unknown>) {
+    const decls: string[] = [];
+    for (const [key, cssVar] of Object.entries(THEME_VARS)) {
+        const value = theme[key];
+        if (isHex(value)) decls.push(`${cssVar}:${value.trim()}`);
+    }
+    if (decls.length === 0) return;
+    let style = document.getElementById('store-theme') as HTMLStyleElement | null;
+    if (!style) {
+        style = document.createElement('style');
+        style.id = 'store-theme';
+        document.head.appendChild(style);
+    }
+    const bodyBg = isHex(theme.bg) ? `body{background:${theme.bg.trim()}}` : '';
+    style.textContent = `.store{${decls.join(';')}}${bodyBg}`;
+}
+
+async function loadTheme() {
+    try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6000);
+        const res = await fetch(`/theme.json?v=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(timer);
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json || typeof json !== 'object' || Array.isArray(json)) return;
+        (globalThis as any).__STORE_THEME__ = json;
+        applyTheme(json as Record<string, unknown>);
+    } catch {
+        /* مفيش theme.json؟ بنكمل بألوان الكود */
+    }
+}
+
 (async () => {
-    await loadLiveData();
+    await Promise.all([loadLiveData(), loadTheme()]);
     const { App } = await import('./App');
     createRoot(document.getElementById('root')!).render(
         <BrowserRouter>

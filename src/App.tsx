@@ -1,6 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-const logo = '/photos/logo.webp';
+const defaultLogo = '/photos/logo.webp';
+// اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
+const logo = (() => {
+    const t = (globalThis as any).__STORE_THEME__;
+    const custom = t && typeof t.logo === 'string' ? t.logo.trim() : '';
+    return custom || defaultLogo;
+})();
 const mapImg = '/photos/map-minya.jpg';
 const phHero = '/photos/hero-living-room.jpg';
 import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';

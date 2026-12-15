@@ -241,3 +241,60 @@ content:
           - name: priceNote
             label: ملاحظة السعر (سيبه فاضي)
             type: string
+  # المظهر: ألوان الموقع واللوجو. بيتحفظ في docs/theme.json والموقع بيقراه أول ما يفتح.
+  # القيم اللي تحت هي نفس ألوان الموقع الحالية بالظبط — لو مسحتِ قيمة، الموقع بيرجع للون الأصلي.
+  - name: theme
+    label: المظهر
+    type: file
+    path: docs/theme.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: logo
+        label: لوجو الموقع
+        type: image
+        description: 'اللوجو اللي بيظهر في الهيدر والفوتر. مقاس أفقي (PNG أو WebP بخلفية شفافة)'
+      - name: bg
+        label: لون خلفية الموقع
+        type: string
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'اكتبي كود اللون بالشكل ده: #0d0d0f'
+        description: 'اللون الغامق اللي ورا كل حاجة. الافتراضي #0d0d0f'
+      - name: card
+        label: لون الكروت
+        type: string
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'اكتبي كود اللون بالشكل ده: #1c1c1e'
+        description: 'لون كروت الموديلات والصناديق. الافتراضي #1c1c1e'
+      - name: ink
+        label: لون النص
+        type: string
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'اكتبي كود اللون بالشكل ده: #ececee'
+        description: 'لون الكلام الأساسي. الافتراضي #ececee (أبيض مائل للرمادي)'
+      - name: gold
+        label: لون الأكسنت الذهبي
+        type: string
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'اكتبي كود اللون بالشكل ده: #d4b87f'
+        description: 'الذهبي بتاع العناوين والأزرار والإطارات. الافتراضي #d4b87f'
+      - name: goldBright
+        label: الذهبي الفاتح (اللمعة)
+        type: string
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'اكتبي كود اللون بالشكل ده: #f5d34a'
+        description: 'اللمعة الفاتحة في التدرّجات والهوفر. الافتراضي #f5d34a'
+      - name: foot
+        label: لون الفوتر
+        type: string
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'اكتبي كود اللون بالشكل ده: #10131f'
+        description: 'خلفية آخر الصفحة. الافتراضي #10131f'
