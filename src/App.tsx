@@ -128,6 +128,124 @@ function useInstallPrompt() {
     return { ready: !!deferred && !installed, open };
 }
 
+/* ---------- شريط التثبيت ---------- */
+
+// الزرار الصغير اللي في الهيدر مش كفاية لوحده: كروم مش بيبعت
+// beforeinstallprompt غير لما العميل يفضل شوية على الصفحة ويكون دوس فيها،
+// فأول زيارة الزرار مش بيظهر خالص والعميل بيتلخبط. الشريط ده بيبان فورًا
+// تحت الهيدر على الموبايل، وفيه زرار واحد. لو نافذة التثبيت جاهزة بيفتحها،
+// ولو مش جاهزة بيعرض خطوتين على المتصفح نفسه بدل ما الزرار يفضل ساكت.
+// الإغلاق بيتحفظ في الجهاز، فمش بيرجع تاني لنفس العميل.
+const INSTALL_HIDE_KEY = 'store-install-hidden';
+
+function isStandaloneApp() {
+    if (typeof window === 'undefined') return false;
+    return !!window.matchMedia?.('(display-mode: standalone)').matches || (navigator as any).standalone === true;
+}
+
+function isIOSDevice() {
+    const ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && (navigator as any).maxTouchPoints > 1);
+}
+
+function InstallStrip() {
+    const slot = window as any;
+    const [deferred, setDeferred] = useState<any>(() => slot.__INSTALL_PROMPT__ || null);
+    const [hidden, setHidden] = useState(() => {
+        if (isStandaloneApp()) return true;
+        try {
+            return localStorage.getItem(INSTALL_HIDE_KEY) === '1';
+        } catch {
+            return false;
+        }
+    });
+    const [mobile, setMobile] = useState(() => window.matchMedia?.('(max-width: 900px)').matches ?? true);
+    const [steps, setSteps] = useState(false);
+    const ios = useRef(isIOSDevice());
+
+    const hide = (remember: boolean) => {
+        setHidden(true);
+        if (remember) {
+            try {
+                localStorage.setItem(INSTALL_HIDE_KEY, '1');
+            } catch {
+                /* التخزين ممكن يكون مقفول في المتصفح */
+            }
+        }
+    };
+
+    useEffect(() => {
+        const sync = () => setDeferred(slot.__INSTALL_PROMPT__ || null);
+        const onInstalled = () => hide(true);
+        const mq = window.matchMedia?.('(max-width: 900px)');
+        const onResize = () => setMobile(!!mq?.matches);
+        window.addEventListener('store-install-ready', sync);
+        window.addEventListener('appinstalled', onInstalled);
+        mq?.addEventListener?.('change', onResize);
+        sync();
+        return () => {
+            window.removeEventListener('store-install-ready', sync);
+            window.removeEventListener('appinstalled', onInstalled);
+            mq?.removeEventListener?.('change', onResize);
+        };
+    }, []);
+
+    // لو النافذة وصلت والشريط لسه مفتوح، بنرجع للزرار المباشر ونشيل الخطوتين.
+    useEffect(() => {
+        if (deferred) setSteps(false);
+    }, [deferred]);
+
+    const onInstall = async () => {
+        const ev = deferred;
+        if (!ev) {
+            setSteps(true);
+            return;
+        }
+        slot.__INSTALL_PROMPT__ = null;
+        setDeferred(null);
+        try {
+            await ev.prompt();
+            await ev.userChoice;
+        } catch {
+            /* العميل قفل نافذة التثبيت */
+        }
+        // العميل شاف نافذة التثبيت الحقيقية، فالشريط مبقاش له لازمة.
+        hide(true);
+    };
+
+    if (hidden || !mobile) return null;
+
+    return (
+        <div className="store-installbar" role="region" aria-label="تثبيت المتجر على الموبايل">
+            <div className="store-installbar-main">
+                <span className="store-installbar-ic"><IconDownload size={17} /></span>
+                <span className="store-installbar-txt">ثبّت المتجر على موبايلك</span>
+                {!steps && (
+                    <button type="button" className="store-installbar-btn" onClick={onInstall}>تثبيت</button>
+                )}
+                <button type="button" className="store-installbar-x" onClick={() => hide(true)} aria-label="إغلاق شريط التثبيت">
+                    <IconClose size={16} />
+                </button>
+            </div>
+            {steps && (
+                <ol className="store-installbar-steps">
+                    {ios.current ? (
+                        <>
+                            <li>دوس على زرار المشاركة تحت في سفاري</li>
+                            <li>اختار «إضافة إلى الشاشة الرئيسية»</li>
+                        </>
+                    ) : (
+                        <>
+                            <li>دوس على النقط التلاتة فوق على اليمين</li>
+                            <li>اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</li>
+                        </>
+                    )}
+                </ol>
+            )}
+        </div>
+    );
+}
+
 function TopBar({ onMenu }: { onMenu: () => void }) {
     const { count } = useCart();
     const install = useInstallPrompt();
@@ -245,6 +363,7 @@ function Shell({ children, tabbar = true }: { children: React.ReactNode; tabbar?
     return (
         <div className="store-page">
             <TopBar onMenu={() => setMenu(true)} />
+            <InstallStrip />
             {menu && <MenuDrawer onClose={() => setMenu(false)} />}
             <main>{children}</main>
             <CtaBand />
