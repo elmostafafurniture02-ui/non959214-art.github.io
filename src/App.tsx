@@ -203,14 +203,27 @@ function InstallStrip() {
         }
         slot.__INSTALL_PROMPT__ = null;
         setDeferred(null);
+        // الشريط بيختفي مع فتح نافذة التثبيت على طول، من غير ما نستنى العميل
+        // يختار، عشان ما يفضلش واقف ورا النافذة وهو مش عارف يعمل إيه.
+        hide(true);
         try {
             await ev.prompt();
+        } catch {
+            // النافذة ما اتفتحتش (حدث قديم أو المتصفح رفض): نرجّع الشريط بالخطوتين.
+            setHidden(false);
+            setSteps(true);
+            try {
+                localStorage.removeItem(INSTALL_HIDE_KEY);
+            } catch {
+                /* التخزين ممكن يكون مقفول في المتصفح */
+            }
+            return;
+        }
+        try {
             await ev.userChoice;
         } catch {
             /* العميل قفل نافذة التثبيت */
         }
-        // العميل شاف نافذة التثبيت الحقيقية، فالشريط مبقاش له لازمة.
-        hide(true);
     };
 
     if (hidden || !mobile) return null;
