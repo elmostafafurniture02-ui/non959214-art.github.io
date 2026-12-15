@@ -34,7 +34,7 @@ content:
             type: string
             required: true
           - name: id
-            label: كود الموديل
+            label: كود الموديل (mos-1369)
             type: string
             required: true
             pattern:
@@ -42,7 +42,7 @@ content:
               message: 'لازم يبقى بالشكل ده بالظبط: mos-1047 — حروف mos- صغيرة وبعدها أرقام'
             description: 'الكود بيظهر في لينك الموديل ولازم يكون مختلف عن كل الموديلات'
           - name: categoryId
-            label: القسم
+            label: القسم (اللي الموديل هيظهر فيه)
             type: select
             required: true
             options:
@@ -68,17 +68,17 @@ content:
                 - value: '730'
                   label: صالون
           - name: image
-            label: صورة الموديل
+            label: صورة الموديل (اللي على الكارت)
             type: image
             required: true
             description: 'الصورة اللي بتظهر على الكارت. خليها نفس أول صورة من «صور تانية»'
           - name: photos
-            label: صور تانية لنفس الموديل
+            label: صور تانية لنفس الموديل (اختياري)
             type: image
             list: true
             description: 'كل صور الموديل بالترتيب، وأولها هي نفسها صورة الموديل. سيبيه فاضي لو صورة واحدة'
           - name: short
-            label: وصف قصير
+            label: وصف قصير (سطر تحت الاسم)
             type: text
             required: true
             description: 'سطر واحد بيظهر تحت اسم الموديل على الكارت. خليه عن الموبيليا اللي في الصورة بس'
@@ -87,12 +87,12 @@ content:
             type: string
             description: 'اختياري — سطر واحد قصير بيظهر في صفحة الموديل تحت الاسم'
           - name: long
-            label: وصف كامل
+            label: وصف كامل (بيظهر في «عن المنتج»)
             type: text
             default: 'ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتساب.'
             description: 'بيظهر في «عن المنتج» في صفحة الموديل. لو سيبته فاضي بيتكتب السطر الافتراضي'
           - name: colors
-            label: الألوان المتاحة
+            label: الألوان (اختياري)
             type: object
             list: true
             description: 'اختياري — كل لون باسمه وكوده'
@@ -151,17 +151,17 @@ content:
                 - value: contain
                   label: الصورة كاملة
           - name: badge
-            label: شارة صغيرة
+            label: الشارة (جديد أو عرض)
             type: string
             default: جديد
             description: 'اختياري — زي: جديد أو عرض. بتظهر على الكارت فوق الصورة'
           - name: priceLabel
-            label: السعر
+            label: السعر (سيبه فاضي)
             type: string
             description: 'اختياري — سيبيه فاضي لو مش عايزة تعرضي سعر'
           - name: priceShort
-            label: السعر المختصر
+            label: السعر المختصر (سيبه فاضي)
             type: string
           - name: priceNote
-            label: ملاحظة على السعر
+            label: ملاحظة السعر (سيبه فاضي)
             type: string
