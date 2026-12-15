@@ -203,6 +203,9 @@ function InstallStrip() {
         }
         slot.__INSTALL_PROMPT__ = null;
         setDeferred(null);
+        // زرار التثبيت الصغير في الهيدر بيقرا نفس الحدث، فبنبلّغه إن النافذة
+        // اتحرقت عشان يختفي هو كمان وما يبقاش زرار ميت.
+        window.dispatchEvent(new Event('store-install-ready'));
         // الشريط بيختفي مع فتح نافذة التثبيت على طول، من غير ما نستنى العميل
         // يختار، عشان ما يفضلش واقف ورا النافذة وهو مش عارف يعمل إيه.
         hide(true);
