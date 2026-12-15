@@ -447,10 +447,6 @@ function SiteFooter() {
                     <p className="store-foot-addr">{store.address}</p>
                     <a className="store-foot-link store-foot-map" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
                     <Link className="store-foot-link" to="/contact">صفحة التواصل والموقع</Link>
-                    <div className="store-foot-qr">
-                        <p className="store-foot-qr-text">لو فاتح من اللابتوب… اعمل اسكان من موبايلك</p>
-                        <img className="store-foot-qr-image" src="/photos/qr-store.png" alt="كود QR لفتح المتجر" width={120} height={120} loading="lazy" />
-                    </div>
                     </div>
             </div>
             <p className="store-foot-copy">{store.copyright}</p>
