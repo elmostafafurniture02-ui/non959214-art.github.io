@@ -77,6 +77,7 @@ const IconBolt = ({ size }: { size?: number }) => svg(<path d="M13.5 3 5.5 13.2h
 const IconBag = ({ size }: { size?: number }) => svg(<><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6.2a3 3 0 0 1 6 0V8" /></>, size);
 const IconGame = ({ size }: { size?: number }) => svg(<><path d="M7 8.5h10a4.5 4.5 0 0 1 4.4 5.4l-.6 3a3 3 0 0 1-5.2 1.4l-1-1.1a2 2 0 0 0-3 0l-1 1.1a3 3 0 0 1-5.2-1.4l-.6-3A4.5 4.5 0 0 1 7 8.5z" /><path d="M9 12v2.4M7.8 13.2h2.4" /><circle cx="15.6" cy="12.6" r="0.9" /><circle cx="17.6" cy="14.4" r="0.9" /></>, size);
 const IconDownload = ({ size }: { size?: number }) => svg(<><path d="M12 4v10.4" /><path d="m8.2 10.8 3.8 3.8 3.8-3.8" /><path d="M5.5 19.5h13" /></>, size);
+const IconShare = ({ size }: { size?: number }) => svg(<><path d="M12 3.6v10.8" /><path d="m8.2 7.4 3.8-3.8 3.8 3.8" /><path d="M6.2 12.6v6a1.8 1.8 0 0 0 1.8 1.8h8a1.8 1.8 0 0 0 1.8-1.8v-6" /></>, size);
 
 const IconFacebook = ({ size = 18 }: { size?: number }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.2-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2H7.5v3h2.7V21z" /></svg>
@@ -329,6 +330,23 @@ function InstallStrip() {
     );
 }
 
+const STORE_URL = 'https://elmostafa-furniture.pages.dev/';
+
+async function shareStore() {
+    const payload = { title: store.name, text: store.tagline, url: STORE_URL };
+    const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
+    if (typeof nav.share === 'function') {
+        try {
+            await nav.share(payload);
+            return;
+        } catch (err) {
+            // المستخدم قفل نافذة المشاركة بنفسه: منعملش حاجة تانية
+            if ((err as Error)?.name === 'AbortError') return;
+        }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(STORE_URL)}`, '_blank', 'noopener,noreferrer');
+}
+
 function TopBar({ onMenu }: { onMenu: () => void }) {
     const { count } = useCart();
     const install = useInstallPrompt();
@@ -346,6 +364,9 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                 )}
             </div>
             <div className="store-top-actions">
+                <button type="button" className="store-iconbtn store-sharebtn" onClick={shareStore} aria-label="مشاركة المتجر" title="مشاركة المتجر">
+                    <IconShare size={22} />
+                </button>
                 <Link className="store-iconbtn store-cartbtn" to="/cart" aria-label={count > 0 ? `السلة، ${count} قطعة` : 'السلة'}>
                     <IconCart size={23} />
                     {count > 0 && <span className="store-cart-count">{count}</span>}

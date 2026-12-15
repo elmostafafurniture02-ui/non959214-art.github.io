@@ -110,6 +110,22 @@ body { background: #0d0d0f; }
     background: transparent; color: var(--ink); cursor: pointer;
 }
 .store-iconbtn:hover { background: rgba(255, 255, 255, 0.06); }
+.store-sharebtn { color: var(--gold); }
+.store-sharebtn:hover { background: rgba(212, 184, 127, 0.14); }
+.store-sharebtn:active { transform: scale(0.94); }
+/* على الموبايل الضيق الهيدر بقى فيه تلات أزرار (مشاركة + سلة + قائمة)،
+   فبنصغّرهم شوية ونصغّر اسم المتجر عشان ميتقصّش. */
+@media (max-width: 430px) {
+    .store-top-actions { gap: 0; }
+    .store-iconbtn { width: 36px; height: 36px; border-radius: 10px; }
+    .store-iconbtn svg { width: 19px; height: 19px; }
+    .store-brand-name { font-size: 13px; }
+    .store-logo { height: 40px; }
+}
+/* على أضيق الشاشات اسم المتجر بيتشال واللوجو بيفضل، أحسن من إن الاسم يتقصّ */
+@media (max-width: 340px) {
+    .store-brand-name { display: none; }
+}
 
 /* ---------- drawer ---------- */
 .store-drawer-wrap { position: fixed; inset: 0; z-index: 60; }
