@@ -1059,7 +1059,7 @@ function ProductPage({ product }: { product: Product }) {
                         <img src={shot} alt={product.name} />
                     </div>
                     {shotLabel(shot) ? <p className="pdp-color-cap">اللون: {shotLabel(shot)}</p> : null}
-                    </div>
+                </div>
 
                 {shots.length > 1 && <div className="pdp-thumbs" role="tablist" aria-label="صور الموديل">
                     {shots.map((s, i) => (
