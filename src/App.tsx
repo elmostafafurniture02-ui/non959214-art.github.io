@@ -1058,8 +1058,8 @@ function ProductPage({ product }: { product: Product }) {
                     <div className={`pdp-circle${product.fit === 'contain' ? ' pdp-circle-fit' : ''}`}>
                         <img src={shot} alt={product.name} />
                     </div>
-                    {shotLabel(shot) ? <p className="pdp-color-cap">اللون: {shotLabel(shot)}</p> : null}
                 </div>
+                {shotLabel(shot) ? <p className="pdp-color-cap">اللون: {shotLabel(shot)}</p> : null}
 
                 {shots.length > 1 && <div className="pdp-thumbs" role="tablist" aria-label="صور الموديل">
                     {shots.map((s, i) => (
