@@ -77,7 +77,7 @@ const IconBolt = ({ size }: { size?: number }) => svg(<path d="M13.5 3 5.5 13.2h
 const IconBag = ({ size }: { size?: number }) => svg(<><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6.2a3 3 0 0 1 6 0V8" /></>, size);
 const IconGame = ({ size }: { size?: number }) => svg(<><path d="M7 8.5h10a4.5 4.5 0 0 1 4.4 5.4l-.6 3a3 3 0 0 1-5.2 1.4l-1-1.1a2 2 0 0 0-3 0l-1 1.1a3 3 0 0 1-5.2-1.4l-.6-3A4.5 4.5 0 0 1 7 8.5z" /><path d="M9 12v2.4M7.8 13.2h2.4" /><circle cx="15.6" cy="12.6" r="0.9" /><circle cx="17.6" cy="14.4" r="0.9" /></>, size);
 const IconDownload = ({ size }: { size?: number }) => svg(<><path d="M12 4v10.4" /><path d="m8.2 10.8 3.8 3.8 3.8-3.8" /><path d="M5.5 19.5h13" /></>, size);
-const IconShare = ({ size }: { size?: number }) => svg(<><path d="M12 3.6v10.8" /><path d="m8.2 7.4 3.8-3.8 3.8 3.8" /><path d="M6.2 12.6v6a1.8 1.8 0 0 0 1.8 1.8h8a1.8 1.8 0 0 0 1.8-1.8v-6" /></>, size);
+const IconShare = ({ size }: { size?: number }) => svg(<><circle cx="17.6" cy="5.6" r="2.7" /><circle cx="6.4" cy="12" r="2.7" /><circle cx="17.6" cy="18.4" r="2.7" /><path d="M8.8 10.7 15.2 7.1" /><path d="M8.8 13.3 15.2 16.9" /></>, size);
 const IconTelegram = ({ size }: { size?: number }) => svg(<><path d="M20.6 4.4 3.6 10.9c-.9.4-.9 1.6.1 1.9l3.8 1.2 1.5 4.5c.3.9 1.4 1 1.9.3l2.1-2.5 3.9 2.8c.8.6 1.9.1 2.1-.8l2.4-12.4c.2-1-.8-1.8-1.8-1.5z" /><path d="m7.5 14 9.7-7.1-7.5 7.7" /></>, size);
 const IconX = ({ size }: { size?: number }) => svg(<><path d="M4.6 4.6l14.8 14.8" /><path d="M19.4 4.6 4.6 19.4" /></>, size);
 const IconCopy = ({ size }: { size?: number }) => svg(<><rect x="9.2" y="9.2" width="10.8" height="10.8" rx="2.2" /><path d="M14.8 5.4A1.8 1.8 0 0 0 13.2 4H6.2A2.2 2.2 0 0 0 4 6.2v7c0 .8.4 1.4 1.1 1.7" /></>, size);
