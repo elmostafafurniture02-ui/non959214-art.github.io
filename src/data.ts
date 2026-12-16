@@ -375,6 +375,8 @@ export type Product = {
     // contain: الصورة تبان كاملة جوّه الإطار بدل ما تتقص (بنستخدمها في صورة الكولاج)
     fit?: 'cover' | 'contain';
     colors: { name: string; hex: string }[];
+    // photoLabels: اسم اللون تحت كل صورة في المعرض، لما الموديل نفسه متاح بأكتر من لون
+    photoLabels?: string[];
     long: string;
 };
 
@@ -624,6 +626,10 @@ export const storeDayNumber = (now: Date = new Date()) => {
     return Math.floor(Date.parse(`${key}T00:00:00Z`) / 86400000);
 };
 
+// رقم دورة الضهر بتوقيت القاهرة: الترتيب بيتقلب الساعة ١٢ الضهر مش نص الليل،
+// عشان المتجر ما يتغيرش وهي نايمة. الدورة بتبدأ من ضهر اليوم لضهر اليوم اللي بعده.
+export const storeNoonCycleNumber = (now: Date = new Date()) => storeDayNumber(new Date(now.getTime() - 12 * 3600 * 1000));
+
 // ---------- ترتيب الأقسام اليومي ----------
 // خلط ثابت بالتاريخ: نفس الترتيب لكل الزوار طول اليوم، وبيتغير بعد نص الليل بتوقيت القاهرة.
 // مش عشوائي مع كل تحميل، عشان الصفحة ما تتقلبش تحت إيد اللي بيتفرج.
@@ -674,6 +680,20 @@ export const categoryOrderForDay = (list: Product[], day: number): Product[] => 
     while (vi < videos.length) {
         out.push(videos[vi]);
         vi += 1;
+    }
+    return out;
+};
+
+// ترتيب نافذة البحث («تصفّح المنتجات»): خلط ثابت ببذرة دورة الضهر بتوقيت القاهرة،
+// فالصفحة بتتغير عند ١٢ الضهر وبتفضل زي ما هي لكل الزوار طول الدورة.
+export const searchOrderForDay = (list: Product[], day: number): Product[] => {
+    const rand = mulberry32(hash32(`search-${day}`));
+    const out = [...list];
+    for (let i = out.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = out[i];
+        out[i] = out[j];
+        out[j] = tmp;
     }
     return out;
 };

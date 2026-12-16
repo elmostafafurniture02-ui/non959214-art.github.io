@@ -449,15 +449,20 @@ body { background: #0d0d0f; }
 .pdp-circle-fit { background: var(--card); }
 .pdp-circle-fit img { object-fit: contain; }
 /* معرض صور الموديل: صور صغيرة تحت الصورة الكبيرة، والدوس عليها يغيّر الصورة */
-.pdp-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; }
+.pdp-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; align-items: flex-start; }
 .pdp-thumb {
-    flex: 0 0 74px; width: 74px; height: 74px; padding: 0; cursor: pointer;
+    flex: 0 0 74px; width: 74px; height: auto; padding: 0; cursor: pointer;
     border-radius: 12px; overflow: hidden; background: var(--card);
-    border: 2px solid var(--line);
+    border: 2px solid var(--line); display: flex; flex-direction: column;
 }
 /* الصور المصغرة بتظهر كاملة هي كمان، بنفس لون خلفية الكارت */
-.pdp-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pdp-thumb img { display: block; width: 100%; height: 74px; object-fit: contain; }
+/* اسم اللون تحت الصورة المصغرة: بيوضح إن ده اختيار لون لنفس الموديل */
+.pdp-thumb-cap { display: block; font-size: 10.5px; line-height: 1.5; color: #6f675b; padding: 2px 2px 4px; text-align: center; }
 .pdp-thumb.is-on { border-color: var(--gold); }
+.pdp-thumb.is-on .pdp-thumb-cap { color: var(--gold); font-weight: 700; }
+/* سطر اللون اللي تحت صورة الموديل الكبيرة */
+.pdp-color-cap { text-align: center; font-size: 12.5px; color: #7d7568; margin: 8px 0 0; }
 @media (min-width: 760px) { .pdp-thumbs { max-width: 520px; margin-inline: auto; justify-content: center; } }
 .pdp-clip { margin-top: 16px; }
 .pdp-clip-cap { font-size: 12.5px; color: #7d7568; margin: 0 auto 8px; max-width: 420px; }

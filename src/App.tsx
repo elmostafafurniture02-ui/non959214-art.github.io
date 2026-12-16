@@ -9,7 +9,7 @@ const logo = (() => {
 })();
 const mapImg = '/photos/map-minya.jpg';
 const phHero = '/photos/hero-living-room.jpg';
-import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, store, storeDayNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, searchOrderForDay, store, storeDayNumber, storeNoonCycleNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- عنوان ووصف وصورة المشاركة ---------- */
@@ -997,6 +997,11 @@ function ProductPage({ product }: { product: Product }) {
     const shots = product.photos && product.photos.length > 1 ? product.photos : [product.image];
     const [shot, setShot] = useState(product.image);
     useEffect(() => { setShot(product.image); }, [product.id, product.image]);
+    // اسم اللون اللي تحت الصورة: بيظهر بس لو الموديل متاح بأكتر من لون في المعرض
+    const shotLabel = (src: string) => {
+        const i = shots.indexOf(src);
+        return (i >= 0 && product.photoLabels && product.photoLabels[i]) || '';
+    };
     // الكود بيطلع من الاسم عشان يبان لوحده تحت السطر القصير: الاسم فوق، وبعده وصف في سطر، وبعده الكود
     const codeMatch = product.name.match(/MOS\s*\d+[A-Z]?/i);
     const pdpCode = (codeMatch ? codeMatch[0] : product.id).replace(/\s+/g, '').toUpperCase();
@@ -1053,10 +1058,11 @@ function ProductPage({ product }: { product: Product }) {
                     <div className={`pdp-circle${product.fit === 'contain' ? ' pdp-circle-fit' : ''}`}>
                         <img src={shot} alt={product.name} />
                     </div>
+                    {shotLabel(shot) ? <p className="pdp-color-cap">اللون: {shotLabel(shot)}</p> : null}
                     </div>
 
                 {shots.length > 1 && <div className="pdp-thumbs" role="tablist" aria-label="صور الموديل">
-                    {shots.map((s) => (
+                    {shots.map((s, i) => (
                         <button
                             key={s}
                             type="button"
@@ -1066,6 +1072,9 @@ function ProductPage({ product }: { product: Product }) {
                             onClick={() => setShot(s)}
                         >
                             <img src={s} alt="" loading="lazy" decoding="async" />
+                            {product.photoLabels && product.photoLabels[i]
+                                ? <span className="pdp-thumb-cap">{product.photoLabels[i]}</span>
+                                : null}
                         </button>
                         ))}
                     </div>}
@@ -1191,8 +1200,12 @@ function SearchPage() {
         setParams(next, { replace: true });
     };
     const needle = q.trim().toLowerCase();
-    const list = products.filter((p) => (cat === 'all' || p.categoryId === cat)
+    // ترتيب الصفحة بيتغير لوحده عند ١٢ الضهر بتوقيت القاهرة (نفس الترتيب لكل الزوار طول الدورة)،
+    // عشان الزائر ما يحسش بملل، وما يحصلش تغيير في المتجر بالليل وهي نايمة.
+    const day = storeNoonCycleNumber();
+    const filtered = products.filter((p) => (cat === 'all' || p.categoryId === cat)
         && (!needle || p.name.toLowerCase().includes(needle) || p.id.toLowerCase().includes(needle)));
+    const list = useMemo(() => searchOrderForDay(filtered, day), [filtered, day]);
     usePageMeta({
         title: `تصفّح المنتجات | ${SITE_NAME}`,
         description: 'ابحث بالاسم أو بكود الموديل في موبيليات المصطفى، أو اتفرج على الأقسام.',
