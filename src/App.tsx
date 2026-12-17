@@ -8,7 +8,13 @@ const logo = (() => {
     return custom || defaultLogo;
 })();
 const mapImg = '/photos/map-minya.jpg';
-const phHero = '/photos/hero-living-room.jpg';
+// صورة الهيدر بتتغيّر من لوحة التحكم (theme.json → hero)؛ ولو مفيش قيمة بنستخدم صورة المتجر الأصلية.
+const defaultHero = '/photos/hero-living-room.jpg';
+const phHero = (() => {
+    const t = (globalThis as any).__STORE_THEME__;
+    const custom = t && typeof t.hero === 'string' ? t.hero.trim() : '';
+    return custom || defaultHero;
+})();
 import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
