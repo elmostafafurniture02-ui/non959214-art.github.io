@@ -1,6 +1,8 @@
 {
   "logo": "/photos/logo.webp",
   "hero": "/photos/hero-living-room.jpg",
+  "seasonBanner": "",
+  "seasonDecor": "",
   "bg": "#0d0d0f",
   "card": "#1c1c1e",
   "ink": "#ececee",
