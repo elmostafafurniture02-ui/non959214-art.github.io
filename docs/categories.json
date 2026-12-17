@@ -1,0 +1,64 @@
+{
+  "categories": [
+    {
+      "id": "720",
+      "name": "مطبخ",
+      "count": 1,
+      "image": "/photos/kitchen/k03.jpg"
+    },
+    {
+      "id": "721",
+      "name": "سفره",
+      "count": 0,
+      "image": "/photos/dining/d03.jpg"
+    },
+    {
+      "id": "722",
+      "name": "نوم",
+      "count": 0,
+      "image": "/photos/bedroom/b02.jpg"
+    },
+    {
+      "id": "730",
+      "name": "صالون",
+      "count": 0,
+      "image": "/photos/salon/a57.jpg"
+    },
+    {
+      "id": "723",
+      "name": "نوم اطفال",
+      "count": 0,
+      "image": "/photos/kids/n01.jpg"
+    },
+    {
+      "id": "724",
+      "name": "ركنه",
+      "count": 0,
+      "image": "/photos/corner/r01.jpg"
+    },
+    {
+      "id": "725",
+      "name": "انتريه",
+      "count": 0,
+      "image": "/photos/salon/a03.jpg"
+    },
+    {
+      "id": "727",
+      "name": "وحدات تخزين",
+      "count": 0,
+      "image": "/photos/storage/u01.jpg"
+    },
+    {
+      "id": "728",
+      "name": "مكتب",
+      "count": 0,
+      "image": "/photos/desk/m01.jpg"
+    },
+    {
+      "id": "729",
+      "name": "ديكورات خشبية",
+      "count": 0,
+      "image": "/photos/decor/o01.jpg"
+    }
+  ]
+}

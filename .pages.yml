@@ -44,31 +44,10 @@ content:
             required: true
             description: 'الاسم اللي هيظهر للعميل، عن الموبيليا اللي في الصورة بس'
           - name: categoryId
-            label: القسم (اللي الموديل هيظهر فيه)
-            type: select
+            label: كود القسم
+            type: string
             required: true
-            options:
-              values:
-                - value: '720'
-                  label: مطبخ
-                - value: '721'
-                  label: سفره
-                - value: '722'
-                  label: نوم
-                - value: '723'
-                  label: نوم اطفال
-                - value: '724'
-                  label: ركنه
-                - value: '725'
-                  label: انتريه
-                - value: '727'
-                  label: وحدات تخزين
-                - value: '728'
-                  label: مكتب
-                - value: '729'
-                  label: ديكورات خشبية
-                - value: '730'
-                  label: صالون
+            description: 'اكتب كود القسم زي ما هو في صفحة «الأقسام» بالظبط، مثال: 725'
           - name: image
             label: صورة الموديل (اللي على الكارت)
             type: image
@@ -118,31 +97,10 @@ content:
               message: 'لازم يبقى بالشكل ده بالظبط: mos-1047 — حروف mos- صغيرة وبعدها أرقام'
             description: 'الكود بيظهر في لينك الموديل ولازم يكون مختلف عن كل الموديلات'
           - name: categoryId
-            label: القسم (اللي الموديل هيظهر فيه)
-            type: select
+            label: كود القسم
+            type: string
             required: true
-            options:
-              values:
-                - value: '720'
-                  label: مطبخ
-                - value: '721'
-                  label: سفره
-                - value: '722'
-                  label: نوم
-                - value: '723'
-                  label: نوم اطفال
-                - value: '724'
-                  label: ركنه
-                - value: '725'
-                  label: انتريه
-                - value: '727'
-                  label: وحدات تخزين
-                - value: '728'
-                  label: مكتب
-                - value: '729'
-                  label: ديكورات خشبية
-                - value: '730'
-                  label: صالون
+            description: 'اكتب كود القسم زي ما هو في صفحة «الأقسام» بالظبط، مثال: 725'
           - name: image
             label: صورة الموديل (اللي على الكارت)
             type: image
@@ -241,6 +199,48 @@ content:
           - name: priceNote
             label: ملاحظة السعر (سيبه فاضي)
             type: string
+  # الأقسام: قايمة الأقسام اللي بتظهر في شريط الأقسام وفي الفلتر على الموقع.
+  # الترتيب هنا هو نفسه الترتيب على الموقع. كود القسم هو اللي بيتكتب في استمارة المنتج.
+  - name: categories
+    label: الأقسام
+    type: file
+    path: docs/categories.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: categories
+        label: الأقسام
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - name: id
+            label: كود القسم (720)
+            type: string
+            required: true
+            pattern:
+              regex: '^[0-9]+$'
+              message: 'اكتب كود القسم أرقام بس، زي 731'
+            description: 'أرقام بس. لو حطيت كود موجود بالفعل، القسم القديم بيتكتب عليه.'
+          - name: name
+            label: اسم القسم
+            type: string
+            required: true
+            description: 'الاسم اللي هيظهر للعميل، زي: غرف سفرة'
+          - name: image
+            label: صورة القسم
+            type: image
+            description: 'صورة بتظهر على كارت القسم. لو سبتها فاضية بياخد أول صورة من منتجات القسم.'
+          - name: count
+            label: العدد (سيبه صفر)
+            type: string
+            default: '0'
+            description: 'سيبه صفر، الموقع بيحسب العدد لوحده.'
+
   # المظهر: ألوان الموقع واللوجو. بيتحفظ في docs/theme.json والموقع بيقراه أول ما يفتح.
   # القيم اللي تحت هي نفس ألوان الموقع الحالية بالظبط — لو مسحتِ قيمة، الموقع بيرجع للون الأصلي.
   - name: theme

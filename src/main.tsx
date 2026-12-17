@@ -88,8 +88,32 @@ async function loadTheme() {
     }
 }
 
+// الأقسام: ملف صغير (categories.json) بيتقرأ مع بيانات المنتجات، ولوحة التحكم بتعدّله.
+// لو الملف مش موجود أو فاضي، بنكمل بقايمة الأقسام المكتوبة في الكود زي ما هي.
+async function loadCategories() {
+    try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        const res = await fetch(`/categories.json?v=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(timer);
+        if (!res.ok) return;
+        const json = await res.json();
+        const list = Array.isArray(json) ? json : json && Array.isArray(json.categories) ? json.categories : null;
+        if (!list || list.length === 0) return;
+        const clean = list
+            .filter((c: any) => c && c.id && c.name)
+            .map((c: any) => ({ id: String(c.id), name: String(c.name), count: Number(c.count) || 0, image: String(c.image || '') }));
+        if (clean.length === 0) return;
+        const data: any = (globalThis as any).__STORE_DATA__ || {};
+        data.categories = clean;
+        (globalThis as any).__STORE_DATA__ = data;
+    } catch {
+        /* مفيش categories.json؟ بنكمل بأقسام الكود */
+    }
+}
+
 (async () => {
-    await Promise.all([loadLiveData(), loadTheme()]);
+    await Promise.all([loadLiveData(), loadTheme(), loadCategories()]);
     const { App } = await import('./App');
     createRoot(document.getElementById('root')!).render(
         <BrowserRouter>
