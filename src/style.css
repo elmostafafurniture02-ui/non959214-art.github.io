@@ -1314,3 +1314,20 @@ body { background: #0d0d0f; }
     .store-season-hang { height: 74px; }
     .store-season-decor { width: 66px; height: 74px; }
 }
+
+/* زرار الشكاوى والإقتراحات: آخر حاجة في الفوتر، تحت سطر الحقوق وفوق شريط التنقل */
+.store-foot-feedback {
+    display: block;
+    width: fit-content;
+    margin: 16px auto 2px;
+    padding: 10px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: rgba(212, 184, 127, 0.10);
+    color: var(--gold-bright);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.6;
+}
+.store-foot-feedback:hover { background: rgba(212, 184, 127, 0.18); }

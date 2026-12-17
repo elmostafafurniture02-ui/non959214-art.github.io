@@ -550,6 +550,10 @@ function QrBand() {
     );
 }
 
+// زرار الشكاوى والإقتراحات: نفس رقم واتساب المتجر اللي بيستخدمه زرار الطلب،
+// ورسالة مبدئية العميل بيكمّل عليها شكوته.
+const feedbackHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent('السلام عليكم، عندي شكوى أو اقتراح بخصوص موبيليات المصطفى:')}`;
+
 function SiteFooter() {
     return (
         <footer className="store-foot">
@@ -569,6 +573,7 @@ function SiteFooter() {
                     </div>
             </div>
             <p className="store-foot-copy">{store.copyright}</p>
+            <a className="store-foot-feedback" href={feedbackHref} target="_blank" rel="noopener noreferrer">الشكاوى والإقتراحات</a>
         </footer>
     );
 }
