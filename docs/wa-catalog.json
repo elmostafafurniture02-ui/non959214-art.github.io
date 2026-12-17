@@ -1,6 +1,6 @@
 {
  "origin": "https://elmostafa-furniture.pages.dev",
- "count": 1123,
+ "count": 1124,
  "models": {
   "MOS100": {
    "code": "MOS100",
@@ -11271,6 +11271,18 @@
    "photos": [],
    "page": "https://elmostafa-furniture.pages.dev/product/mos-1713/",
    "caption": "مطبخ أخضر بمدخنة خشب وجزيرة رخام\nالكود: MOS1713\n\nمطبخ أخضر بمدخنة خشب وجزيرة رخام في النص.\n\nمن مجموعة موبيليات المصطفى. مطبخ أخضر بمدخنة خشب وجزيرة رخام في النص. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1713/"
+  },
+  "MOS1714": {
+   "code": "MOS1714",
+   "name": "ركنة رمادي بحواف خشب ووسائد كستنائي",
+   "categoryId": "724",
+   "short": "ركنة رمادي بحواف خشب ووسائد كستنائي وسادة كريمي.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/corner/mos-1714.jpg",
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/corner/mos-1714-2.jpg"
+   ],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1714/",
+   "caption": "ركنة رمادي بحواف خشب ووسائد كستنائي\nالكود: MOS1714\n\nركنة رمادي بحواف خشب ووسائد كستنائي وسادة كريمي.\n\nمن مجموعة موبيليات المصطفى. ركنة رمادي بحواف خشب ووسائد كستنائي وسادة كريمي. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1714/"
   }
  }
 }
