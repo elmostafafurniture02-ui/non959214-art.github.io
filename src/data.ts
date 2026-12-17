@@ -628,7 +628,22 @@ export const storeDayNumber = (now: Date = new Date()) => {
 
 // رقم دورة الضهر بتوقيت القاهرة: الترتيب بيتقلب الساعة ١٢ الضهر مش نص الليل،
 // عشان المتجر ما يتغيرش وهي نايمة. الدورة بتبدأ من ضهر اليوم لضهر اليوم اللي بعده.
-export const storeNoonCycleNumber = (now: Date = new Date()) => storeDayNumber(new Date(now.getTime() - 12 * 3600 * 1000));
+// بنقرا تاريخ وساعة القاهرة المحلية نفسها، ولو الساعة لسه أقل من ١٢ بنرجع ليوم أمس.
+// (طرح ١٢ ساعة من الوقت المطلق كان بيغلط يوم تغيير التوقيت الصيفي: الدورة كانت
+// بتتقلب ١ الضهر أو ١١ الضهر بدل ١٢، فبنعتمد على الساعة المحلية على طول.)
+export const storeNoonCycleNumber = (now: Date = new Date()) => {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Cairo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        hourCycle: 'h23',
+    }).formatToParts(now);
+    const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+    const day = Math.floor(Date.parse(`${pick('year')}-${pick('month')}-${pick('day')}T00:00:00Z`) / 86400000);
+    return Number(pick('hour')) < 12 ? day - 1 : day;
+};
 
 // ---------- ترتيب الأقسام اليومي ----------
 // خلط ثابت بالتاريخ: نفس الترتيب لكل الزوار طول اليوم، وبيتغير بعد نص الليل بتوقيت القاهرة.
