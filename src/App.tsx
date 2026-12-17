@@ -578,6 +578,64 @@ function QrBand() {
 // ورسالة مبدئية العميل بيكمّل عليها شكوته.
 const feedbackHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent('السلام عليكم، عندي شكوى أو اقتراح بخصوص موبيليات المصطفى:')}`;
 
+// زرار «قيّم الموقع»: خمس وشوش، والتقييم بيتبعت في الخلفية من نفس الصفحة (FormSubmit)
+// على إيميل المتجر. مفيش بيانات شخصية، ومفيش خروج من الصفحة.
+const RATING_FACES = ['🙁', '😐', '🙂', '😍', '🥰'];
+const RATING_ENDPOINT = 'https://formsubmit.co/ajax/elmostafafurniture7@gmail.com';
+
+function SiteRating() {
+    const [open, setOpen] = useState(false);
+    const [sent, setSent] = useState<string | null>(null);
+    const [busy, setBusy] = useState(false);
+    const send = async (face: string) => {
+        if (busy) return;
+        setBusy(true);
+        setSent(face);
+        setOpen(false);
+        try {
+            await fetch(RATING_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                    'التقييم': face,
+                    'الصفحة': location.pathname,
+                    'الوقت': new Date().toLocaleString('ar-EG'),
+                    _subject: 'تقييم جديد من موقع موبيليات المصطفى',
+                    _template: 'table',
+                    _captcha: 'false',
+                    _honey: '',
+                }),
+            });
+        } catch {
+            /* لو الشبكة وقعت، الزائر شاف الشكر خلاص ومش بنزعّجه */
+        } finally {
+            setBusy(false);
+        }
+    };
+    return (
+        <div className="store-rating">
+            {sent ? (
+                <p className="store-rating-thanks">
+                    <span className="store-rating-face">{sent}</span> شكراً لتقييمك
+                </p>
+            ) : (
+                <button type="button" className="store-rating-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+                    قيّم الموقع <span aria-hidden="true">←</span>
+                </button>
+            )}
+            {open && !sent && (
+                <div className="store-rating-faces" role="group" aria-label="اختر تقييمك">
+                    {RATING_FACES.map((f) => (
+                        <button key={f} type="button" className="store-rating-face-btn" onClick={() => send(f)} aria-label={`تقييم ${f}`}>
+                            {f}
+                        </button>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
 function SiteFooter() {
     return (
         <footer className="store-foot">
@@ -597,7 +655,10 @@ function SiteFooter() {
                     </div>
             </div>
             <p className="store-foot-copy">{store.copyright}</p>
-            <a className="store-foot-feedback" href={feedbackHref} target="_blank" rel="noopener noreferrer">الشكاوى والإقتراحات</a>
+            <div className="store-foot-actions">
+                <a className="store-foot-feedback" href={feedbackHref} target="_blank" rel="noopener noreferrer">الشكاوى والإقتراحات</a>
+                <SiteRating />
+            </div>
         </footer>
     );
 }

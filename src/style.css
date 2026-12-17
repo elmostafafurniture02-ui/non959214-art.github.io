@@ -1377,3 +1377,24 @@ body { background: #0d0d0f; }
 @media (prefers-reduced-motion: reduce) {
     .store-lantern { animation: none !important; transform: none !important; }
 }
+
+/* ---------- زرار التقييم في الفوتر ---------- */
+.store-foot-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin: 16px auto 2px; }
+.store-foot-feedback { margin: 0; }
+.store-rating { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.store-rating-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border: 1px solid var(--gold); border-radius: 999px;
+    background: rgba(212, 184, 127, 0.10); color: var(--gold-bright);
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.store-rating-btn:hover { background: rgba(212, 184, 127, 0.18); }
+.store-rating-faces { display: flex; gap: 6px; }
+.store-rating-face-btn {
+    width: 44px; height: 44px; border: 1px solid rgba(212, 184, 127, 0.35);
+    border-radius: 12px; background: rgba(255, 255, 255, 0.04);
+    font-size: 22px; line-height: 1; cursor: pointer;
+}
+.store-rating-face-btn:hover { background: rgba(212, 184, 127, 0.18); }
+.store-rating-thanks { color: var(--gold-bright); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.store-rating-face { font-size: 22px; }
