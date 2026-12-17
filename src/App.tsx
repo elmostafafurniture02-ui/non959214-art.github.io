@@ -9,7 +9,7 @@ const logo = (() => {
 })();
 const mapImg = '/photos/map-minya.jpg';
 const phHero = '/photos/hero-living-room.jpg';
-import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, searchOrderForDay, store, storeDayNumber, storeNoonCycleNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- عنوان ووصف وصورة المشاركة ---------- */
@@ -762,8 +762,9 @@ function Home() {
         image: phHero,
     });
     // كل صفوف اليوم بتتحسب مرة واحدة، وبعضها ما بيتكررش فيها موديل.
+    // اليوم هنا هو دورة ١٢ الضهر بتوقيت القاهرة: الصفوف بتتقلب الضهر مش نص الليل.
     const rows = useMemo(() => {
-        const day = storeDayNumber();
+        const day = storeNoonCycleNumber();
         return homeRowsForDay(day, bestSellerPool, firstOfCategoryForDay(day));
     }, []);
     const isMobile = useIsMobile();
@@ -844,7 +845,7 @@ function Home() {
                         <CategoryTile
                             key={cat.id}
                             cat={cat}
-                            image={categoryCoverForDay(cat.id, storeDayNumber(), cat.image)}
+                            image={categoryCoverForDay(cat.id, storeNoonCycleNumber(), cat.image)}
                             empty={!products.some((p) => p.categoryId === cat.id)}
                         />
                         ))}
@@ -943,15 +944,15 @@ function Categories() {
 
 function CategoryPage({ cat }: { cat: Category }) {
     const items = products.filter((p) => p.categoryId === cat.id);
-    // ترتيب القسم: افتراضي «ترتيب اليوم» — خلط ثابت بتاريخ النهارده (بيتغير بعد نص الليل)،
-    // و«الأحدث» ترتيب حقيقي من الأحدث للأقدم.
+    // ترتيب القسم: افتراضي «ترتيب اليوم» — خلط ثابت بدورة ١٢ الضهر بتوقيت القاهرة
+    // (بيتغير الضهر مش نص الليل)، و«الأحدث» ترتيب حقيقي من الأحدث للأقدم.
     usePageMeta({
         title: `${cat.name} | ${SITE_NAME}`,
         description: `${items.length} موديل ${cat.name} في ${SITE_NAME}. اتفرج على الصور، واطلب أو استفسر عن أي موديل على واتساب.`,
         image: items[0]?.image || phHero,
     });
     const [sort, setSort] = useState('day');
-    const day = storeDayNumber();
+    const day = storeNoonCycleNumber();
     const ordered = useMemo(
         () => (sort === 'newest' ? [...items].reverse() : categoryOrderForDay(items, day)),
         [items, sort, day],
