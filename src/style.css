@@ -1331,3 +1331,49 @@ body { background: #0d0d0f; }
     line-height: 1.6;
 }
 .store-foot-feedback:hover { background: rgba(212, 184, 127, 0.18); }
+
+/* ---------- زينة الفوانيس (بانر المناسبات مش شرط) ---------- */
+.store-lanterns { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.store-lantern {
+    position: absolute;
+    top: -8px;
+    width: 52px;
+    transform-origin: 50% 0;
+    will-change: transform;
+    animation: store-lantern-sway 7s ease-in-out infinite;
+}
+.store-lantern img { display: block; width: 52px; height: auto; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.4)); }
+.store-lantern-cord {
+    display: block;
+    width: 2px;
+    margin: 0 auto;
+    background: linear-gradient(#c9a227, #f4d97a 45%, #c9a227);
+    border-radius: 1px;
+}
+.store-lantern-cord::after {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: -1px auto 0;
+    border-radius: 50%;
+    background: radial-gradient(#fff6d0, #e0b53c);
+}
+.store-lantern-l { left: 62px; }
+.store-lantern-l .store-lantern-cord { height: 120px; }
+.store-lantern-r { left: 318px; top: 98px; animation-duration: 8.4s; animation-delay: -3.1s; }
+.store-lantern-r .store-lantern-cord { height: 24px; }
+@keyframes store-lantern-sway {
+    0% { transform: rotate(-2.2deg); }
+    50% { transform: rotate(2.2deg); }
+    100% { transform: rotate(-2.2deg); }
+}
+@media (min-width: 900px) {
+    .store-lantern-l { left: calc(50% - 463px); }
+    .store-lantern-l .store-lantern-cord { height: 100px; }
+    .store-lantern-r { left: auto; right: 60px; top: 87px; }
+    .store-lantern-r .store-lantern-cord { height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .store-lantern { animation: none !important; transform: none !important; }
+}

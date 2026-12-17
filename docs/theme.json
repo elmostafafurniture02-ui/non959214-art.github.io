@@ -8,5 +8,6 @@
   "ink": "#ececee",
   "gold": "#d4b87f",
   "goldBright": "#f5d34a",
-  "foot": "#10131f"
+  "foot": "#10131f",
+  "lanterns": true
 }

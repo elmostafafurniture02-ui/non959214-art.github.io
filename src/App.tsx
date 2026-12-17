@@ -19,6 +19,30 @@ const phHero = themeStr('hero') || phHeroDefault;
 // المناسبات (بانر + زينة): فاضيين افتراضيًا، ولو فاضيين مفيش أي عنصر بيتضاف للصفحة.
 const seasonBanner = themeStr('seasonBanner');
 const seasonDecor = themeStr('seasonDecor');
+// زينة الفوانيس: مفتاح تشغيل/إيقاف من لوحة التحكم. لو مقفول مفيش أي عنصر بيتضاف للصفحة.
+const themeBool = (key: string): boolean => {
+    const v = themeRaw && (themeRaw as any)[key];
+    return v === true || v === 'true';
+};
+const seasonLanterns = themeBool('lanterns');
+// فانوسين معلّقين بخيط رفيع بيتمايلوا بهدوء في أول الصفحة الرئيسية.
+// الحركة CSS بس (مفيش جافاسكريبت كل فريم)، وبتقف لو الجهاز مفعّل «تقليل الحركة».
+function SeasonLanterns() {
+    if (!seasonLanterns) return null;
+    return (
+        <div className="store-lanterns" aria-hidden="true">
+            <div className="store-lantern store-lantern-l">
+                <span className="store-lantern-cord" />
+                <img src="/photos/decor/lantern.png" alt="" />
+            </div>
+            <div className="store-lantern store-lantern-r">
+                <span className="store-lantern-cord" />
+                <img src="/photos/decor/lantern.png" alt="" />
+            </div>
+        </div>
+    );
+}
+
 function SeasonLayer() {
     if (!seasonBanner && !seasonDecor) return null;
     return (
@@ -832,6 +856,7 @@ function Home() {
                     <span className="store-lamp-cord" aria-hidden="true" />
                     <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
                 </Link>
+                <SeasonLanterns />
                 <div className="store-hero-top">
                     <p className="store-hero-trust">
                         <span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span>
