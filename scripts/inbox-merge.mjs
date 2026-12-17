@@ -1,7 +1,8 @@
 // بياخد الموديلات اللي اتكتبت في docs/inbox/queue.json (الفورم السريع من الموبايل)
 // وبيضيفها على docs/products.json وقت البناء، قبل ما الصفحات والكتالوج يتولّدوا.
 // القايمة في الموبايل بتفضل صغيرة (الموديلات الجديدة بس)، فزرار الإضافة قريب من الأول.
-// اللي في القايمة بيكسب: لو نفس الكود موجود في المنتجات، بيتحدّث باللي في القايمة.
+// القايمة للإضافة بس: أي كود موجود بالفعل في المنتجات بيتخطّى ومسيبينه زي ما هو،
+// والقايمة الوسيطة بتتفضّى بعد النقل عشان مفيش نسخة قديمة تكتب فوق تعديل أحدث.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -46,7 +47,7 @@ export function normalizeProduct(raw) {
 export function mergeQueue(root = process.cwd()) {
     const queuePath = path.join(root, 'docs/inbox/queue.json');
     const dataPath = path.join(root, 'docs/products.json');
-    if (!fs.existsSync(queuePath)) return { added: 0, updated: 0 };
+    if (!fs.existsSync(queuePath)) return { added: 0, skipped: 0 };
     let queue;
     try {
         queue = readJson(queuePath);
@@ -55,13 +56,13 @@ export function mergeQueue(root = process.cwd()) {
         return { added: 0, updated: 0, error: true };
     }
     const items = Array.isArray(queue) ? queue : Array.isArray(queue.products) ? queue.products : [];
-    if (items.length === 0) return { added: 0, updated: 0 };
+    if (items.length === 0) return { added: 0, skipped: 0 };
 
     const data = readJson(dataPath);
     const products = data.products;
     const index = new Map(products.map((p, i) => [String(p.id).toLowerCase(), i]));
     let added = 0;
-    let updated = 0;
+    let skipped = 0;
     for (const raw of items) {
         const product = normalizeProduct(raw || {});
         if (!product) {
@@ -75,15 +76,21 @@ export function mergeQueue(root = process.cwd()) {
             products.push(product);
             added += 1;
         } else {
-            products[at] = { ...products[at], ...product };
-            updated += 1;
+            // الكود موجود بالفعل في المنتجات: مش بنكتب فوقه خالص.
+            // الفورم السريع للإضافة بس، وأي تعديل لمنتج موجود بيتعمل من استمارة «المنتجات».
+            skipped += 1;
+            console.warn(`inbox: الكود ${product.id} موجود بالفعل في المنتجات — اتخطّى زي ما هو (${products[at].name})`);
         }
     }
-    if (added || updated) {
+    if (added) {
         fs.writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
-        console.log(`inbox: ${added} موديل جديد و${updated} تحديث من الفورم السريع — الإجمالي ${products.length}`);
     }
-    return { added, updated };
+    // القايمة الوسيطة بتتفضّى بعد النقل، عشان مفيش نسخة قديمة تكتب فوق أي تعديل أحدث بعد كده.
+    if (added || skipped) {
+        fs.writeFileSync(queuePath, JSON.stringify({ products: [] }, null, 2) + '\n');
+        console.log(`inbox: ${added} موديل جديد اتضاف، ${skipped} اتخطّى لأن كوده موجود، والقايمة الوسيطة اتفضّت — الإجمالي ${products.length}`);
+    }
+    return { added, skipped };
 }
 
 if (process.argv[1] && process.argv[1].endsWith('inbox-merge.mjs')) {
