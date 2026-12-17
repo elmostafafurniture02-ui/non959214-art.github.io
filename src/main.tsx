@@ -36,6 +36,13 @@ async function loadLiveData() {
         // الملف ممكن يكون { products: [...] } أو قائمة منتجات على طول.
         const data: LiveData = Array.isArray(json) ? { products: json } : json;
         if (data && Array.isArray(data.products) && data.products.length > 0) {
+            // بنحافظ على الأقسام لو كانت اتحطت قبل كده: استبدال الكائن كان بيمسحها
+            // وترجع أقسام الكود، فأي قسم جديد من اللوحة كان بيختفي.
+            const prev: any = (globalThis as any).__STORE_DATA__ || {};
+            if ((!Array.isArray((data as any).categories) || (data as any).categories.length === 0) &&
+                Array.isArray(prev.categories) && prev.categories.length > 0) {
+                (data as any).categories = prev.categories;
+            }
             (globalThis as any).__STORE_DATA__ = data;
         }
     } catch {
@@ -92,11 +99,21 @@ async function loadTheme() {
 // لو الملف مش موجود أو فاضي، بنكمل بقايمة الأقسام المكتوبة في الكود زي ما هي.
 async function loadCategories() {
     try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 8000);
-        const res = await fetch(`/categories.json?v=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
-        clearTimeout(timer);
-        if (!res.ok) return;
+        let res: Response | null = null;
+        // محاولتين: لو الشبكة قطعت مرة، الأقسام كانت بترجع لقايمة الكود وأي قسم جديد يختفي.
+        for (let attempt = 0; attempt < 2 && !res; attempt++) {
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 8000);
+                const r = await fetch(`/categories.json?v=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
+                clearTimeout(timer);
+                if (r.ok) res = r;
+                else if (attempt === 0) await new Promise((ok) => setTimeout(ok, 400));
+            } catch {
+                if (attempt === 0) await new Promise((ok) => setTimeout(ok, 400));
+            }
+        }
+        if (!res) return;
         const json = await res.json();
         const list = Array.isArray(json) ? json : json && Array.isArray(json.categories) ? json.categories : null;
         if (!list || list.length === 0) return;
