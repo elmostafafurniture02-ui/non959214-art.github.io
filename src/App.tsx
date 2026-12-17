@@ -22,19 +22,19 @@ const seasonDecor = themeStr('seasonDecor');
 function SeasonLayer() {
     if (!seasonBanner && !seasonDecor) return null;
     return (
-        <>
+        <div className="store-season-top" aria-hidden="true">
             {seasonBanner ? (
-                <div className="store-season-bar" aria-hidden="true">
+                <div className="store-season-bar">
                     <img src={seasonBanner} alt="" />
                 </div>
             ) : null}
             {seasonDecor ? (
-                <>
-                    <img className="store-season-decor store-season-decor-r" src={seasonDecor} alt="" aria-hidden="true" />
-                    <img className="store-season-decor store-season-decor-l" src={seasonDecor} alt="" aria-hidden="true" />
-                </>
+                <div className="store-season-hang">
+                    <img className="store-season-decor store-season-decor-r" src={seasonDecor} alt="" />
+                    <img className="store-season-decor store-season-decor-l" src={seasonDecor} alt="" />
+                </div>
             ) : null}
-        </>
+        </div>
     );
 }
 import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';

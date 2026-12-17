@@ -1296,14 +1296,21 @@ body { background: #0d0d0f; }
 
 /* ---------- المناسبات (بانر + زينة) — اختياري من لوحة التحكم ---------- */
 /* الحقلين فاضيين افتراضيًا: مفيش عناصر ومفيش أي تغيير في الشكل. */
-.store-season-bar { width: 100%; height: 44px; overflow: hidden; background: #0d0d0f; }
+.store-season-top { width: 100%; background: #0d0d0f; }
+.store-season-bar { width: 100%; height: 44px; overflow: hidden; }
 .store-season-bar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-@media (min-width: 768px) { .store-season-bar { height: 56px; } }
+/* الزينة بتتهدل من تحت البانر في مساحة محجوزة، فمفيش حاجة بتغطي الكلام أو الأزرار. */
+.store-season-hang { position: relative; height: 56px; }
 .store-season-decor {
-    position: fixed; top: 112px; width: 58px; height: auto;
-    z-index: 26; pointer-events: none; opacity: 0.95;
+    position: absolute; top: 0; width: 50px; height: 56px;
+    object-fit: contain; object-position: top center;
+    pointer-events: none; opacity: 0.95;
     filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
-.store-season-decor-r { right: 2px; }
-.store-season-decor-l { left: 2px; transform: scaleX(-1); }
-@media (min-width: 768px) { .store-season-decor { top: 118px; width: 88px; } }
+.store-season-decor-r { right: 4px; }
+.store-season-decor-l { left: 4px; transform: scaleX(-1); }
+@media (min-width: 768px) {
+    .store-season-bar { height: 56px; }
+    .store-season-hang { height: 74px; }
+    .store-season-decor { width: 66px; height: 74px; }
+}
