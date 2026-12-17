@@ -237,8 +237,8 @@ content:
             description: 'صورة بتظهر على كارت القسم. لو سبتها فاضية بياخد أول صورة من منتجات القسم.'
           - name: count
             label: العدد (سيبه صفر)
-            type: string
-            default: '0'
+            type: number
+            default: 0
             description: 'سيبه صفر، الموقع بيحسب العدد لوحده.'
 
   # المظهر: ألوان الموقع واللوجو. بيتحفظ في docs/theme.json والموقع بيقراه أول ما يفتح.
