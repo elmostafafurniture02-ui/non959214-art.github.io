@@ -113,7 +113,10 @@ async function loadCategories() {
 }
 
 (async () => {
-    await Promise.all([loadLiveData(), loadTheme(), loadCategories()]);
+    // الأقسام لازم تتحط بعد المنتجات: loadLiveData بيستبدل __STORE_DATA__ كله،
+    // فلو جت الأول كان الأقسام بتتمسح وترجع لأقسام الكود.
+    await loadLiveData();
+    await Promise.all([loadTheme(), loadCategories()]);
     const { App } = await import('./App');
     createRoot(document.getElementById('root')!).render(
         <BrowserRouter>
