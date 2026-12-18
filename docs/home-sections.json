@@ -17,12 +17,6 @@
       "type": "best",
       "count": 4,
       "visible": true
-    },
-    {
-      "title": "وصل حديثًا",
-      "type": "new",
-      "count": 3,
-      "visible": false
     }
   ]
 }
