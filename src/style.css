@@ -1424,20 +1424,27 @@ body { background: #0d0d0f; }
 }
 
 /* زينة المناسبات: رسومات صغيرة على جنب المحتوى، بتتحرك مع الصفحة ومش بتغطي أي كلام أو أزرار. */
-.store-occ { position: relative; height: 0; z-index: 4; color: var(--gold); pointer-events: none; }
+.store-occ { position: relative; height: 0; z-index: 4; pointer-events: none; }
+/* الزينة معلّقة من فوق على الجناب: كبيرة وواضحة بألوانها، وبتتأرجح خفيف. */
 .store-occ > span {
-    position: absolute; top: 10px; display: block; width: 46px; height: 68px;
-    opacity: 0.9; filter: drop-shadow(0 4px 9px rgba(0, 0, 0, 0.45));
+    position: absolute; top: 4px; display: block; width: 58px; height: 108px;
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
 }
 .store-occ > span svg { display: block; width: 100%; height: 100%; }
-.store-occ-l { inset-inline-start: 6px; }
-.store-occ-r { inset-inline-end: 6px; transform: scaleX(-1); }
+.store-occ-l { inset-inline-start: 2px; }
+.store-occ-r { inset-inline-end: 2px; }
+.store-occ-r svg { transform: scaleX(-1); }
 @media (min-width: 768px) {
-    .store-occ > span { width: 54px; height: 80px; }
+    .store-occ > span { width: 78px; height: 144px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .store-occ > span { animation: store-occ-in 0.5s ease-out both; }
-    @keyframes store-occ-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 0.9; } }
+    .store-occ > span { animation: store-occ-sway 6.5s ease-in-out infinite; }
+    .store-occ-r { animation-delay: -3.2s; }
+    @keyframes store-occ-sway {
+        0%, 100% { transform: rotate(-2.6deg); }
+        50% { transform: rotate(2.6deg); }
+    }
 }
 
 @media (min-width: 900px) {

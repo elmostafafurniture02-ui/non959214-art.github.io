@@ -160,90 +160,133 @@ function OccasionPhrase() {
 
 /* ---------- زينة المناسبات: رسومات SVG بذهبي المتجر، صغيرة على الجناب ---------- */
 const OCCASION_ART: Record<string, JSX.Element> = {
+    // فانوس بألوانه: نحاسي دافي وقزاز أحمر، مش ذهبي المتجر.
     ramadan: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
-            <path d="M24 1v9" />
-            <path d="M18.5 12h11l1.6 5H17z" />
-            <path d="M17 17h14l2.6 8L31 55H17L14.4 25z" />
-            <path d="M20.5 28v18M27.5 28v18" opacity=".55" />
-            <path d="M18.5 55h11l1 5.5H17.5z" />
-            <path d="M24 63v4" />
-            <circle cx="24" cy="70" r="2.6" />
+        <svg viewBox="0 0 60 110">
+            <path d="M30 0v9" stroke="#a9822f" strokeWidth="2" />
+            <path d="M22 11h16l3 6H19z" fill="#c99a3c" />
+            <path d="M18 17h24l4 10-5 42H19l-5-42z" fill="#e2a83e" />
+            <path d="M23 25h14l3 8-3 28H23l-3-28z" fill="#c0392b" />
+            <path d="M24 34h12M24 44h12M24 54h12" stroke="#f3cd74" strokeWidth="1.6" />
+            <path d="M20 69h20l2 7H18z" fill="#c99a3c" />
+            <circle cx="30" cy="82" r="3.4" fill="#c99a3c" />
         </svg>
     ),
+    // بلونات ملوّنة
     eid: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
-            <ellipse cx="16" cy="18" rx="8.5" ry="10" />
-            <path d="M16 28v16" />
-            <ellipse cx="33" cy="30" rx="8" ry="9.5" />
-            <path d="M33 39.5v15" />
-            <ellipse cx="25" cy="52" rx="7" ry="8.5" />
-            <path d="M25 60.5v12" />
+        <svg viewBox="0 0 60 110">
+            <ellipse cx="19" cy="24" rx="12" ry="15" fill="#d64545" />
+            <path d="M19 39l3 5h-6z" fill="#b93636" />
+            <path d="M19 44c5 11-5 18 0 34" stroke="#9b7a4a" strokeWidth="1.6" fill="none" />
+            <ellipse cx="41" cy="20" rx="11" ry="14" fill="#3f7fbf" />
+            <path d="M41 34l3 5h-6z" fill="#33689b" />
+            <path d="M41 39c-5 11 5 20 0 36" stroke="#9b7a4a" strokeWidth="1.6" fill="none" />
+            <ellipse cx="30" cy="60" rx="11" ry="14" fill="#e8c33a" />
+            <path d="M30 74l3 5h-6z" fill="#c9a72c" />
+            <path d="M30 79c4 9-4 15 0 26" stroke="#9b7a4a" strokeWidth="1.6" fill="none" />
+            <ellipse cx="48" cy="58" rx="7.5" ry="9.5" fill="#4c9b63" />
+            <path d="M48 67l2.4 4.4h-4.8z" fill="#3d7d50" />
         </svg>
     ),
+    // الكعبة سودا بغطا وحزام ذهبي
     hajj: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
-            <path d="M13 30h22v38H13z" />
-            <path d="M13 40h22" />
-            <path d="M13 55h22" opacity=".5" />
-            <path d="M24 30V16" />
-            <path d="M17.5 16h13" />
-            <circle cx="24" cy="11" r="2.2" />
+        <svg viewBox="0 0 60 110">
+            <path d="M30 2v10" stroke="#a9822f" strokeWidth="2" />
+            <rect x="12" y="14" width="36" height="52" fill="#1b1b1b" stroke="#4a4a4a" strokeWidth="1.4" />
+            <rect x="12" y="24" width="36" height="7" fill="#d9a03a" />
+            <rect x="12" y="54" width="36" height="6" fill="#d9a03a" />
+            <rect x="26" y="36" width="9" height="16" fill="#d9a03a" />
+            <rect x="22" y="66" width="16" height="6" fill="#2f2f2f" />
         </svg>
     ),
+    // خروف أبيض
     adha: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
-            <path d="M34 24a7 7 0 1 1 0 14" />
-            <path d="M12 58c0-11 7-18 17-18s13 6 13 16v6H12z" />
-            <path d="M17 62v10M27 62v10M37 62v10" />
-            <path d="M33 25c-2-4-6-5-9-2" />
+        <svg viewBox="0 0 60 110">
+            <path d="M30 2v10" stroke="#a9822f" strokeWidth="2" />
+            <ellipse cx="30" cy="40" rx="18" ry="13" fill="#f6f3ec" stroke="#d9d2c4" strokeWidth="1.4" />
+            <ellipse cx="30" cy="27" rx="9" ry="8.5" fill="#3a3a3a" />
+            <circle cx="27" cy="26" r="1.7" fill="#fff" />
+            <circle cx="33" cy="26" r="1.7" fill="#fff" />
+            <path d="M22 21c-3-3-7-3-8 .5M38 21c3-3 7-3 8 .5" stroke="#3a3a3a" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+            <rect x="19" y="50" width="5" height="16" rx="2" fill="#3a3a3a" />
+            <rect x="36" y="50" width="5" height="16" rx="2" fill="#3a3a3a" />
+            <rect x="26" y="52" width="5" height="14" rx="2" fill="#3a3a3a" />
+            <rect x="31" y="52" width="5" height="14" rx="2" fill="#3a3a3a" />
         </svg>
     ),
+    // شجرة كريسماس خضرا بكور حمرا وصفرا
     christmas: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
-            <path d="M24 14l9 16H15z" />
-            <path d="M24 30l11 18H13z" />
-            <path d="M24 46l13 20H11z" />
-            <path d="M24 66v10" />
-            <path d="M24 4v8" />
-            <path d="M20 4h8" />
+        <svg viewBox="0 0 60 110">
+            <path d="M30 2v8" stroke="#a9822f" strokeWidth="2" />
+            <path d="M30 10l2.6 5.4 5.9.9-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.9z" fill="#f2c94c" />
+            <path d="M30 24l13 19H17z" fill="#2f7d4f" />
+            <path d="M30 41l16 21H14z" fill="#2b7247" />
+            <path d="M30 60l18 24H12z" fill="#256b41" />
+            <rect x="26" y="84" width="8" height="12" fill="#7a4a24" />
+            <circle cx="24" cy="35" r="3.2" fill="#d64545" />
+            <circle cx="37" cy="46" r="3.2" fill="#f2c94c" />
+            <circle cx="22" cy="55" r="3.4" fill="#f2c94c" />
+            <circle cx="40" cy="62" r="3.4" fill="#d64545" />
+            <circle cx="29" cy="72" r="3.4" fill="#d64545" />
+            <circle cx="44" cy="76" r="3" fill="#f2c94c" />
+            <circle cx="17" cy="72" r="3" fill="#f2c94c" />
         </svg>
     ),
+    // شنطة مدرسة حمرا وأقلام ملوّنة
     school: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
-            <path d="M8 30h24v34H8z" />
-            <path d="M8 41h24" opacity=".55" />
-            <path d="M15 30v-6a5 5 0 0 1 10 0v6" />
-            <path d="M36 20l6 40" />
-            <path d="M34.5 20.5l4.5-1.2 1.2 4.5-4.5 1.2z" />
-            <path d="M33 60l3.4-.9" />
+        <svg viewBox="0 0 60 110">
+            <path d="M30 2v10" stroke="#a9822f" strokeWidth="2" />
+            <path d="M24 20v-4a6 6 0 0 1 12 0v4" stroke="#8e2b20" strokeWidth="3" fill="none" />
+            <rect x="12" y="20" width="30" height="38" rx="7" fill="#c0392b" />
+            <rect x="12" y="36" width="30" height="8" fill="#a5301f" />
+            <rect x="22" y="42" width="10" height="8" rx="2" fill="#f2c94c" />
+            <path d="M48 22l5 34" stroke="#3f7fbf" strokeWidth="6" strokeLinecap="round" />
+            <path d="M46 16l2.5-1 2 7.5-3 .8z" fill="#f2c94c" />
+            <path d="M52 58l2 14" stroke="#e8a33d" strokeWidth="6" strokeLinecap="round" />
+            <path d="M51 72l1 7 3-6z" fill="#f6f3ec" />
         </svg>
     ),
+    // ورد شم النسيم: ورد أحمر وأوراق خضرا
     sham: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
-            <circle cx="24" cy="23" r="5.4" />
-            <path d="M24 17.6c5.2 0 8.4 3.4 8.4 7.4M24 28.4c-5.2 0-8.4-3.4-8.4-7.4" />
-            <path d="M24 30v36" />
-            <path d="M24 44c-7 0-10-4-10-8 6 0 10 3 10 8z" />
-            <path d="M24 55c7 0 10-4 10-8-6 0-10 3-10 8z" />
+        <svg viewBox="0 0 60 110">
+            <path d="M30 2v10" stroke="#a9822f" strokeWidth="2" />
+            <path d="M30 22v66" stroke="#2f7d4f" strokeWidth="3" />
+            <path d="M30 44c-9 0-13-5-13-10 8 0 13 4 13 10z" fill="#2f7d4f" />
+            <path d="M30 58c9 0 13-5 13-10-8 0-13 4-13 10z" fill="#2f7d4f" />
+            <circle cx="30" cy="20" r="9" fill="#c0392b" />
+            <circle cx="30" cy="20" r="4.4" fill="#e2564a" />
+            <circle cx="18" cy="72" r="6.5" fill="#d64545" />
+            <circle cx="18" cy="72" r="3" fill="#ef6f60" />
+            <circle cx="42" cy="80" r="6" fill="#d64545" />
+            <circle cx="42" cy="80" r="2.8" fill="#ef6f60" />
         </svg>
     ),
+    // عيد الأم: قلب أحمر ووردة
     mothers: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
-            <path d="M22 30c-6-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-4 7-10 12z" />
-            <circle cx="34" cy="50" r="3.2" />
-            <path d="M34 44.6c3 0 4.6 1.8 4.6 4.2M34 55.4c-3 0-4.6-1.8-4.6-4.2" />
-            <path d="M20 34v34" />
-            <path d="M20 46c-6 0-9-3-9-7 5 0 9 3 9 7z" />
+        <svg viewBox="0 0 60 110">
+            <path d="M30 2v10" stroke="#a9822f" strokeWidth="2" />
+            <path d="M22 26c-6-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-4 7-10 12z" fill="#d64545" transform="translate(8 0) scale(1.15)" />
+            <path d="M30 34v50" stroke="#2f7d4f" strokeWidth="3" />
+            <path d="M30 58c-9 0-13-5-13-10 8 0 13 4 13 10z" fill="#2f7d4f" />
+            <circle cx="30" cy="30" r="7.5" fill="#e2564a" />
+            <circle cx="30" cy="30" r="3.4" fill="#f08a7e" />
+            <circle cx="20" cy="86" r="5" fill="#d64545" />
         </svg>
     ),
+    // عروسة وعريس
     weddings: (
-        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
-            <circle cx="16" cy="17" r="5.5" />
-            <path d="M16 23c-6 4-8 11-8 19v20h16V42c0-8-2-15-8-19z" />
-            <circle cx="32" cy="19" r="5.5" />
-            <path d="M32 25c-5 3-7 9-7 16v21h14V41c0-7-2-13-7-16z" />
-            <path d="M23 40h4" />
+        <svg viewBox="0 0 60 110">
+            <path d="M30 2v8" stroke="#a9822f" strokeWidth="2" />
+            <circle cx="20" cy="22" r="5.4" fill="#f0c9a6" />
+            <path d="M20 28c-4 3-6 6-7 10l-3 30h20l-3-30c-1-4-3-7-7-10z" fill="#f8f6f1" stroke="#ddd8cd" strokeWidth="1.2" />
+            <path d="M13 68h14l2 6H11z" fill="#f8f6f1" stroke="#ddd8cd" strokeWidth="1.2" />
+            <circle cx="20" cy="15" r="3.4" fill="#f2c94c" />
+            <circle cx="42" cy="26" r="5.4" fill="#e3b48f" />
+            <path d="M42 32c-4 3-6 6-6 10v8h12v-8c0-4-2-7-6-10z" fill="#2b2b2b" />
+            <path d="M36 50h12v18H36z" fill="#2b2b2b" />
+            <path d="M40 50h4v8h-4z" fill="#f8f6f1" />
+            <path d="M38 68l-2 8M46 68l2 8" stroke="#2b2b2b" strokeWidth="4" strokeLinecap="round" />
+            <path d="M31 40h3" stroke="#d64545" strokeWidth="3" strokeLinecap="round" />
         </svg>
     ),
 };
