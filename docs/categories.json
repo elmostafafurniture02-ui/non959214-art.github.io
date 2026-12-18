@@ -4,7 +4,8 @@
       "id": "720",
       "name": "مطبخ",
       "image": "/photos/kitchen/k03.jpg",
-      "count": 1
+      "count": 1,
+      "order": 3
     },
     {
       "id": "721",
@@ -34,13 +35,16 @@
       "id": "724",
       "name": "ركنه",
       "image": "/photos/corner/r01.jpg",
-      "count": 0
+      "count": 0,
+      "order": 2
     },
     {
       "id": "725",
       "name": "انتريه",
-      "image": "/photos/salon/a03.jpg",
-      "count": 0
+      "image": "/photos/salon/a57.jpg",
+      "count": 0,
+      "order": 1,
+      "autoImage": false
     },
     {
       "id": "727",
