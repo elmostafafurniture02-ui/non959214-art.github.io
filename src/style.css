@@ -714,7 +714,8 @@ body { background: #0d0d0f; }
     .store-cats { margin-inline: -24px; padding-inline: 24px; }
     .pdp-marquee { margin-inline: -24px; }
     .pdp-last { margin-inline: -24px; }
-    .pdp-circle { max-width: 760px; margin-inline: auto; }
+    /* الصورة الكبيرة بعرض الصفحة كامل على الديسكتوب كمان، وارتفاعها بنسبتها: من غير فراغ على الجنبين */
+    .pdp-circle { max-width: 100%; margin-inline: 0; }
     .pdp-clip video { max-width: 520px; }
     .pdp-clip-cap { max-width: 520px; }
     .pdp-order { max-width: 620px; margin-inline: auto; }
