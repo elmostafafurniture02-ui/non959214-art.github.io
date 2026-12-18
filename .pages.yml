@@ -319,7 +319,7 @@ content:
         default: ''
         options:
           values:
-            - value: ''
+            - value: none
               label: بدون
             - value: ramadan
               label: رمضان (فوانيس)
