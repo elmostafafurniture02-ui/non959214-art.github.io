@@ -125,7 +125,18 @@ async function loadCategories() {
         if (!list || list.length === 0) return;
         const clean = list
             .filter((c: any) => c && c.id && c.name)
-            .map((c: any) => ({ id: String(c.id), name: String(c.name), count: Number(c.count) || 0, image: String(c.image || '') }));
+            .map((c: any) => {
+                const o = c.order === null || c.order === undefined || c.order === '' ? null : Number(c.order);
+                return {
+                    id: String(c.id),
+                    name: String(c.name),
+                    count: Number(c.count) || 0,
+                    image: String(c.image || ''),
+                    order: Number.isFinite(o as number) ? o : null,
+                    // مفتاح «تتغير لوحدها»: أي حاجة غير false معناها شغالة، عشان السلوك القديم يفضل زي ما هو
+                    autoImage: c.autoImage !== false,
+                };
+            });
         if (clean.length === 0) return;
         const data: any = (globalThis as any).__STORE_DATA__ || {};
         data.categories = clean;

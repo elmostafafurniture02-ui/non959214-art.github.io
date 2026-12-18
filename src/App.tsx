@@ -289,7 +289,7 @@ function SeasonLayer() {
         </div>
     );
 }
-import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverFor, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- عنوان ووصف وصورة المشاركة ---------- */
@@ -1250,7 +1250,7 @@ function Home() {
                         <CategoryTile
                             key={cat.id}
                             cat={cat}
-                            image={categoryCoverForDay(cat.id, storeNoonCycleNumber(), cat.image)}
+                            image={categoryCoverFor(cat, storeNoonCycleNumber())}
                             empty={!products.some((p) => p.categoryId === cat.id)}
                         />
                         ))}

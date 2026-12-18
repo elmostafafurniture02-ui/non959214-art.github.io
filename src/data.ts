@@ -273,7 +273,9 @@ export const mapDirectionsUrl = `https://www.google.com/maps/search/?api=1&query
 // كل أزرار الواتساب في الموقع اتفعّلت على رقم المتجر بناءً على طلبها.
 export const whatsappReady = true;
 
-export type Category = { id: string; name: string; count: number; image: string };
+// order: رقم الترتيب اليدوي من اللوحة (اختياري — أصغر رقم يطلع الأول). لو فاضي، الترتيب هو ترتيب اللستة.
+// autoImage: صورة القسم تتغير لوحدها كل ٣ أيام (الافتراضي). لو اتقفلت، الصورة اللي مختارها تفضل ثابتة.
+export type Category = { id: string; name: string; count: number; image: string; order?: number | null; autoImage?: boolean };
 
 // صورة كل قسم: موديل واضح ومضوء من شغلها، بيتقرأ كإنه أوضة القسم على الموبايل.
 const defaultCategories: Category[] = [
@@ -294,7 +296,26 @@ export const categories: Category[] = LIVE && Array.isArray(LIVE.categories) && 
 // أقسام الرئيسية: صفوف المنتجات اللي بتظهر في الرئيسية، بترتيبها وعنوانها وعددها.
 // بتيجي من docs/home-sections.json (صفحة «أقسام الرئيسية» في اللوحة)، ولو الملف مش موجود
 // بنكمل بالصفوف الثلاثة القديمة زي ما كانت.
-export type HomeSection = { title: string; type: string; count: number; visible: boolean };
+export type HomeSection = { title: string; type: string; count: number; visible: boolean; order?: number | null };
+
+// رقم الترتيب: الأرقام بتيجي قبل اللي من غير رقم، وكل مجموعة بترتيب اللستة جواها.
+const manualOrder = (v: unknown): number | null => {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+};
+const sortByManualOrder = <T extends { order?: number | null }>(list: T[]): T[] => {
+    if (!list.some((x) => manualOrder(x.order) !== null)) return list;
+    return list
+        .map((x, i) => ({ x, i, o: manualOrder(x.order) }))
+        .sort((a, b) => {
+            if (a.o !== null && b.o !== null) return a.o - b.o || a.i - b.i;
+            if (a.o !== null) return -1;
+            if (b.o !== null) return 1;
+            return a.i - b.i;
+        })
+        .map((r) => r.x);
+};
 
 const defaultHomeSections: HomeSection[] = [
     { title: 'منتجات مميزة', type: 'featured', count: 3, visible: true },
@@ -312,8 +333,9 @@ export const homeSections: HomeSection[] = (() => {
             type: String(x.type || 'featured'),
             count: Math.max(1, Math.min(12, Number(x.count) || 3)),
             visible: x.visible !== false,
+            order: manualOrder(x.order),
         }));
-    return clean.length > 0 ? clean : defaultHomeSections;
+    return clean.length > 0 ? sortByManualOrder(clean) : defaultHomeSections;
 })();
 
 
@@ -365,12 +387,18 @@ export const categoryCoverForDay = (catId: string, day: number, fallback: string
     return pool[((step % pool.length) + pool.length) % pool.length];
 };
 
+// صورة غلاف القسم: لو «تتغير لوحدها» مقفولة من اللوحة، الصورة المختارة بتفضل ثابتة.
+export const categoryCoverFor = (cat: Category, day: number): string =>
+    cat.autoImage === false ? cat.image : categoryCoverForDay(cat.id, day, cat.image);
+
 // ترتيب الفئات في الصفحة الرئيسية زي ما طلبته: مطبخ، ركنة، انتريه، غرف نوم، صالون، غرف اطفال، سفرة، وبعدهم الباقي.
+// ولو أم هيما كتبت أرقام ترتيب في اللوحة، الأرقام هي اللي بتمشي (أصغر رقم الأول) وبتغلب الترتيب الثابت ده.
 const homeCategoryOrder = ['720', '724', '725', '722', '730', '723', '721'];
-export const orderedCategories: Category[] = [
+const defaultOrderedCategories: Category[] = [
     ...homeCategoryOrder.map((id) => categories.find((c) => c.id === id)).filter((c): c is Category => !!c),
     ...categories.filter((c) => !homeCategoryOrder.includes(c.id)),
 ];
+export const orderedCategories: Category[] = sortByManualOrder(defaultOrderedCategories);
 
 export type Product = {
     id: string;
