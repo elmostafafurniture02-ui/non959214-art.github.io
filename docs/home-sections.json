@@ -4,8 +4,7 @@
       "title": "منتجات مميزة",
       "type": "featured",
       "count": 3,
-      "visible": true,
-      "order": 2
+      "visible": true
     },
     {
       "title": "عرض اليوم",
@@ -17,8 +16,7 @@
       "title": "الأكثر طلبًا",
       "type": "best",
       "count": 3,
-      "visible": true,
-      "order": 1
+      "visible": true
     }
   ]
 }
