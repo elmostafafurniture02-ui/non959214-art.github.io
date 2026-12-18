@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import './fonts.css';
 import './style.css';
-import { setPinnedCycle } from './data';
 
 // كروم بيبعت beforeinstallprompt مرة واحدة وبدري، غالبًا قبل ما الواجهة تتركّب
 // (الصفحة بتستنى products.json الأول). فبنمسك الحدث هنا على طول ونحتفظ بيه،
@@ -197,7 +196,10 @@ async function loadHomeSections() {
     await Promise.all([loadTheme(), loadCategories(), loadHomeSections(), loadCategoryStamps()]);
     // ترتيب اليوم: لو الاختيار في المظهر «ثابت»، بنقفل على رقم الدورة المسجّل في theme.json
     // (بيتكتب تلقائي وقت النشر). أي حاجة تانية = الترتيب بيتغير كل يوم زي العادي.
+    // الاستيراد هنا بالديناميك مش فوق: data.ts بيقرا المنتجات وقت تحميله، فلازم يكون
+    // بعد loadLiveData عشان ياخد المنتجات الحقيقية مش نسخة الكود.
     {
+        const { setPinnedCycle } = await import('./data');
         const theme = (globalThis as any).__STORE_THEME__ || {};
         setPinnedCycle(theme.dailyOrderMode === 'fixed' ? Number(theme.pinnedCycle) : null);
     }
