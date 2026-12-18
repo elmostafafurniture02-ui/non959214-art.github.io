@@ -185,6 +185,15 @@ const OCCASION_ART: Record<string, JSX.Element> = {
             <path d="M24 55c7 0 10-4 10-8-6 0-10 3-10 8z" />
         </svg>
     ),
+    mothers: (
+        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+            <path d="M22 30c-6-5-10-8-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-4 7-10 12z" />
+            <circle cx="34" cy="50" r="3.2" />
+            <path d="M34 44.6c3 0 4.6 1.8 4.6 4.2M34 55.4c-3 0-4.6-1.8-4.6-4.2" />
+            <path d="M20 34v34" />
+            <path d="M20 46c-6 0-9-3-9-7 5 0 9 3 9 7z" />
+        </svg>
+    ),
     weddings: (
         <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
             <circle cx="16" cy="17" r="5.5" />
