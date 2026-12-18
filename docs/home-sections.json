@@ -19,7 +19,14 @@
       "type": "best",
       "count": 3,
       "visible": true,
-      "order": 2
+      "order": 2,
+      "imageSource": "custom",
+      "rotation": "fixed",
+      "codes": [
+        "mos-100",
+        "mos-101",
+        "mos-102"
+      ]
     }
   ]
 }
