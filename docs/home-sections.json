@@ -4,19 +4,22 @@
       "title": "منتجات مميزة",
       "type": "featured",
       "count": 3,
-      "visible": true
+      "visible": true,
+      "order": 3
     },
     {
       "title": "عرض اليوم",
       "type": "offer",
       "count": 3,
-      "visible": true
+      "visible": true,
+      "order": 1
     },
     {
       "title": "الأكثر طلبًا",
       "type": "best",
       "count": 3,
-      "visible": true
+      "visible": true,
+      "order": 2
     }
   ]
 }

@@ -332,7 +332,7 @@ function SeasonLayer() {
         </div>
     );
 }
-import { bestSellerPool, categories, categoryCoverFor, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverFor, categoryOrderForDay, firstOfCategoryForDay, homeRowForSection, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- عنوان ووصف وصورة المشاركة ---------- */
@@ -1157,10 +1157,11 @@ function Home() {
     });
     // كل صفوف اليوم بتتحسب مرة واحدة، وبعضها ما بيتكررش فيها موديل.
     // اليوم هنا هو دورة ١٢ الضهر بتوقيت القاهرة: الصفوف بتتقلب الضهر مش نص الليل.
-    const rows = useMemo(() => {
-        const day = storeNoonCycleNumber();
-        return homeRowsForDay(day, bestSellerPool, firstOfCategoryForDay(day));
-    }, []);
+    const homeDay = useMemo(() => storeNoonCycleNumber(), []);
+    const rows = useMemo(
+        () => homeRowsForDay(homeDay, bestSellerPool, firstOfCategoryForDay(homeDay)),
+        [homeDay],
+    );
     // لعبة الطريق: قسم في آخر الصفحة الرئيسية، وبتتفتح كمان من لينك المشاركه ?game=road
     const [roadOpen, setRoadOpen] = useState(false);
     useEffect(() => {
@@ -1194,14 +1195,14 @@ function Home() {
                         : sec.type === 'best' ? rows.best
                             : sec.type === 'new' ? newestProducts
                                 : rows.featured;
-                return { ...sec, items: pool.slice(0, sec.count) };
+                // «أنا أختار»: الصف بياخد أكوادها (وبيتغير بينها كل يوم أو يثبت)، والتلقائي بيكمّل لو ناقص.
+                return { ...sec, items: homeRowForSection(sec, homeDay, pool) };
             })
             .filter((sec) => sec.items.length > 0),
-        [rows, newestProducts],
+        [rows, newestProducts, homeDay],
     );
-    // «الأكثر طلبًا» بيتحط بعد شريط الأقسام على طول، وباقي الأقسام بترتيب اللوحة زي ما هي.
-    const pinnedBest = homeSectionRows.find((sec) => sec.type === 'best');
-    const otherSections = homeSectionRows.filter((sec) => sec !== pinnedBest);
+    // ترتيب الصفوف بقى زي ما هي مرتبة في اللوحة (أرقام الترتيب) — من غير أي صف مثبّت.
+    const orderedSections = homeSectionRows;
     const renderHomeSection = (sec: typeof homeSectionRows[number]) => {
         const eyebrow = sec.type === 'offer' ? 'اليوم فقط'
             : sec.type === 'best' ? 'مختارات العملاء'
@@ -1299,8 +1300,7 @@ function Home() {
                     </div>
             </section>
 
-            {pinnedBest && renderHomeSection(pinnedBest)}
-            {otherSections.map((sec) => renderHomeSection(sec))}
+            {orderedSections.map((sec) => renderHomeSection(sec))}
 
             <section className="store-road-sec">
                 <p className="store-road-eyebrow">لعبة جديدة</p>

@@ -296,7 +296,18 @@ export const categories: Category[] = LIVE && Array.isArray(LIVE.categories) && 
 // أقسام الرئيسية: صفوف المنتجات اللي بتظهر في الرئيسية، بترتيبها وعنوانها وعددها.
 // بتيجي من docs/home-sections.json (صفحة «أقسام الرئيسية» في اللوحة)، ولو الملف مش موجود
 // بنكمل بالصفوف الثلاثة القديمة زي ما كانت.
-export type HomeSection = { title: string; type: string; count: number; visible: boolean; order?: number | null };
+export type HomeSection = {
+    title: string;
+    type: string;
+    count: number;
+    visible: boolean;
+    order?: number | null;
+    // الصور: تلقائي (الموقع يختار، بيتغير كل يوم) أو «أنا أختار» (أكواد من عندها).
+    imageSource?: 'auto' | 'custom';
+    codes?: string[];
+    // «أنا أختار» بس: بتتغير كل يوم بين الأكواد اللي كتبتها، أو ثابتة على أول أكواد.
+    rotation?: 'daily' | 'fixed';
+};
 
 // رقم الترتيب: الأرقام بتيجي قبل اللي من غير رقم، وكل مجموعة بترتيب اللستة جواها.
 const manualOrder = (v: unknown): number | null => {
@@ -334,6 +345,9 @@ export const homeSections: HomeSection[] = (() => {
             count: Math.max(1, Math.min(12, Number(x.count) || 3)),
             visible: x.visible !== false,
             order: manualOrder(x.order),
+            imageSource: x.imageSource === 'custom' ? 'custom' as const : 'auto' as const,
+            codes: Array.isArray(x.codes) ? x.codes.map((c: any) => String(c || '')) : [],
+            rotation: x.rotation === 'fixed' ? 'fixed' as const : 'daily' as const,
         }));
     return clean.length > 0 ? sortByManualOrder(clean) : defaultHomeSections;
 })();
@@ -884,6 +898,54 @@ export const homeRowsForDay = (day: number, pool: string[] = bestSellerPool, avo
         ? takeRow(bestDeck, Math.min(BEST_ROW_SIZE, bestDeck.length), rowStart(Math.floor(day / 2), bestDeck.length, BEST_ROW_SIZE, 5), taken)
         : [];
     return { featured, offer, best };
+};
+
+// ---------- صور أقسام الرئيسية: «أنا أختار» ----------
+// كود المنتج بيتقري بأي شكل: MOS1234 أو mos-1234 أو بمسافات — كله يبقى mos-1234.
+export const normalizeCode = (raw: unknown) =>
+    String(raw || '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/^mos[-_ ]?(\d)/, 'mos-$1');
+
+export const productByCode = new Map(products.map((p) => [normalizeCode(p.id), p]));
+
+// صف القسم: لو «أنا أختار» وفيه أكواد صالحة، بناخد منها. الأكواد الغلط أو المنتج
+// اللي مش موجود بيتجاهل بهدوء، ولو العدد مش كفاية بنكمّل من التلقائي عشان الصف ما يبانش مكسور.
+export const homeRowForSection = (
+    sec: HomeSection,
+    day: number,
+    autoPool: Product[],
+    byCode: Map<string, Product> = productByCode,
+): Product[] => {
+    const count = Math.max(1, sec.count);
+    const auto = autoPool.slice(0, count);
+    if (sec.imageSource !== 'custom') return auto;
+    const wanted: Product[] = [];
+    const seen = new Set<string>();
+    for (const raw of sec.codes || []) {
+        const p = byCode.get(normalizeCode(raw));
+        if (!p || seen.has(p.id)) continue;
+        seen.add(p.id);
+        wanted.push(p);
+    }
+    if (wanted.length === 0) return auto;
+    let picked: Product[];
+    if (sec.rotation === 'fixed') {
+        picked = wanted.slice(0, count);
+    } else {
+        const n = wanted.length;
+        const start = ((day % n) + n) % n;
+        picked = Array.from({ length: Math.min(count, n) }, (_, i) => wanted[(start + i) % n]);
+    }
+    if (picked.length < count) {
+        for (const p of auto) {
+            if (picked.length >= count) break;
+            if (!picked.some((x) => x.id === p.id)) picked.push(p);
+        }
+    }
+    return picked.slice(0, count);
 };
 
 export const money = (n: number) => `${n.toLocaleString('en-US')} ج.م`;
