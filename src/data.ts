@@ -291,6 +291,32 @@ const defaultCategories: Category[] = [
 
 export const categories: Category[] = LIVE && Array.isArray(LIVE.categories) && LIVE.categories.length > 0 ? LIVE.categories : defaultCategories;
 
+// أقسام الرئيسية: صفوف المنتجات اللي بتظهر في الرئيسية، بترتيبها وعنوانها وعددها.
+// بتيجي من docs/home-sections.json (صفحة «أقسام الرئيسية» في اللوحة)، ولو الملف مش موجود
+// بنكمل بالصفوف الثلاثة القديمة زي ما كانت.
+export type HomeSection = { title: string; type: string; count: number; visible: boolean };
+
+const defaultHomeSections: HomeSection[] = [
+    { title: 'منتجات مميزة', type: 'featured', count: 4, visible: true },
+    { title: 'عرض اليوم', type: 'offer', count: 2, visible: true },
+    { title: 'الأكثر طلبًا', type: 'best', count: 4, visible: true },
+];
+
+export const homeSections: HomeSection[] = (() => {
+    const list = LIVE && Array.isArray(LIVE.homeSections) ? LIVE.homeSections : null;
+    if (!list || list.length === 0) return defaultHomeSections;
+    const clean = list
+        .filter((x: any) => x && typeof x.title === 'string' && x.title.trim())
+        .map((x: any) => ({
+            title: String(x.title).trim(),
+            type: String(x.type || 'featured'),
+            count: Math.max(1, Math.min(12, Number(x.count) || 3)),
+            visible: x.visible !== false,
+        }));
+    return clean.length > 0 ? clean : defaultHomeSections;
+})();
+
+
 // صورة كل قسم بتتغير كل ٣ أيام: بنلف على موديلات القسم نفسه بس،
 // ومختارين من كل قسم أحسن صوره الواضحة، عشان الغلاف يفضل يقرأ كإنه القسم.
 const categoryCoverPools: Record<string, string[]> = {

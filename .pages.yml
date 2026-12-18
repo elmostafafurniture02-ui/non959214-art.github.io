@@ -241,6 +241,55 @@ content:
             default: 0
             description: 'سيبه صفر، الموقع بيحسب العدد لوحده.'
 
+  # أقسام الرئيسية: القايمة اللي بتحدد صفوف المنتجات اللي بتظهر في الرئيسية وترتيبها.
+  - name: homesections
+    label: أقسام الرئيسية
+    type: file
+    path: docs/home-sections.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: sections
+        label: أقسام الرئيسية
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: العنوان
+            type: string
+            required: true
+            description: 'اللي هيظهر للعميل فوق القسم، زي: وصل حديثًا'
+          - name: type
+            label: النوع
+            type: select
+            default: featured
+            options:
+              values:
+                - value: featured
+                  label: منتجات مميزة
+                - value: best
+                  label: الأكثر طلبًا
+                - value: offer
+                  label: عرض اليوم
+                - value: new
+                  label: وصل حديثًا
+            description: 'منتجات مميزة والأكثر طلبًا وعرض اليوم بيتغيروا كل يوم لوحدهم. وصل حديثًا = آخر الموديلات اللي اتضافت.'
+          - name: count
+            label: عدد المنتجات
+            type: number
+            default: 3
+            description: 'الكروت بتترص ٣ في الصف على الموبايل، فخليها ٣ أو ٦ لو عايزة صفوف كاملة'
+          - name: visible
+            label: يظهر
+            type: boolean
+            default: true
+            description: 'اقفليه عشان القسم يختفي من الرئيسية من غير ما يتمسح'
+
   # المظهر: ألوان الموقع واللوجو. بيتحفظ في docs/theme.json والموقع بيقراه أول ما يفتح.
   # القيم اللي تحت هي نفس ألوان الموقع الحالية بالظبط — لو مسحتِ قيمة، الموقع بيرجع للون الأصلي.
   - name: theme

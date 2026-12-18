@@ -61,7 +61,7 @@ function SeasonLayer() {
         </div>
     );
 }
-import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverForDay, categoryOrderForDay, firstOfCategoryForDay, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- عنوان ووصف وصورة المشاركة ---------- */
@@ -885,7 +885,6 @@ function Home() {
         const day = storeNoonCycleNumber();
         return homeRowsForDay(day, bestSellerPool, firstOfCategoryForDay(day));
     }, []);
-    const isMobile = useIsMobile();
     // لعبة الطريق: قسم في آخر الصفحة الرئيسية، وبتتفتح كمان من لينك المشاركه ?game=road
     const [roadOpen, setRoadOpen] = useState(false);
     useEffect(() => {
@@ -899,15 +898,31 @@ function Home() {
         }, 1300);
         return () => window.clearTimeout(id);
     }, []);
-    // عدد كروت صف اليوم: ٣ على الموبايل (زي الشبكة ٣ في الصف) و٤ على الديسكتوب، عشان مايفضلش كارت لوحده في صف تاني.
-    const featuredToday = isMobile ? rows.featured.slice(0, 3) : rows.featured;
-    const offerToday = rows.offer;
-    // موديل عليه عرض اليوم (سعر قبل وبعد) — لو مفيش، بلوك العرض القديم بيفضل زي ما هو
+    // موديل عليه عرض اليوم (سعر قبل وبعد) — لو مفيش، القسم بيبقى صف منتجات عادي
     const offerProduct = useMemo(
         () => products.find((p) => typeof p.offerOldPrice === 'number' && typeof p.offerNewPrice === 'number'),
         [],
     );
-    const bestToday = isMobile ? rows.best.slice(0, 3) : rows.best;
+    // أقسام الرئيسية بتيجي من اللوحة (docs/home-sections.json): العنوان والنوع والعدد والترتيب.
+    // كل نوع بياخد منتجاته من نفس التوزيع اليومي القديم، فاختيار المنتجات نفسه ما اتغيرش.
+    const newestProducts = useMemo(
+        () => [...products].sort((a, b) => Number(String(b.id).replace(/\D/g, '')) - Number(String(a.id).replace(/\D/g, ''))),
+        [],
+    );
+    const homeSectionRows = useMemo(
+        () => homeSections
+            .filter((sec) => sec.visible)
+            .map((sec) => {
+                const pool =
+                    sec.type === 'offer' ? rows.offer
+                        : sec.type === 'best' ? rows.best
+                            : sec.type === 'new' ? newestProducts
+                                : rows.featured;
+                return { ...sec, items: pool.slice(0, sec.count) };
+            })
+            .filter((sec) => sec.items.length > 0),
+        [rows, newestProducts],
+    );
     return (
         <Shell>
             <section className="store-hero">
@@ -971,52 +986,40 @@ function Home() {
                     </div>
             </section>
 
-            <section className="store-sec store-sec-focus">
-                <div className="store-sec-head">
-                    <div>
-                        <p className="store-eyebrow">مختارات</p>
-                        <h2 className="store-sec-title">منتجات مميزة</h2>
-                        <p className="store-sec-sub">{`${arabicNum(featuredToday.length)} موديلات مختارة، بتتغير كل يوم`}</p>
-                    </div>
-                    </div>
-                <div className="store-sec-tools">
-                    <Link className="store-all" to="/search">عرض الكل ←</Link>
-                    </div>
-                <div className="store-grid store-featured-grid">
-                    {featuredToday.map((p) => <ProductCard key={p.id} product={p} />)}
-                    </div>
-            </section>
-
-            {offerProduct ? (
-                <OfferBanner product={offerProduct} />
-            ) : (
-                <section className="store-sec store-sec-focus">
-                    <div className="store-sec-head">
-                        <div>
-                            <p className="store-eyebrow">اليوم فقط</p>
-                            <h2 className="store-sec-title">عرض اليوم</h2>
-                            <p className="store-sec-sub">موديلين مختارين لليوم، وبكرة غيرهم</p>
+            {homeSectionRows.map((sec) => {
+                const eyebrow = sec.type === 'offer' ? 'اليوم فقط'
+                    : sec.type === 'best' ? 'مختارات العملاء'
+                        : sec.type === 'new' ? 'وصل حديثًا'
+                            : 'مختارات';
+                const sub = sec.type === 'offer' ? 'مختارين لليوم، وبكرة غيرهم'
+                    : sec.type === 'new' ? 'آخر اللي وصل المعرض'
+                        : sec.type === 'featured' ? `${arabicNum(sec.items.length)} موديلات مختارة، بتتغير كل يوم`
+                            : '';
+                const grid = sec.type === 'offer' ? 'store-grid store-offer-grid'
+                    : sec.type === 'best' ? 'store-grid store-best-grid'
+                        : 'store-grid store-featured-grid';
+                const showAll = sec.type === 'featured' || sec.type === 'new';
+                if (sec.type === 'offer' && offerProduct) return <OfferBanner key={`${sec.type}-${sec.title}`} product={offerProduct} />;
+                return (
+                    <section key={`${sec.type}-${sec.title}`} className="store-sec store-sec-focus">
+                        <div className="store-sec-head">
+                            <div>
+                                <p className="store-eyebrow">{eyebrow}</p>
+                                <h2 className="store-sec-title">{sec.title}</h2>
+                                {sub && <p className="store-sec-sub">{sub}</p>}
                             </div>
-                    </div>
-                    <div className="store-grid store-offer-grid">
-                        {offerToday.map((p) => <ProductCard key={p.id} product={p} badgeSlot />)}
-                    </div>
-                </section>
-                )}
-
-            {bestToday.length > 0 && (
-                <section className="store-sec store-sec-focus">
-                    <div className="store-sec-head">
-                        <div>
-                            <p className="store-eyebrow">مختارات العملاء</p>
-                            <h2 className="store-sec-title">الأكثر طلباً</h2>
+                        </div>
+                        {showAll && (
+                            <div className="store-sec-tools">
+                                <Link className="store-all" to="/search">عرض الكل ←</Link>
                             </div>
-                    </div>
-                    <div className="store-grid store-best-grid">
-                        {bestToday.map((p) => <ProductCard key={p.id} product={p} />)}
-                    </div>
-                </section>
-                )}
+                        )}
+                        <div className={grid}>
+                            {sec.items.map((p) => <ProductCard key={p.id} product={p} badgeSlot={sec.type === 'offer'} />)}
+                        </div>
+                    </section>
+                );
+            })}
 
             <section className="store-road-sec">
                 <p className="store-road-eyebrow">لعبة جديدة</p>

@@ -21,7 +21,7 @@ window.addEventListener('appinstalled', () => {
 // كتالوج المنتجات في ملف واحد جانب الموقع (products.json)، ولوحة التحكم بتعدّله.
 // كل نسخة من الموقع بتقرأ ملفها هي من نفس الدومين اللي فاتح منه، فمفيش نسخة
 // معتمدة على التانية: أي استضافة يتحط عليها المتجر بتشتغل لوحدها.
-type LiveData = { products: any[] };
+type LiveData = { products: any[]; categories?: any[]; homeSections?: any[] };
 
 async function loadLiveData() {
     try {
@@ -42,6 +42,10 @@ async function loadLiveData() {
             if ((!Array.isArray((data as any).categories) || (data as any).categories.length === 0) &&
                 Array.isArray(prev.categories) && prev.categories.length > 0) {
                 (data as any).categories = prev.categories;
+            }
+            if ((!Array.isArray((data as any).homeSections) || (data as any).homeSections.length === 0) &&
+                Array.isArray(prev.homeSections) && prev.homeSections.length > 0) {
+                (data as any).homeSections = prev.homeSections;
             }
             (globalThis as any).__STORE_DATA__ = data;
         }
@@ -129,11 +133,39 @@ async function loadCategories() {
     }
 }
 
+// أقسام الرئيسية: صفوف المنتجات اللي بتظهر في الرئيسية (docs/home-sections.json).
+async function loadHomeSections() {
+    try {
+        let res: Response | null = null;
+        for (let attempt = 0; attempt < 2 && !res; attempt++) {
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 8000);
+                const r = await fetch(`/home-sections.json?v=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
+                clearTimeout(timer);
+                if (r.ok) res = r;
+                else if (attempt === 0) await new Promise((ok) => setTimeout(ok, 400));
+            } catch {
+                if (attempt === 0) await new Promise((ok) => setTimeout(ok, 400));
+            }
+        }
+        if (!res) return;
+        const json = await res.json();
+        const list = Array.isArray(json) ? json : json && Array.isArray(json.sections) ? json.sections : null;
+        if (!list || list.length === 0) return;
+        const data: any = (globalThis as any).__STORE_DATA__ || {};
+        data.homeSections = list;
+        (globalThis as any).__STORE_DATA__ = data;
+    } catch {
+        /* مفيش home-sections.json؟ بنكمل بالصفوف الافتراضية */
+    }
+}
+
 (async () => {
     // الأقسام لازم تتحط بعد المنتجات: loadLiveData بيستبدل __STORE_DATA__ كله،
     // فلو جت الأول كان الأقسام بتتمسح وترجع لأقسام الكود.
     await loadLiveData();
-    await Promise.all([loadTheme(), loadCategories()]);
+    await Promise.all([loadTheme(), loadCategories(), loadHomeSections()]);
     const { App } = await import('./App');
     createRoot(document.getElementById('root')!).render(
         <BrowserRouter>
