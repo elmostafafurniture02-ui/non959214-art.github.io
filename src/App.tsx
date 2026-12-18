@@ -927,6 +927,43 @@ function Home() {
             .filter((sec) => sec.items.length > 0),
         [rows, newestProducts],
     );
+    // «الأكثر طلبًا» بيتحط بعد شريط الأقسام على طول، وباقي الأقسام بترتيب اللوحة زي ما هي.
+    const pinnedBest = homeSectionRows.find((sec) => sec.type === 'best');
+    const otherSections = homeSectionRows.filter((sec) => sec !== pinnedBest);
+    const renderHomeSection = (sec: typeof homeSectionRows[number]) => {
+        const eyebrow = sec.type === 'offer' ? 'اليوم فقط'
+            : sec.type === 'best' ? 'مختارات العملاء'
+                : sec.type === 'new' ? 'وصل حديثًا'
+                    : 'مختارات';
+        const sub = sec.type === 'offer' ? 'مختارين لليوم، وبكرة غيرهم'
+            : sec.type === 'new' ? 'آخر اللي وصل المعرض'
+                : sec.type === 'featured' ? `${arabicNum(sec.items.length)} موديلات مختارة، بتتغير كل يوم`
+                    : '';
+        const grid = sec.type === 'offer' ? 'store-grid store-offer-grid'
+            : sec.type === 'best' ? 'store-grid store-best-grid'
+                : 'store-grid store-featured-grid';
+        const showAll = sec.type === 'featured' || sec.type === 'new';
+        if (sec.type === 'offer' && offerProduct) return <OfferBanner key={`${sec.type}-${sec.title}`} product={offerProduct} />;
+        return (
+            <section key={`${sec.type}-${sec.title}`} className="store-sec store-sec-focus">
+                <div className="store-sec-head">
+                    <div>
+                        <p className="store-eyebrow">{eyebrow}</p>
+                        <h2 className="store-sec-title">{sec.title}</h2>
+                        {sub && <p className="store-sec-sub">{sub}</p>}
+                    </div>
+                </div>
+                {showAll && (
+                    <div className="store-sec-tools">
+                        <Link className="store-all" to="/search">عرض الكل ←</Link>
+                    </div>
+                )}
+                <div className={grid}>
+                    {sec.items.map((p) => <ProductCard key={p.id} product={p} badgeSlot={sec.type === 'offer'} />)}
+                </div>
+            </section>
+        );
+    };
     return (
         <Shell>
             <section className="store-hero">
@@ -990,40 +1027,8 @@ function Home() {
                     </div>
             </section>
 
-            {homeSectionRows.map((sec) => {
-                const eyebrow = sec.type === 'offer' ? 'اليوم فقط'
-                    : sec.type === 'best' ? 'مختارات العملاء'
-                        : sec.type === 'new' ? 'وصل حديثًا'
-                            : 'مختارات';
-                const sub = sec.type === 'offer' ? 'مختارين لليوم، وبكرة غيرهم'
-                    : sec.type === 'new' ? 'آخر اللي وصل المعرض'
-                        : sec.type === 'featured' ? `${arabicNum(sec.items.length)} موديلات مختارة، بتتغير كل يوم`
-                            : '';
-                const grid = sec.type === 'offer' ? 'store-grid store-offer-grid'
-                    : sec.type === 'best' ? 'store-grid store-best-grid'
-                        : 'store-grid store-featured-grid';
-                const showAll = sec.type === 'featured' || sec.type === 'new';
-                if (sec.type === 'offer' && offerProduct) return <OfferBanner key={`${sec.type}-${sec.title}`} product={offerProduct} />;
-                return (
-                    <section key={`${sec.type}-${sec.title}`} className="store-sec store-sec-focus">
-                        <div className="store-sec-head">
-                            <div>
-                                <p className="store-eyebrow">{eyebrow}</p>
-                                <h2 className="store-sec-title">{sec.title}</h2>
-                                {sub && <p className="store-sec-sub">{sub}</p>}
-                            </div>
-                        </div>
-                        {showAll && (
-                            <div className="store-sec-tools">
-                                <Link className="store-all" to="/search">عرض الكل ←</Link>
-                            </div>
-                        )}
-                        <div className={grid}>
-                            {sec.items.map((p) => <ProductCard key={p.id} product={p} badgeSlot={sec.type === 'offer'} />)}
-                        </div>
-                    </section>
-                );
-            })}
+            {pinnedBest && renderHomeSection(pinnedBest)}
+            {otherSections.map((sec) => renderHomeSection(sec))}
 
             <section className="store-road-sec">
                 <p className="store-road-eyebrow">لعبة جديدة</p>
