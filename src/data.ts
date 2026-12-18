@@ -387,9 +387,28 @@ export const categoryCoverForDay = (catId: string, day: number, fallback: string
     return pool[((step % pool.length) + pool.length) % pool.length];
 };
 
-// صورة غلاف القسم: لو «تتغير لوحدها» مقفولة من اللوحة، الصورة المختارة بتفضل ثابتة.
-export const categoryCoverFor = (cat: Category, day: number): string =>
-    cat.autoImage === false ? cat.image : categoryCoverForDay(cat.id, day, cat.image);
+// تواريخ تغيير صورة كل قسم (docs/categories-state.json، بيتولّد مع كل نشرة).
+export type CategoryImageStamp = { image: string; changedAt: string };
+export const categoryImageStamps: Record<string, CategoryImageStamp> =
+    LIVE && LIVE.categoryStamps && typeof LIVE.categoryStamps === 'object' ? LIVE.categoryStamps : {};
+
+// صورة غلاف القسم:
+// - المفتاح مقفول: الصورة المختارة ثابتة.
+// - المفتاح شغال والصورة اتغيرت في آخر ٣ أيام: الصورة المختارة هي اللي تظهر.
+// - غير كده: الدوران العادي كل ٣ أيام على صور القسم.
+const IMAGE_HOLD_MS = 3 * 24 * 60 * 60 * 1000;
+export const categoryCoverFor = (cat: Category, day: number, nowMs: number = Date.now()): string => {
+    if (cat.autoImage === false) return cat.image;
+    const st = categoryImageStamps[cat.id];
+    if (cat.image && st && st.image === cat.image && st.changedAt) {
+        const at = Date.parse(st.changedAt);
+        if (Number.isFinite(at)) {
+            const age = nowMs - at;
+            if (age >= 0 && age < IMAGE_HOLD_MS) return cat.image;
+        }
+    }
+    return categoryCoverForDay(cat.id, day, cat.image);
+};
 
 // ترتيب الفئات في الصفحة الرئيسية زي ما طلبته: مطبخ، ركنة، انتريه، غرف نوم، صالون، غرف اطفال، سفرة، وبعدهم الباقي.
 // ولو أم هيما كتبت أرقام ترتيب في اللوحة، الأرقام هي اللي بتمشي (أصغر رقم الأول) وبتغلب الترتيب الثابت ده.

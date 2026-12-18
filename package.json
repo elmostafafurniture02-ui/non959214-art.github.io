@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "node scripts/inbox-merge.mjs && vite build && node scripts/postbuild.mjs && node scripts/gen-lookup.mjs && node scripts/gen-wa-catalog.mjs",
+    "build": "node scripts/inbox-merge.mjs && vite build && node scripts/postbuild.mjs && node scripts/gen-lookup.mjs && node scripts/gen-wa-catalog.mjs && node -e \"import('./scripts/cat-state.mjs').then(m=>m.stampCategoryImages({catsPath:'docs/categories.json',statePath:'docs/categories-state.json'}))\"",
     "dev": "vite",
     "gen-data": "node scripts/gen-data.mjs",
     "gen-lookup": "node scripts/gen-lookup.mjs",

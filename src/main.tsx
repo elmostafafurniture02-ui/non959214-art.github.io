@@ -146,6 +146,21 @@ async function loadCategories() {
     }
 }
 
+// تواريخ تغيير صور الأقسام (docs/categories-state.json): بيتولّد مع كل نشرة.
+async function loadCategoryStamps() {
+    try {
+        const r = await fetch(`/categories-state.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!r.ok) return;
+        const json = await r.json();
+        if (!json || typeof json !== 'object') return;
+        const data: any = (globalThis as any).__STORE_DATA__ || {};
+        data.categoryStamps = json;
+        (globalThis as any).__STORE_DATA__ = data;
+    } catch {
+        /* مفيش ملف؟ الدوران بيكمل زي ما هو */
+    }
+}
+
 // أقسام الرئيسية: صفوف المنتجات اللي بتظهر في الرئيسية (docs/home-sections.json).
 async function loadHomeSections() {
     try {
@@ -178,7 +193,7 @@ async function loadHomeSections() {
     // الأقسام لازم تتحط بعد المنتجات: loadLiveData بيستبدل __STORE_DATA__ كله،
     // فلو جت الأول كان الأقسام بتتمسح وترجع لأقسام الكود.
     await loadLiveData();
-    await Promise.all([loadTheme(), loadCategories(), loadHomeSections()]);
+    await Promise.all([loadTheme(), loadCategories(), loadHomeSections(), loadCategoryStamps()]);
     const { App } = await import('./App');
     createRoot(document.getElementById('root')!).render(
         <BrowserRouter>

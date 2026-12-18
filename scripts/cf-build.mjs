@@ -7,6 +7,7 @@ import { mergeQueue } from './inbox-merge.mjs';
 import { genLookup } from './gen-lookup.mjs';
 import { genStatic } from './gen-static.mjs';
 import { genWaCatalog } from './gen-wa-catalog.mjs';
+import { stampCategoryImages } from './cat-state.mjs';
 
 // الفورم السريع من الموبايل: بنضيف اللي فيه على المنتجات قبل أي توليد
 mergeQueue(process.cwd());
@@ -43,3 +44,11 @@ if (fs.existsSync(path.join(OUT, '404.html'))) throw new Error('404.html لسه 
 // robots.txt و sitemap.xml وصفحة معاينة لكل موديل وقسم (عنوان ووصف وصورة المشاركة).
 genStatic(process.cwd(), { pages: true, outDir: OUT });
 console.log('cf-build: dist ->', fs.readdirSync(OUT).sort().join(', '));
+
+// تواريخ تغيير صور الأقسام: بتتكتب في dist/ مع كل نشرة، فالموقع يعرف
+// امتى أم هيما غيّرت صورة قسم ويعرضها ٣ أيام قبل ما الدوران يرجع.
+try {
+    stampCategoryImages({ catsPath: path.join(OUT, 'categories.json'), statePath: path.join(OUT, 'categories-state.json') });
+} catch (err) {
+    console.warn('cf-build: cat-state اتخطّت —', err.message);
+}
