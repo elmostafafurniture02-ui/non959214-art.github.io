@@ -7,6 +7,64 @@ const logo = (() => {
     const custom = t && typeof t.logo === 'string' ? t.logo.trim() : '';
     return custom || defaultLogo;
 })();
+/* ---------- تنزيل الصور بعلامة مائية: كود الموديل + لوجو المتجر، من المتصفح نفسه ---------- */
+function loadImgEl(src: string): Promise<HTMLImageElement> {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('image-load-failed'));
+        img.src = src;
+    });
+}
+
+// الصورة بتنزل بكادرها الكامل زي ما هي، والعلامة بتترسم صغيرة في ركن واحد (تحت يمين) بشفافية خفيفة.
+async function downloadWatermarked(src: string, code: string) {
+    const img = await loadImgEl(src);
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.drawImage(img, 0, 0);
+    const base = Math.min(canvas.width, canvas.height);
+    const pad = Math.max(6, Math.round(base * 0.03));
+    const logoH = Math.max(16, Math.round(base * 0.09));
+    let textRight = canvas.width - pad;
+    try {
+        const lg = await loadImgEl(logo);
+        const lw = Math.max(1, Math.round(lg.naturalWidth * (logoH / lg.naturalHeight)));
+        ctx.save();
+        ctx.globalAlpha = 0.7;
+        ctx.drawImage(lg, textRight - lw, canvas.height - pad - logoH, lw, logoH);
+        ctx.restore();
+        textRight -= lw + Math.round(base * 0.022);
+    } catch {
+        /* اللوجو مش متاح؟ الكود ينزل لوحده */
+    }
+    const fs = Math.max(11, Math.round(base * 0.04));
+    ctx.save();
+    ctx.globalAlpha = 0.85;
+    ctx.font = `700 ${fs}px system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,0.65)';
+    ctx.shadowBlur = Math.round(fs * 0.55);
+    ctx.fillText(code, textRight, canvas.height - pad);
+    ctx.restore();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${code}.jpg`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
 const mapImg = '/photos/map-minya.jpg';
 const phHeroDefault = '/photos/hero-living-room.jpg';
 // صورة الهيدر بتتغيّر من لوحة التحكم (theme.json → hero)؛ ولو مفيش قيمة بنستخدم صورة المتجر الأصلية.
@@ -1119,7 +1177,7 @@ function CategoryPage({ cat }: { cat: Category }) {
 }
 
 /* ---------- عارض الصور الكبير: تكبير بإصبعين + سحب بين صور الموديل ---------- */
-function PhotoViewer({ shots, index, onIndex, onClose }: { shots: string[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
+function PhotoViewer({ shots, index, onIndex, onClose, code }: { shots: string[]; index: number; onIndex: (i: number) => void; onClose: () => void; code: string }) {
     const [scale, setScale] = useState(1);
     const [pos, setPos] = useState({ x: 0, y: 0 });
     const pts = useRef(new Map<number, { x: number; y: number }>());
@@ -1182,7 +1240,12 @@ function PhotoViewer({ shots, index, onIndex, onClose }: { shots: string[]; inde
         <div className="pdp-viewer" role="dialog" aria-modal="true" aria-label="صور الموديل">
             <div className="pdp-viewer-bar">
                 <span className="pdp-viewer-count">{index + 1} / {shots.length}</span>
-                <button type="button" className="pdp-viewer-close" aria-label="إغلاق" onClick={onClose}>✕</button>
+                <div className="pdp-viewer-tools">
+                    <button type="button" className="pdp-viewer-dl" aria-label="تحميل الصورة" onClick={() => downloadWatermarked(shots[index], code)}>
+                        <IconDownload size={15} /><span>تحميل</span>
+                    </button>
+                    <button type="button" className="pdp-viewer-close" aria-label="إغلاق" onClick={onClose}>✕</button>
+                </div>
             </div>
             <div
                 className="pdp-viewer-stage"
@@ -1285,6 +1348,14 @@ function ProductPage({ product }: { product: Product }) {
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setViewer(true); } }}
                     >
                         <img src={shot} alt={product.name} />
+                        <button
+                            type="button"
+                            className="pdp-dl"
+                            aria-label={`تحميل صورة ${pdpCode}`}
+                            onClick={(e) => { e.stopPropagation(); downloadWatermarked(shot, pdpCode); }}
+                        >
+                            <IconDownload size={15} /><span>تحميل</span>
+                        </button>
                         <span className="pdp-zoom-hint">اضغط للتكبير</span>
                     </div>
                 </div>
@@ -1294,6 +1365,7 @@ function ProductPage({ product }: { product: Product }) {
                         index={Math.max(0, shots.indexOf(shot))}
                         onIndex={(i) => setShot(shots[i])}
                         onClose={() => setViewer(false)}
+                        code={pdpCode}
                     />
                 )}
                 {shotLabel(shot) ? <p className="pdp-color-cap">اللون: {shotLabel(shot)}</p> : null}
@@ -1329,6 +1401,20 @@ function ProductPage({ product }: { product: Product }) {
                         preload="metadata"
                         aria-label={`فيديو ${product.name}`}
                     />
+                    <button
+                        type="button"
+                        className="pdp-video-dl"
+                        onClick={() => {
+                            const a = document.createElement('a');
+                            a.href = product.clip as string;
+                            a.download = `${pdpCode}.mp4`;
+                            document.body.appendChild(a);
+                            a.click();
+                            a.remove();
+                        }}
+                    >
+                        <IconDownload size={15} /><span>تحميل الفيديو</span>
+                    </button>
                 </section> : null}
 
                 <h1 className="pdp-title">{pdpName}</h1>
