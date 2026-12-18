@@ -341,12 +341,19 @@ content:
         description: 'حجم العبارة على الموبايل والكمبيوتر.'
       - name: occasionColor
         label: 'لون خط العبارة'
-        type: string
-        default: '#f5d34a'
-        pattern:
-          regex: '^#[0-9a-fA-F]{6}$'
-          message: 'اكتبي كود اللون بالشكل ده: #f5d34a'
-        description: 'الافتراضي ذهبي المتجر. أي لون فاتح بيبان على الخلفية الغامقة.'
+        type: select
+        default: yellow
+        options:
+          values:
+            - value: yellow
+              label: أصفر (ذهبي المتجر)
+            - value: white
+              label: أبيض
+            - value: brown
+              label: بني
+            - value: black
+              label: أسود
+        description: 'الافتراضي ذهبي المتجر. الأسود بيطلع بهالة فاتحة عشان يبان على الخلفية الغامقة.'
       - name: seasonBanner
         label: 'المناسبات — بانر (شريط أعلى كل الصفحات)'
         type: image

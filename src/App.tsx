@@ -122,6 +122,13 @@ const PHRASE_FONTS: Record<string, string> = {
     kufi: '"NotoKufi", "Cairo", sans-serif',
 };
 const PHRASE_SIZES: Record<string, string> = { sm: '18px', md: '24px', lg: '31px' };
+// ألوان بأسماء عربية بسيطة، والافتراضي ذهبي المتجر (أصفر). الأسود عليه هالة فاتحة عشان يبان على الخلفية الغامقة.
+const PHRASE_COLORS: Record<string, { color: string; glow?: string }> = {
+    yellow: { color: '#f5d34a' },
+    white: { color: '#ffffff' },
+    brown: { color: '#c08a52' },
+    black: { color: '#151515', glow: '0 0 12px rgba(255,255,255,.75), 0 0 3px rgba(255,255,255,.9)' },
+};
 
 function OccasionPhrase() {
     const theme = useTheme();
@@ -141,10 +148,10 @@ function OccasionPhrase() {
     if (!text) return null;
     const family = PHRASE_FONTS[font] || PHRASE_FONTS.naskh;
     const fontSize = PHRASE_SIZES[size] || PHRASE_SIZES.md;
-    const ink = /^#[0-9a-fA-F]{6}$/.test(color) ? color : '';
+    const picked = PHRASE_COLORS[color] || PHRASE_COLORS.yellow;
     return (
         <div className="store-phrase" role="note">
-            <p className="store-phrase-txt" style={{ fontFamily: family, fontSize, color: ink || undefined }}>
+            <p className="store-phrase-txt" style={{ fontFamily: family, fontSize, color: picked.color, textShadow: picked.glow || undefined }}>
                 {text}
             </p>
         </div>
