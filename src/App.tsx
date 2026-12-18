@@ -1210,6 +1210,7 @@ function Home() {
                     </p>
                     <p className="store-hero-line">دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.</p>
                     </div>
+                <OccasionPhrase />
                 <div className="store-hero-copy">
                     <p className="store-eyebrow">أثاث وديكور</p>
                     <h1 className="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</h1>
@@ -1232,8 +1233,6 @@ function Home() {
                     <span className="store-codeband-go" aria-hidden="true">←</span>
                 </a>
             </section>
-
-            <OccasionPhrase />
 
             <section className="store-sec">
                 <div className="store-sec-head">

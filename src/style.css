@@ -1402,7 +1402,16 @@ body { background: #0d0d0f; }
     100% { transform: rotate(-2.2deg); }
 }
 /* عبارة المناسبة: نص في نص الصفحة الرئيسية، سطرين بالكتير، والافتراضي مخفي لو الخانة فاضية. */
+/* العبارة مكانها في الفراغ اللي فوق العنوان الكبير في الهيرو (تحت سطر الثقة وفوق «بيت هادئ…»). */
 .store-phrase { padding: 4px 18px 2px; text-align: center; }
+.store-hero .store-phrase {
+    position: absolute; top: 92px; inset-inline: 18px; z-index: 3;
+    padding: 0; margin: 0;
+}
+.store-hero .store-phrase-txt { max-width: 26ch; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 0 4px rgba(0, 0, 0, 0.55); }
+@media (min-width: 900px) {
+    .store-hero .store-phrase { top: 118px; inset-inline: 24px; }
+}
 .store-phrase-txt {
     margin: 0 auto; max-width: 22ch; color: var(--gold-bright);
     font-weight: 700; line-height: 1.6;
