@@ -688,9 +688,9 @@ body { background: #0d0d0f; }
     .store-hero-top { top: 18px; inset-inline: 24px; }
     .store-hero-line { font-size: 12.5px; max-width: 30ch; }
     .store-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .store-featured-grid { grid-template-columns: repeat(4, 1fr); }
-    .store-offer-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 780px; }
-    .store-best-grid { grid-template-columns: repeat(4, 1fr); }
+    .store-featured-grid { grid-template-columns: repeat(3, 1fr); }
+    .store-offer-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .store-best-grid { grid-template-columns: repeat(3, 1fr); }
     .store-catgrid { grid-template-columns: repeat(4, 1fr); }
     .store-cattiles { grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .store-cat { flex-basis: 168px; }

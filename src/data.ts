@@ -297,9 +297,9 @@ export const categories: Category[] = LIVE && Array.isArray(LIVE.categories) && 
 export type HomeSection = { title: string; type: string; count: number; visible: boolean };
 
 const defaultHomeSections: HomeSection[] = [
-    { title: 'منتجات مميزة', type: 'featured', count: 4, visible: true },
-    { title: 'عرض اليوم', type: 'offer', count: 2, visible: true },
-    { title: 'الأكثر طلبًا', type: 'best', count: 4, visible: true },
+    { title: 'منتجات مميزة', type: 'featured', count: 3, visible: true },
+    { title: 'عرض اليوم', type: 'offer', count: 3, visible: true },
+    { title: 'الأكثر طلبًا', type: 'best', count: 3, visible: true },
 ];
 
 export const homeSections: HomeSection[] = (() => {
