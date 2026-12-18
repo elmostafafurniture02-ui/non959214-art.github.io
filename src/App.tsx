@@ -1118,6 +1118,94 @@ function CategoryPage({ cat }: { cat: Category }) {
     );
 }
 
+/* ---------- عارض الصور الكبير: تكبير بإصبعين + سحب بين صور الموديل ---------- */
+function PhotoViewer({ shots, index, onIndex, onClose }: { shots: string[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
+    const [scale, setScale] = useState(1);
+    const [pos, setPos] = useState({ x: 0, y: 0 });
+    const pts = useRef(new Map<number, { x: number; y: number }>());
+    const start = useRef<{ x: number; y: number; px: number; py: number; scale: number; dist: number } | null>(null);
+
+    useEffect(() => {
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+            if (e.key === 'ArrowLeft' && index < shots.length - 1) onIndex(index + 1);
+            if (e.key === 'ArrowRight' && index > 0) onIndex(index - 1);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+    }, [index, shots.length, onClose, onIndex]);
+
+    useEffect(() => { setScale(1); setPos({ x: 0, y: 0 }); }, [index]);
+
+    const down = (e: React.PointerEvent) => {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pts.current.size === 2) {
+            const [a, b] = Array.from(pts.current.values());
+            start.current = { x: 0, y: 0, px: 0, py: 0, scale, dist: Math.hypot(a.x - b.x, a.y - b.y) };
+        } else {
+            start.current = { x: e.clientX, y: e.clientY, px: pos.x, py: pos.y, scale, dist: 0 };
+        }
+    };
+    const move = (e: React.PointerEvent) => {
+        if (!pts.current.has(e.pointerId)) return;
+        pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const st = start.current;
+        if (!st) return;
+        if (pts.current.size >= 2 && st.dist > 0) {
+            const [a, b] = Array.from(pts.current.values());
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            setScale(Math.min(5, Math.max(1, (st.scale * d) / st.dist)));
+        } else if (pts.current.size === 1) {
+            setPos({ x: st.px + (e.clientX - st.x), y: st.py + (e.clientY - st.y) });
+        }
+    };
+    const up = (e: React.PointerEvent) => {
+        pts.current.delete(e.pointerId);
+        if (pts.current.size > 0) return;
+        const st = start.current;
+        const zoomed = scale > 1.02;
+        if (!zoomed && st && Math.abs(pos.x) > 60) {
+            if (pos.x < 0 && index < shots.length - 1) onIndex(index + 1);
+            else if (pos.x > 0 && index > 0) onIndex(index - 1);
+        }
+        if (!zoomed) setPos({ x: 0, y: 0 });
+        start.current = null;
+    };
+    const wheel = (e: React.WheelEvent) => {
+        if (Math.abs(e.deltaY) < 2) return;
+        setScale((v) => Math.min(5, Math.max(1, v - e.deltaY / 400)));
+    };
+    return (
+        <div className="pdp-viewer" role="dialog" aria-modal="true" aria-label="صور الموديل">
+            <div className="pdp-viewer-bar">
+                <span className="pdp-viewer-count">{index + 1} / {shots.length}</span>
+                <button type="button" className="pdp-viewer-close" aria-label="إغلاق" onClick={onClose}>✕</button>
+            </div>
+            <div
+                className="pdp-viewer-stage"
+                onPointerDown={down}
+                onPointerMove={move}
+                onPointerUp={up}
+                onPointerCancel={up}
+                onWheel={wheel}
+                onDoubleClick={() => setScale((v) => (v > 1.2 ? 1 : 2.6))}
+            >
+                <img src={shots[index]} alt="" draggable={false} style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale})` }} />
+            </div>
+            {shots.length > 1 && (
+                <>
+                    <button type="button" className="pdp-viewer-nav pdp-viewer-next" aria-label="الصورة التالية" onClick={() => index < shots.length - 1 && onIndex(index + 1)}>‹</button>
+                    <button type="button" className="pdp-viewer-nav pdp-viewer-prev" aria-label="الصورة السابقة" onClick={() => index > 0 && onIndex(index - 1)}>›</button>
+                    <p className="pdp-viewer-hint">اسحب بين الصور — قرّب بإصبعين أو دوس مرتين</p>
+                </>
+            )}
+        </div>
+    );
+}
+
 /* ---------- product ---------- */
 
 function ProductPage({ product }: { product: Product }) {
@@ -1128,7 +1216,8 @@ function ProductPage({ product }: { product: Product }) {
     // الموديل ممكن يكون ليه أكتر من صورة (نفس الموديل من زوايا مختلفة): بنعرضهم كمعرض
     const shots = product.photos && product.photos.length > 1 ? product.photos : [product.image];
     const [shot, setShot] = useState(product.image);
-    useEffect(() => { setShot(product.image); }, [product.id, product.image]);
+    const [viewer, setViewer] = useState(false);
+    useEffect(() => { setShot(product.image); setViewer(false); }, [product.id, product.image]);
     // اسم اللون اللي تحت الصورة: بيظهر بس لو الموديل متاح بأكتر من لون في المعرض
     const shotLabel = (src: string) => {
         const i = shots.indexOf(src);
@@ -1187,10 +1276,26 @@ function ProductPage({ product }: { product: Product }) {
         <Shell tabbar={false}>
             <div className="pdp">
                 <div className="pdp-hero">
-                    <div className={`pdp-circle${product.fit === 'contain' ? ' pdp-circle-fit' : ''}`}>
+                    <div
+                        className={`pdp-circle${product.fit === 'contain' ? ' pdp-circle-fit' : ''}`}
+                        role="button"
+                        tabIndex={0}
+                        aria-label="تكبير الصورة"
+                        onClick={() => setViewer(true)}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setViewer(true); } }}
+                    >
                         <img src={shot} alt={product.name} />
+                        <span className="pdp-zoom-hint">اضغط للتكبير</span>
                     </div>
                 </div>
+                {viewer && (
+                    <PhotoViewer
+                        shots={shots}
+                        index={Math.max(0, shots.indexOf(shot))}
+                        onIndex={(i) => setShot(shots[i])}
+                        onClose={() => setViewer(false)}
+                    />
+                )}
                 {shotLabel(shot) ? <p className="pdp-color-cap">اللون: {shotLabel(shot)}</p> : null}
 
                 {shots.length > 1 && <div className="pdp-thumbs" role="tablist" aria-label="صور الموديل">

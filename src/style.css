@@ -443,9 +443,26 @@ body { background: #0d0d0f; }
 .pdp-hero { position: relative; display: flex; justify-content: center; padding: 14px 0 4px; }
 .pdp-circle {
     position: relative; width: 100%; border-radius: 20px; overflow: hidden;
-    border: 1px solid var(--line); background: var(--card); aspect-ratio: 4 / 3;
+    border: 1px solid var(--line); background: var(--card); cursor: zoom-in;
 }
-.pdp-circle img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* الصورة الكبيرة بعرض الصفحة وبنسبتها الأصلية: من غير قص ولا تغيير نسبة */
+.pdp-circle img { display: block; width: 100%; height: auto; object-fit: contain; }
+.pdp-zoom-hint {
+    position: absolute; inset-inline-end: 10px; bottom: 10px;
+    background: rgba(12,12,12,.62); color: #fff; font-size: 11.5px;
+    padding: 5px 10px; border-radius: 999px; pointer-events: none;
+}
+/* عارض الصور الكامل: تكبير بإصبعين + سحب بين صور الموديل */
+.pdp-viewer { position: fixed; inset: 0; z-index: 300; background: #0a0a0a; display: flex; flex-direction: column; touch-action: none; }
+.pdp-viewer-bar { position: absolute; inset-inline: 0; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; z-index: 2; }
+.pdp-viewer-count { color: #f4efe6; font-size: 13px; background: rgba(255,255,255,.12); padding: 4px 10px; border-radius: 999px; }
+.pdp-viewer-close { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 17px; cursor: pointer; }
+.pdp-viewer-stage { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: grab; }
+.pdp-viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; }
+.pdp-viewer-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.pdp-viewer-next { inset-inline-start: 10px; }
+.pdp-viewer-prev { inset-inline-end: 10px; }
+.pdp-viewer-hint { position: absolute; inset-inline: 0; bottom: 16px; text-align: center; color: rgba(255,255,255,.7); font-size: 12px; margin: 0; }
 .pdp-circle-fit { background: var(--card); }
 .pdp-circle-fit img { object-fit: contain; }
 /* معرض صور الموديل: صور صغيرة تحت الصورة الكبيرة، والدوس عليها يغيّر الصورة */
@@ -697,7 +714,7 @@ body { background: #0d0d0f; }
     .store-cats { margin-inline: -24px; padding-inline: 24px; }
     .pdp-marquee { margin-inline: -24px; }
     .pdp-last { margin-inline: -24px; }
-    .pdp-circle { max-width: 520px; margin-inline: auto; }
+    .pdp-circle { max-width: 760px; margin-inline: auto; }
     .pdp-clip video { max-width: 520px; }
     .pdp-clip-cap { max-width: 520px; }
     .pdp-order { max-width: 620px; margin-inline: auto; }
@@ -829,11 +846,13 @@ body { background: #0d0d0f; }
 /* ---------- على الموبايل: كروت المنتجات ٣ في الصف زي كروت الأقسام الرئيسية ---------- */
 @media (max-width: 767px) {
     .store-grid, .store-featured-grid, .store-offer-grid, .store-best-grid {
-        grid-template-columns: repeat(3, 1fr); gap: 8px;
+        grid-template-columns: repeat(2, 1fr); gap: 10px;
     }
-    .store-card { border-radius: 12px; }
-    /* الصورة مربعة زي كروت الأقسام، عشان الكارت ميبقاش طويل */
-    .store-card-media { aspect-ratio: 1 / 1; height: auto; }
+    .store-card { border-radius: 14px; }
+    /* كرتين في الصف: الصورة بتاخد عرض الكارت كامل وبنسبتها الأصلية من غير أي قص */
+    .store-card-media { aspect-ratio: auto; height: auto; }
+    .store-card-media > a { position: relative; display: block; }
+    .store-card-media img { position: static; width: 100%; height: auto; object-fit: contain; }
     .store-badge { inset-inline-start: 5px; padding: 1px 5px; border-radius: 6px; font-size: 8.5px; line-height: 1.5; }
     .store-badge-new { top: 5px; }
     .store-badge-off { top: 21px; }
