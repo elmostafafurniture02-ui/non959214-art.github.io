@@ -811,7 +811,7 @@ export const homeRowsForDay = (day: number, pool: string[] = bestSellerPool, avo
     // عرض اليوم بيتجنّب أول موديل في كل قسم في ترتيب النهارده، عشان ما يبانش في مكانين
     const offerPool = offerDeck.filter((p) => !avoid.has(p.id));
     const offer = offerPool.length
-        ? takeRow(offerPool, 2, rowStart(day, offerPool.length, 2, 7), taken)
+        ? takeRow(offerPool, 3, rowStart(day, offerPool.length, 3, 7), taken)
         : [];
     // القايمة اللي بتوصل من صاحبة المتجر بترتب على ترتيب الكتالوج المخلوط،
     // عشان الصف ما يطلعش أربع مطابخ ورا بعض.
