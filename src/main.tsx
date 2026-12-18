@@ -94,6 +94,8 @@ async function loadTheme() {
         if (!json || typeof json !== 'object' || Array.isArray(json)) return;
         (globalThis as any).__STORE_THEME__ = json;
         applyTheme(json as Record<string, unknown>);
+        // الواجهة بتقرأ المناسبات والزينة وقت الرسم، فلازم تعرف إن الملف وصل.
+        window.dispatchEvent(new Event('store-theme'));
     } catch {
         /* مفيش theme.json؟ بنكمل بألوان الكود */
     }

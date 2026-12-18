@@ -82,26 +82,125 @@ const themeBool = (key: string): boolean => {
     const v = themeRaw && (themeRaw as any)[key];
     return v === true || v === 'true';
 };
-const seasonLanterns = themeBool('lanterns');
-// فانوسين معلّقين بخيط رفيع بيتمايلوا بهدوء في أول الصفحة الرئيسية.
-// الحركة CSS بس (مفيش جافاسكريبت كل فريم)، وبتقف لو الجهاز مفعّل «تقليل الحركة».
-function SeasonLanterns() {
-    if (!seasonLanterns) return null;
+
+// قيم theme.json بتتقرأ وقت الرسم، مش وقت تحميل الملف: الملف بيوصل بعد ما الكود يشتغل،
+// وأي قراءة مرة واحدة فوق كانت بتخلي الزينة والبانر وأي مفتاح من اللوحة مش بيظهر على الموقع.
+const themeStore: { current: Record<string, any>; listeners: Set<() => void> } = {
+    current: (themeRaw && typeof themeRaw === 'object' ? themeRaw : {}) as Record<string, any>,
+    listeners: new Set(),
+};
+function setLiveTheme(t: any) {
+    themeStore.current = (t && typeof t === 'object' && !Array.isArray(t) ? t : {}) as Record<string, any>;
+    themeStore.listeners.forEach((f) => f());
+}
+function useTheme(): Record<string, any> {
+    const [, bump] = useState(0);
+    useEffect(() => {
+        const f = () => bump((v) => v + 1);
+        themeStore.listeners.add(f);
+        const sync = () => setLiveTheme((globalThis as any).__STORE_THEME__);
+        const t1 = setTimeout(sync, 250);
+        const t2 = setTimeout(sync, 1200);
+        window.addEventListener('store-theme', sync);
+        sync();
+        return () => {
+            themeStore.listeners.delete(f);
+            clearTimeout(t1);
+            clearTimeout(t2);
+            window.removeEventListener('store-theme', sync);
+        };
+    }, []);
+    return themeStore.current;
+}
+const themeStrOf = (t: Record<string, any>, key: string): string =>
+    t && typeof t[key] === 'string' ? (t[key] as string).trim() : '';
+
+/* ---------- زينة المناسبات: رسومات SVG بذهبي المتجر، صغيرة على الجناب ---------- */
+const OCCASION_ART: Record<string, JSX.Element> = {
+    ramadan: (
+        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+            <path d="M24 1v9" />
+            <path d="M18.5 12h11l1.6 5H17z" />
+            <path d="M17 17h14l2.6 8L31 55H17L14.4 25z" />
+            <path d="M20.5 28v18M27.5 28v18" opacity=".55" />
+            <path d="M18.5 55h11l1 5.5H17.5z" />
+            <path d="M24 63v4" />
+            <circle cx="24" cy="70" r="2.6" />
+        </svg>
+    ),
+    eid: (
+        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
+            <ellipse cx="16" cy="18" rx="8.5" ry="10" />
+            <path d="M16 28v16" />
+            <ellipse cx="33" cy="30" rx="8" ry="9.5" />
+            <path d="M33 39.5v15" />
+            <ellipse cx="25" cy="52" rx="7" ry="8.5" />
+            <path d="M25 60.5v12" />
+        </svg>
+    ),
+    hajj: (
+        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
+            <path d="M13 30h22v38H13z" />
+            <path d="M13 40h22" />
+            <path d="M13 55h22" opacity=".5" />
+            <path d="M24 30V16" />
+            <path d="M17.5 16h13" />
+            <circle cx="24" cy="11" r="2.2" />
+        </svg>
+    ),
+    adha: (
+        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+            <path d="M34 24a7 7 0 1 1 0 14" />
+            <path d="M12 58c0-11 7-18 17-18s13 6 13 16v6H12z" />
+            <path d="M17 62v10M27 62v10M37 62v10" />
+            <path d="M33 25c-2-4-6-5-9-2" />
+        </svg>
+    ),
+    christmas: (
+        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round">
+            <path d="M24 14l9 16H15z" />
+            <path d="M24 30l11 18H13z" />
+            <path d="M24 46l13 20H11z" />
+            <path d="M24 66v10" />
+            <path d="M24 4v8" />
+            <path d="M20 4h8" />
+        </svg>
+    ),
+    weddings: (
+        <svg viewBox="0 0 48 80" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+            <circle cx="16" cy="17" r="5.5" />
+            <path d="M16 23c-6 4-8 11-8 19v20h16V42c0-8-2-15-8-19z" />
+            <circle cx="32" cy="19" r="5.5" />
+            <path d="M32 25c-5 3-7 9-7 16v21h14V41c0-7-2-13-7-16z" />
+            <path d="M23 40h4" />
+        </svg>
+    ),
+};
+
+// المناسبة بتتقرأ من theme.json (اختيار واحد في اللوحة)؛ وفيه معاينة سريعة بـ ?occasion=ramadan
+function OccasionDecor() {
+    const theme = useTheme();
+    let kind = themeStrOf(theme, 'occasion').toLowerCase();
+    try {
+        const q = new URLSearchParams(window.location.search).get('occasion');
+        if (q) kind = q.toLowerCase();
+    } catch {
+        /* مش مشكلة */
+    }
+    const art = OCCASION_ART[kind];
+    if (!art) return null;
     return (
-        <div className="store-lanterns" aria-hidden="true">
-            <div className="store-lantern store-lantern-l">
-                <span className="store-lantern-cord" />
-                <img src="/photos/decor/lantern.png" alt="" />
-            </div>
-            <div className="store-lantern store-lantern-r">
-                <span className="store-lantern-cord" />
-                <img src="/photos/decor/lantern.png" alt="" />
-            </div>
+        <div className={`store-occ store-occ-${kind}`} aria-hidden="true">
+            <span className="store-occ-l">{art}</span>
+            <span className="store-occ-r">{art}</span>
         </div>
     );
 }
 
 function SeasonLayer() {
+    const theme = useTheme();
+    const seasonBanner = themeStrOf(theme, 'seasonBanner');
+    const seasonDecor = themeStrOf(theme, 'seasonDecor');
     if (!seasonBanner && !seasonDecor) return null;
     return (
         <div className="store-season-top" aria-hidden="true">
@@ -732,6 +831,7 @@ function Shell({ children, tabbar = true }: { children: React.ReactNode; tabbar?
             <TopBar onMenu={() => setMenu(true)} />
             <InstallStrip />
             {menu && <MenuDrawer onClose={() => setMenu(false)} />}
+            <OccasionDecor />
             <main>{children}</main>
             <CtaBand />
             <SiteFooter />
@@ -1031,7 +1131,6 @@ function Home() {
                     <span className="store-lamp-cord" aria-hidden="true" />
                     <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
                 </Link>
-                <SeasonLanterns />
                 <div className="store-hero-top">
                     <p className="store-hero-trust">
                         <span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span>
