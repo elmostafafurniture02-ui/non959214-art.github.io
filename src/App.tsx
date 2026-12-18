@@ -580,7 +580,11 @@ const feedbackHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(
 
 // زرار «قيّم الموقع»: خمس وشوش، والتقييم بيتبعت في الخلفية من نفس الصفحة (Static Forms)
 // على إيميل المتجر. مفيش بيانات شخصية، ومفيش خروج من الصفحة.
-const RATING_FACES = ['🙁', '😐', '🙂', '😍', '🥰'];
+const RATING_FACES = [
+    { face: '🙂', label: 'عادي' },
+    { face: '😊', label: 'مبسوط' },
+    { face: '😍', label: 'حبيته جدًا' },
+];
 const RATING_ENDPOINT = 'https://api.staticforms.dev/submit';
 const RATING_KEY = 'sf_0469a4d84f36621c6c6f7571';
 
@@ -588,7 +592,7 @@ function SiteRating() {
     const [open, setOpen] = useState(false);
     const [sent, setSent] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
-    const send = async (face: string) => {
+    const send = async (face: string, label: string) => {
         if (busy) return;
         setBusy(true);
         setSent(face);
@@ -599,7 +603,7 @@ function SiteRating() {
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({
                     apiKey: RATING_KEY,
-                    'التقييم': face,
+                    'التقييم': `${face} ${label}`,
                     'الصفحة': location.pathname,
                     'الوقت': new Date().toLocaleString('ar-EG'),
                     _subject: 'تقييم جديد من موقع موبيليات المصطفى',
@@ -625,8 +629,8 @@ function SiteRating() {
             {open && !sent && (
                 <div className="store-rating-faces" role="group" aria-label="اختر تقييمك">
                     {RATING_FACES.map((f) => (
-                        <button key={f} type="button" className="store-rating-face-btn" onClick={() => send(f)} aria-label={`تقييم ${f}`}>
-                            {f}
+                        <button key={f.face} type="button" className="store-rating-face-btn" onClick={() => send(f.face, f.label)} aria-label={`تقييم ${f.face} ${f.label}`}>
+                            {f.face}
                         </button>
                     ))}
                 </div>
