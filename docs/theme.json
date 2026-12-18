@@ -2,12 +2,12 @@
   "logo": "/photos/logo.webp",
   "hero": "/photos/hero-living-room.jpg",
   "seasonBanner": "",
+  "lanterns": false,
   "seasonDecor": "",
   "bg": "#0d0d0f",
   "card": "#1c1c1e",
   "ink": "#ececee",
   "gold": "#d4b87f",
   "goldBright": "#f5d34a",
-  "foot": "#10131f",
-  "lanterns": true
+  "foot": "#10131f"
 }
