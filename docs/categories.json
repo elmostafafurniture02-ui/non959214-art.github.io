@@ -4,61 +4,71 @@
       "id": "720",
       "name": "مطبخ",
       "image": "/photos/kitchen/k03.jpg",
-      "count": 1
+      "count": 1,
+      "autoImage": true
     },
     {
       "id": "721",
       "name": "سفره",
       "image": "/photos/dining/d03.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     },
     {
       "id": "722",
       "name": "نوم",
       "image": "/photos/bedroom/b02.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     },
     {
       "id": "730",
       "name": "صالون",
       "image": "/photos/salon/a57.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     },
     {
       "id": "723",
       "name": "نوم اطفال",
       "image": "/photos/kids/n01.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     },
     {
       "id": "724",
       "name": "ركنه",
       "image": "/photos/corner/r01.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     },
     {
       "id": "725",
       "name": "انتريه",
       "image": "/photos/salon/a03.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     },
     {
       "id": "727",
       "name": "وحدات تخزين",
       "image": "/photos/storage/u01.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     },
     {
       "id": "728",
       "name": "مكتب",
       "image": "/photos/desk/m01.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     },
     {
       "id": "729",
       "name": "ديكورات خشبية",
       "image": "/photos/decor/o01.jpg",
-      "count": 0
+      "count": 0,
+      "autoImage": true
     }
   ]
 }
