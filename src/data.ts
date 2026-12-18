@@ -275,7 +275,7 @@ export const whatsappReady = true;
 
 // order: رقم الترتيب اليدوي من اللوحة (اختياري — أصغر رقم يطلع الأول). لو فاضي، الترتيب هو ترتيب اللستة.
 // autoImage: صورة القسم تتغير لوحدها كل ٣ أيام (الافتراضي). لو اتقفلت، الصورة اللي مختارها تفضل ثابتة.
-export type Category = { id: string; name: string; count: number; image: string; order?: number | null; autoImage?: boolean };
+export type Category = { id: string; name: string; count: number; image: string; order?: number | null; autoImage?: boolean | string };
 
 // صورة كل قسم: موديل واضح ومضوء من شغلها، بيتقرأ كإنه أوضة القسم على الموبايل.
 const defaultCategories: Category[] = [
@@ -398,7 +398,7 @@ export const categoryImageStamps: Record<string, CategoryImageStamp> =
 // - غير كده: الدوران العادي كل ٣ أيام على صور القسم.
 const IMAGE_HOLD_MS = 3 * 24 * 60 * 60 * 1000;
 export const categoryCoverFor = (cat: Category, day: number, nowMs: number = Date.now()): string => {
-    if (cat.autoImage === false) return cat.image;
+    if (cat.autoImage === false || cat.autoImage === 'fixed') return cat.image;
     const st = categoryImageStamps[cat.id];
     if (cat.image && st && st.image === cat.image && st.changedAt) {
         const at = Date.parse(st.changedAt);

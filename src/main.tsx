@@ -133,8 +133,8 @@ async function loadCategories() {
                     count: Number(c.count) || 0,
                     image: String(c.image || ''),
                     order: Number.isFinite(o as number) ? o : null,
-                    // مفتاح «تتغير لوحدها»: أي حاجة غير false معناها شغالة، عشان السلوك القديم يفضل زي ما هو
-                    autoImage: c.autoImage !== false,
+                    // «تتغير لوحدها»: شغالة إلا لو الاختيار «ثابتة» (أو false القديمة). الغياب = شغالة.
+                    autoImage: !(c.autoImage === false || c.autoImage === 'fixed'),
                 };
             });
         if (clean.length === 0) return;
