@@ -115,6 +115,42 @@ function useTheme(): Record<string, any> {
 const themeStrOf = (t: Record<string, any>, key: string): string =>
     t && typeof t[key] === 'string' ? (t[key] as string).trim() : '';
 
+/* ---------- عبارة المناسبة: خانة نص في «المظهر»، تظهر في نص الصفحة الرئيسية ---------- */
+const PHRASE_FONTS: Record<string, string> = {
+    naskh: '"NotoNaskh", "Cairo", serif',
+    ruqaa: '"ArefRuqaa", "Cairo", serif',
+    kufi: '"NotoKufi", "Cairo", sans-serif',
+};
+const PHRASE_SIZES: Record<string, string> = { sm: '18px', md: '24px', lg: '31px' };
+
+function OccasionPhrase() {
+    const theme = useTheme();
+    let text = themeStrOf(theme, 'occasionText');
+    let font = themeStrOf(theme, 'occasionFont').toLowerCase();
+    let size = themeStrOf(theme, 'occasionSize').toLowerCase();
+    let color = themeStrOf(theme, 'occasionColor');
+    try {
+        const q = new URLSearchParams(window.location.search);
+        if (q.get('phrase')) text = q.get('phrase') as string;
+        if (q.get('pfont')) font = (q.get('pfont') as string).toLowerCase();
+        if (q.get('psize')) size = (q.get('psize') as string).toLowerCase();
+        if (q.get('pcolor')) color = (q.get('pcolor') as string);
+    } catch {
+        /* مش مشكلة */
+    }
+    if (!text) return null;
+    const family = PHRASE_FONTS[font] || PHRASE_FONTS.naskh;
+    const fontSize = PHRASE_SIZES[size] || PHRASE_SIZES.md;
+    const ink = /^#[0-9a-fA-F]{6}$/.test(color) ? color : '';
+    return (
+        <div className="store-phrase" role="note">
+            <p className="store-phrase-txt" style={{ fontFamily: family, fontSize, color: ink || undefined }}>
+                {text}
+            </p>
+        </div>
+    );
+}
+
 /* ---------- زينة المناسبات: رسومات SVG بذهبي المتجر، صغيرة على الجناب ---------- */
 const OCCASION_ART: Record<string, JSX.Element> = {
     ramadan: (
@@ -1189,6 +1225,8 @@ function Home() {
                     <span className="store-codeband-go" aria-hidden="true">←</span>
                 </a>
             </section>
+
+            <OccasionPhrase />
 
             <section className="store-sec">
                 <div className="store-sec-head">

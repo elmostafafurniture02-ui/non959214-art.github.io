@@ -309,6 +309,44 @@ content:
         label: صورة الهيدر (خلفية أول الصفحة)
         type: image
         description: 'الصورة الكبيرة اللي فوق في أول الصفحة الرئيسية، والعنوان بيتكتب فوقها. ارفعي صورة عريضة زي ١٦٠٠×٩٠٠ وخلي الصورة مش مزحمة عشان العنوان يبان. لو سبتيها فاضية بيرجع لصورة المتجر الأصلية.'
+      - name: occasionText
+        label: 'عبارة المناسبة (تظهر في نص الصفحة الرئيسية)'
+        type: string
+        description: 'اكتبي أي عبارة، وهتظهر في نص الصفحة الرئيسية. سطرين بالكتير، ولو الخانة فاضية مفيش أي حاجة بتظهر.'
+      - name: occasionFont
+        label: 'خط العبارة'
+        type: select
+        default: naskh
+        options:
+          values:
+            - value: naskh
+              label: عادي (نسخ)
+            - value: ruqaa
+              label: رقعة
+            - value: kufi
+              label: كوفي
+        description: 'خط العبارة بس، مش خط المتجر.'
+      - name: occasionSize
+        label: 'حجم خط العبارة'
+        type: select
+        default: md
+        options:
+          values:
+            - value: sm
+              label: صغير
+            - value: md
+              label: وسط
+            - value: lg
+              label: كبير
+        description: 'حجم العبارة على الموبايل والكمبيوتر.'
+      - name: occasionColor
+        label: 'لون خط العبارة'
+        type: string
+        default: '#f5d34a'
+        pattern:
+          regex: '^#[0-9a-fA-F]{6}$'
+          message: 'اكتبي كود اللون بالشكل ده: #f5d34a'
+        description: 'الافتراضي ذهبي المتجر. أي لون فاتح بيبان على الخلفية الغامقة.'
       - name: seasonBanner
         label: 'المناسبات — بانر (شريط أعلى كل الصفحات)'
         type: image

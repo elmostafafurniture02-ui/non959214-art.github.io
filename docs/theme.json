@@ -9,5 +9,9 @@
   "gold": "#d4b87f",
   "goldBright": "#f5d34a",
   "foot": "#10131f",
-  "occasion": ""
+  "occasion": "",
+  "occasionText": "",
+  "occasionFont": "naskh",
+  "occasionSize": "md",
+  "occasionColor": "#f5d34a"
 }
