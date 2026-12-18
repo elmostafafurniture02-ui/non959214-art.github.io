@@ -130,6 +130,17 @@ body { background: #0d0d0f; }
 }
 .store-share-item:hover { background: rgba(212, 184, 127, 0.16); color: var(--gold-bright); }
 .store-share-item svg { flex: 0 0 auto; color: var(--gold); }
+/* فيسبوك بأزرق فيسبوك الرسمي والأيقونة بيضا فوقه، وباقي الزراير زي ما هي. */
+.store-share-item.store-share-fb { background: #1877F2; color: #fff; }
+.store-share-item.store-share-fb:hover { background: #0f63cf; color: #fff; }
+.store-share-item.store-share-fb svg { color: #fff; }
+.store-foot-fb { background: #1877F2; }
+.store-foot-fb svg { color: #fff; }
+.store-fb-line svg { color: #fff; background: #1877F2; border-radius: 50%; padding: 3px; box-sizing: content-box; }
+.store-btn-fb { background: #1877F2; border-color: #1877F2; color: #fff; }
+.store-btn-fb:hover { background: #0f63cf; border-color: #0f63cf; color: #fff; }
+.store-btn-fb svg { color: #fff; }
+.store-follow svg { color: #fff; }
 /* على الموبايل الضيق الهيدر بقى فيه تلات أزرار (مشاركة + سلة + قائمة)،
    فبنصغّرهم شوية ونصغّر اسم المتجر عشان ميتقصّش. */
 @media (max-width: 430px) {

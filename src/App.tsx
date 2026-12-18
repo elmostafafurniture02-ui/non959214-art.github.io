@@ -745,7 +745,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                             <a className="store-share-item" role="menuitem" href={SHARE_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => setShareOpen(false)}>
                                 <IconWhatsApp size={17} /><span>واتساب</span>
                             </a>
-                            <a className="store-share-item" role="menuitem" href={SHARE_LINKS.facebook} target="_blank" rel="noopener noreferrer" onClick={() => setShareOpen(false)}>
+                            <a className="store-share-item store-share-fb" role="menuitem" href={SHARE_LINKS.facebook} target="_blank" rel="noopener noreferrer" onClick={() => setShareOpen(false)}>
                                 <IconFacebook size={17} /><span>فيسبوك</span>
                             </a>
                             <a className="store-share-item" role="menuitem" href={SHARE_LINKS.telegram} target="_blank" rel="noopener noreferrer" onClick={() => setShareOpen(false)}>
@@ -2508,7 +2508,7 @@ function GamePage() {
                                     <IconWhatsApp size={17} /> ابعت اللعبه على واتساب
                                 </a>
                                 <button type="button" className="store-btn" onClick={nativeShare}>شارك من موبايلك</button>
-                                <a className="store-btn" href={fbShare} target="_blank" rel="noopener noreferrer">
+                                <a className="store-btn store-btn-fb" href={fbShare} target="_blank" rel="noopener noreferrer">
                                     <IconFacebook size={17} /> شارك على فيسبوك
                                 </a>
                                 <a className="store-follow" href={store.facebook} target="_blank" rel="noopener noreferrer">
