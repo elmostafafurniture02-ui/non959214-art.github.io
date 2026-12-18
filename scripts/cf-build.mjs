@@ -8,6 +8,7 @@ import { genLookup } from './gen-lookup.mjs';
 import { genStatic } from './gen-static.mjs';
 import { genWaCatalog } from './gen-wa-catalog.mjs';
 import { stampCategoryImages } from './cat-state.mjs';
+import { pinDailyOrder } from './pin-cycle.mjs';
 
 // الفورم السريع من الموبايل: بنضيف اللي فيه على المنتجات قبل أي توليد
 mergeQueue(process.cwd());
@@ -51,4 +52,13 @@ try {
     stampCategoryImages({ catsPath: path.join(OUT, 'categories.json'), statePath: path.join(OUT, 'categories-state.json') });
 } catch (err) {
     console.warn('cf-build: cat-state اتخطّت —', err.message);
+}
+
+// ترتيب اليوم: لو المظهر على «ثابت» والقيمة لسه فاضية، بنكتب رقم الدورة اللي كانت
+// شغالة وقت ما أم هيما اختارت «ثابت» (من تاريخ آخر كوميت على theme.json).
+try {
+    const r = pinDailyOrder({ themePath: path.join(OUT, 'theme.json'), gitPath: 'docs/theme.json' });
+    console.log('cf-build: pin-cycle —', JSON.stringify(r));
+} catch (err) {
+    console.warn('cf-build: pin-cycle اتخطّت —', err.message);
 }

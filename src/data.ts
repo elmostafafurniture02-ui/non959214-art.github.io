@@ -704,7 +704,19 @@ export const storeDayNumber = (now: Date = new Date()) => {
 // بنقرا تاريخ وساعة القاهرة المحلية نفسها، ولو الساعة لسه أقل من ١٢ بنرجع ليوم أمس.
 // (طرح ١٢ ساعة من الوقت المطلق كان بيغلط يوم تغيير التوقيت الصيفي: الدورة كانت
 // بتتقلب ١ الضهر أو ١١ الضهر بدل ١٢، فبنعتمد على الساعة المحلية على طول.)
+// ---------- تثبيت ترتيب اليوم ----------
+// أم هيما لو اختارت «ثابت» في المظهر، الترتيب بيتقفل على رقم الدورة اللي كانت شغالة
+// وقت التثبيت (الرقم ده بيتكتب في theme.json وقت النشر)، وكل حاجة معتمدة على اليوم
+// بتستخدمه: ترتيب المنتجات جوه القسم، البحث، صفوف الرئيسية، وأول صورة في القسم.
+// من غير تثبيت (أو لو الرقم مش صالح) كل حاجة بترجع للدورة العادية زي ما كانت.
+let pinnedCycleNumber: number | null = null;
+export const setPinnedCycle = (value: number | null) => {
+    const n = Number(value);
+    pinnedCycleNumber = Number.isFinite(n) && n > 0 ? Math.trunc(n) : null;
+};
+
 export const storeNoonCycleNumber = (now: Date = new Date()) => {
+    if (pinnedCycleNumber !== null) return pinnedCycleNumber;
     const parts = new Intl.DateTimeFormat('en-CA', {
         timeZone: 'Africa/Cairo',
         year: 'numeric',

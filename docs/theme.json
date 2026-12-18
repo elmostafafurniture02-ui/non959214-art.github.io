@@ -13,5 +13,6 @@
   "occasionText": "",
   "occasionFont": "naskh",
   "occasionSize": "md",
-  "occasionColor": "yellow"
+  "occasionColor": "yellow",
+  "dailyOrderMode": "auto"
 }

@@ -373,6 +373,17 @@ content:
             - value: black
               label: أسود
         description: 'الافتراضي ذهبي المتجر. الأسود بيطلع بهالة فاتحة عشان يبان على الخلفية الغامقة.'
+      - name: dailyOrderMode
+        label: ترتيب المنتجات اليومي
+        type: select
+        default: auto
+        options:
+          values:
+            - value: auto
+              label: بيتغير كل يوم
+            - value: fixed
+              label: ثابت
+        description: 'ثابت = الترتيب اللي شايفاه دلوقتي هيفضل زي ما هو. بيتغير كل يوم = بيرجع يتغيّر لوحده كل يوم الساعة ١٢ الضهر.'
       - name: seasonBanner
         label: 'المناسبات — بانر (شريط أعلى كل الصفحات)'
         type: image
