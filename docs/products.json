@@ -13008,11 +13008,9 @@
     }
    ],
    "specs": [],
-   "clip": "/photos/clips/d39.mp4",
-   "preview": "/photos/clips/d39.mp4",
-   "videoItem": true,
+   "videoItem": false,
    "fit": "cover",
-   "badge": "فيديو",
+   "badge": "",
    "priceLabel": "",
    "priceShort": "",
    "priceNote": ""
