@@ -73,3 +73,47 @@ export function testInstant(now: Date): Date | null {
     d.setUTCHours(0, 0, 0, 0);
     return new Date(d.getTime() + hours * 3600000);
 }
+
+/**
+ * للمعاينة بس: ?h=14 أو ?t=14:30 بيثبّت الشمس على الساعة دي بتوقيت القاهرة
+ * النهاردة، عشان تقدر تشوف الشمس في أي وقت من اليوم. من غير البارامتر
+ * السلوك عادي: الوقت الحقيقي.
+ */
+export function previewInstant(now: Date): Date | null {
+    if (typeof window === 'undefined') return null;
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get('h') || params.get('t') || '').trim();
+    if (!raw) return null;
+    const match = raw.match(/^(\d{1,2})(?::(\d{1,2}))?$/);
+    if (!match) return null;
+    const hour = Number(match[1]);
+    const minute = match[2] ? Number(match[2]) : 0;
+    if (!(hour >= 0 && hour <= 23 && minute >= 0 && minute <= 59)) return null;
+
+    // تاريخ النهاردة وتوقيت القاهرة دلوقتي، عشان نعرف الفرق عن التوقيت العالمي
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Africa/Cairo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+    })
+        .formatToParts(now)
+        .reduce<Record<string, string>>((acc, part) => {
+            acc[part.type] = part.value;
+            return acc;
+        }, {});
+
+    const cairoNow = Date.UTC(
+        Number(parts.year),
+        Number(parts.month) - 1,
+        Number(parts.day),
+        Number(parts.hour) % 24,
+        Number(parts.minute),
+    );
+    const offset = Math.round((cairoNow - now.getTime()) / 60000) * 60000;
+    const target = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), hour, minute);
+    return new Date(target - offset);
+}

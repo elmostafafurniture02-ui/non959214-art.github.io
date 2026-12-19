@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { sunArc, testInstant } from './sun';
+import { sunArc, testInstant, previewInstant } from './sun';
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -1488,10 +1488,12 @@ function WinterSnow() {
 
 /* ---------- قرص الشمس: قوس نهار المنيا الحقيقي، في الرئيسية بس ---------- */
 function DaySun() {
-    const [arc, setArc] = useState(() => sunArc(testInstant(new Date()) || new Date()));
+    // ?h= / ?t= بيثبّت الساعة للمعاينة بس، من غيرهم الوقت الحقيقي
+    const sunAt = () => previewInstant(new Date()) || testInstant(new Date()) || new Date();
+    const [arc, setArc] = useState(() => sunArc(sunAt()));
     useEffect(() => {
         // كل دقيقة، مش حركة مستمرة — أرخص على الصفحة ومن غير أي جافاسكريبت تقيل
-        const tick = () => setArc(sunArc(testInstant(new Date()) || new Date()));
+        const tick = () => setArc(sunArc(sunAt()));
         const id = window.setInterval(tick, 60000);
         window.addEventListener('resize', tick);
         return () => {
