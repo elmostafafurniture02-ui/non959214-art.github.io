@@ -1264,6 +1264,7 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
     // وبنتحمّل وقتها بس (preload=none) عشان الجريد ما يتقلش.
     const mediaRef = useRef<HTMLDivElement | null>(null);
     const [previewOn, setPreviewOn] = useState(false);
+    const videoRef = useRef<HTMLVideoElement | null>(null);
     const navigate = useNavigate();
     const { add } = useCart();
     useEffect(() => {
@@ -1278,6 +1279,16 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
         io.observe(el);
         return () => io.disconnect();
     }, [product.preview]);
+    // بعض المتصفحات ما بتشغّلش الفيديو لوحده لما العنصر بيتضاف بعد التحميل، فبنشغّله بنفسنا.
+    useEffect(() => {
+        if (!previewOn) return;
+        const v = videoRef.current;
+        if (!v) return;
+        const tryPlay = () => { v.play().catch(() => {}); };
+        tryPlay();
+        v.addEventListener('canplay', tryPlay);
+        return () => v.removeEventListener('canplay', tryPlay);
+    }, [previewOn]);
     const addToCart = () => {
         add(product.id);
         setAdded(true);
@@ -1297,6 +1308,7 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
                     <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
                     {product.preview && previewOn ? (
                         <video
+                            ref={videoRef}
                             className="store-card-video"
                             src={product.preview}
                             poster={product.image}
