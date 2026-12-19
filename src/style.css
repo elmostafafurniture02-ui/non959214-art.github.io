@@ -32,7 +32,7 @@ body { background: #0d0d0f; }
 
 /* ---------- top bar ---------- */
 .store-top {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: flex-start;
     padding: 10px 16px; background: var(--bg);
     position: sticky; top: 0; z-index: 30;
 }
@@ -47,6 +47,8 @@ body { background: #0d0d0f; }
 }
 .store-logo { height: 46px; width: auto; flex: 0 0 auto; }
 .store-top-actions { order: 1; display: inline-flex; align-items: center; gap: 2px; }
+/* زرار القائمة في طرف الهيدر: البراند والأزرار على اليمين، والقائمة لوحدها على آخر الشمال */
+.store-menubtn { order: 3; margin-inline-start: auto; }
 .store-install {
     order: -1; flex: 0 0 auto;
     display: inline-flex; align-items: center; justify-content: center;
@@ -167,6 +169,14 @@ body { background: #0d0d0f; }
 .store-drawer-head { display: flex; align-items: center; justify-content: space-between; color: var(--ink-2); margin-bottom: 8px; }
 .store-drawer-link { padding: 13px 4px; border-bottom: 1px solid var(--line); font-weight: 600; }
 .store-drawer-link:last-child { border-bottom: 0; }
+/* علامة AI جوه القائمة: نجمة + AI، بنفس شكل بند من بنود القائمة */
+.store-drawer-ai {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    background: none; border: 0; border-bottom: 1px solid var(--line);
+    color: var(--gold); font-family: inherit; font-size: 14.5px; font-weight: 800;
+    letter-spacing: 0.5px; text-align: start; cursor: pointer; padding: 13px 4px;
+}
+.store-drawer-ai:hover { background: rgba(255, 255, 255, 0.04); }
 /* أقسام المتجر داخل القائمة: حبايب صغيرة، بنفس ترتيبها في الرئيسية */
 .store-drawer-cats { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 4px 12px; border-bottom: 1px solid var(--line); }
 .store-drawer-catlink {

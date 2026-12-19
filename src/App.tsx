@@ -792,10 +792,6 @@ async function nativeShareStore() {
 function TopBar({ onMenu }: { onMenu: () => void }) {
     const { count } = useCart();
     const install = useInstallPrompt();
-    const theme = useTheme();
-    // زر AI في الهيدر: ظاهر افتراضيًا، ويتخفي لو المدير اختار «مخفي» من المظهر.
-    const aiVisible = theme.aiButton !== 'hide';
-    const [aiOpen, setAiOpen] = useState(false);
     const [shareOpen, setShareOpen] = useState(false);
     const [copied, setCopied] = useState(false);
     const shareWrap = useRef<HTMLDivElement | null>(null);
@@ -844,11 +840,6 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                 )}
             </div>
             <div className="store-top-actions">
-                {aiVisible && (
-                    <button type="button" className="store-iconbtn store-aibtn" onClick={() => setAiOpen(true)} aria-label="AI" title="AI">
-                        <IconStar size={20} /><span className="store-aibtn-txt">AI</span>
-                    </button>
-                )}
                 <div className="store-share" ref={shareWrap}>
                     <button type="button" className="store-iconbtn store-sharebtn" onClick={() => setShareOpen((v) => !v)}
                         aria-label="مشاركة المتجر" title="مشاركة المتجر" aria-haspopup="menu" aria-expanded={shareOpen}>
@@ -883,16 +874,18 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                     <IconCart size={23} />
                     {count > 0 && <span className="store-cart-count">{count}</span>}
                 </Link>
-                <button type="button" className="store-iconbtn" onClick={onMenu} aria-label="تصفّح">
-                    <IconMenu size={24} />
-                </button>
             </div>
-            {aiOpen && <AiPanel onClose={() => setAiOpen(false)} />}
+            <button type="button" className="store-iconbtn store-menubtn" onClick={onMenu} aria-label="تصفّح">
+                <IconMenu size={24} />
+            </button>
         </header>
     );
 }
 
-function MenuDrawer({ onClose }: { onClose: () => void }) {
+function MenuDrawer({ onClose, onOpenAI }: { onClose: () => void; onOpenAI: () => void }) {
+    const theme = useTheme();
+    // علامة AI جوه القائمة: ظاهرة افتراضيًا، وتتخفي لو المدير اختار «مخفي» من المظهر.
+    const aiVisible = theme.aiButton !== 'hide';
     return (
         <div className="store-drawer-wrap">
             <div className="store-scrim" onClick={onClose} aria-hidden="true" />
@@ -901,6 +894,11 @@ function MenuDrawer({ onClose }: { onClose: () => void }) {
                     <span>تصفّح</span>
                     <button type="button" className="store-iconbtn" onClick={onClose} aria-label="إغلاق"><IconClose size={22} /></button>
                     </div>
+                {aiVisible && (
+                    <button type="button" className="store-drawer-link store-drawer-ai" onClick={onOpenAI} aria-label="AI" title="AI">
+                        <IconStar size={18} /><span>AI</span>
+                    </button>
+                )}
                 <Link className="store-drawer-link" to="/" onClick={onClose}>الرئيسية</Link>
                 <Link className="store-drawer-link" to="/categories" onClick={onClose}>الفئات</Link>
                 <div className="store-drawer-cats">
@@ -1060,11 +1058,13 @@ function SiteFooter() {
 
 function Shell({ children, tabbar = true }: { children: React.ReactNode; tabbar?: boolean }) {
     const [menu, setMenu] = useState(false);
+    const [aiOpen, setAiOpen] = useState(false);
     return (
         <div className="store-page">
             <TopBar onMenu={() => setMenu(true)} />
             <InstallStrip />
-            {menu && <MenuDrawer onClose={() => setMenu(false)} />}
+            {menu && <MenuDrawer onClose={() => setMenu(false)} onOpenAI={() => { setMenu(false); setAiOpen(true); }} />}
+            {aiOpen && <AiPanel onClose={() => setAiOpen(false)} />}
             <OccasionDecor />
             <main>{children}</main>
             <CtaBand />
