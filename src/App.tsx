@@ -883,10 +883,10 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                     <IconCart size={23} />
                     {count > 0 && <span className="store-cart-count">{count}</span>}
                 </Link>
+                <button type="button" className="store-iconbtn" onClick={onMenu} aria-label="تصفّح">
+                    <IconMenu size={24} />
+                </button>
             </div>
-            <button type="button" className="store-iconbtn store-menubtn" onClick={onMenu} aria-label="تصفّح">
-                <IconMenu size={24} />
-            </button>
             {aiOpen && <AiPanel onClose={() => setAiOpen(false)} />}
         </header>
     );
