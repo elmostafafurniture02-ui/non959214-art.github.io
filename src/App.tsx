@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { sunArc, testInstant } from './sun';
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -1443,6 +1444,35 @@ function OfferBanner({ product }: { product: Product }) {
     );
 }
 
+/* ---------- قرص الشمس: قوس نهار المنيا الحقيقي، في الرئيسية بس ---------- */
+function DaySun() {
+    const [arc, setArc] = useState(() => sunArc(testInstant(new Date()) || new Date()));
+    useEffect(() => {
+        // كل دقيقة، مش حركة مستمرة — أرخص على الصفحة ومن غير أي جافاسكريبت تقيل
+        const tick = () => setArc(sunArc(testInstant(new Date()) || new Date()));
+        const id = window.setInterval(tick, 60000);
+        window.addEventListener('resize', tick);
+        return () => {
+            window.clearInterval(id);
+            window.removeEventListener('resize', tick);
+        };
+    }, []);
+    const rise = Math.sin(Math.PI * arc.progress);
+    // شفافية: خافتة عند الأفق وواضحة في وسط النهار، ومختفية تمامًا بعد الغروب
+    const opacity = arc.up ? Math.min(0.9, 0.34 + rise * 0.56) : 0;
+    return (
+        <span
+            className="store-sun"
+            aria-hidden="true"
+            style={{
+                ['--sun-x' as any]: `${(96 - arc.progress * 92).toFixed(2)}%`,
+                ['--sun-rise' as any]: rise.toFixed(4),
+                opacity,
+            }}
+        />
+    );
+}
+
 function Home() {
     // «الأقسام تتحرك لوحدها» من المظهر: بتتقرا وقت الرسم (مش وقت تحميل الملف)،
     // وأي حاجة غير «ثابتة» معناها إن الشريط بيتحرك.
@@ -1548,6 +1578,7 @@ function Home() {
             <section className="store-hero">
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
                 <div className="store-hero-veil" />
+                <DaySun />
                 <Link to="/game" className="store-lamp store-lamp-hero" aria-label="العب معانا">
                     <span className="store-lamp-cord" aria-hidden="true" />
                     <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
