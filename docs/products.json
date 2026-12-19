@@ -27199,6 +27199,84 @@
       "priceLabel": "",
       "priceShort": "",
       "priceNote": ""
+    },
+    {
+      "name": "صالون كريمي وأخضر فاتح بحلية ذهبية MOS1755",
+      "id": "mos-1755",
+      "categoryId": "730",
+      "image": "/photos/salon/mos-1755.jpg",
+      "photos": [
+        "/photos/salon/mos-1755.jpg"
+      ],
+      "short": "صالون كلاسيك بحلية ذهبية محفورة، تنجيد كريمي وأخضر فاتح، وطقم طاولات بيضاوي بسطح رخام.",
+      "long": "صالون كلاسيك بخشب محفور بحلية ذهبية، تنجيد كريمي وأخضر فاتح، وتطريز ورود على الكراسي. معاه طقم طاولات بيضاوي بسطح رخام. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+      "colors": [
+        {
+          "name": "كريمي واخضر فاتح",
+          "hex": "#e8e6d8"
+        }
+      ],
+      "specs": [],
+      "clip": "/photos/clips/b1755.mp4",
+      "preview": "/photos/clips/b1755.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
+    },
+    {
+      "name": "صالون أبيض وذهبي بحلية محفورة MOS1756",
+      "id": "mos-1756",
+      "categoryId": "730",
+      "image": "/photos/salon/mos-1756.jpg",
+      "photos": [
+        "/photos/salon/mos-1756.jpg"
+      ],
+      "short": "صالون كلاسيك أبيض وذهبي بحلية محفورة، وطقم طاولات بيضاوي بسطح رخام.",
+      "long": "صالون كلاسيك أبيض وذهبي، الكراسي بحلية محفورة وقاعدة بيضاوية، والتنجيد أبيض سادة. معاه طقم طاولات بيضاوي بسطح رخام. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+      "colors": [
+        {
+          "name": "ابيض",
+          "hex": "#f4f1ea"
+        }
+      ],
+      "specs": [],
+      "clip": "/photos/clips/c1756.mp4",
+      "preview": "/photos/clips/c1756.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
+    },
+    {
+      "name": "صالون بيج وأخضر زيتي بحلية ذهبية MOS1757",
+      "id": "mos-1757",
+      "categoryId": "730",
+      "image": "/photos/salon/mos-1757.jpg",
+      "photos": [
+        "/photos/salon/mos-1757.jpg"
+      ],
+      "short": "صالون بيج بحلية ذهبية، كراسي جلوسها أخضر زيتي وظهرها مطروز ورود، وطاولة رخام بحلية ذهبية.",
+      "long": "صالون كلاسيك تنجيد بيج بحلية ذهبية، والكراسي جلوسها أخضر زيتي وظهرها مطروز ورود. معاه طاولة رخام بحلية ذهبية. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+      "colors": [
+        {
+          "name": "بيج واخضر زيتي",
+          "hex": "#cfc3ae"
+        }
+      ],
+      "specs": [],
+      "clip": "/photos/clips/d1757.mp4",
+      "preview": "/photos/clips/d1757.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
     }
   ]
 }
