@@ -568,10 +568,14 @@ function InstallStrip() {
     // العدّاد بيبدأ من أول ظهور. تغيير حالة الخطوتين مش بيعيد تشغيله،
     // لأن الشرط إن الـ٥ ثواني تتحسب من أول ظهور للشريط.
     useEffect(() => {
-        // بنخفي الشريط لوحده بس لو فيه سهم تثبيت في الهيدر يفضل مكانه.
-        // على آيفون (مفيش beforeinstallprompt) الشريط بيفضل بخطوتين، عشان العميل يلاقي طريقة يثبّت بيها.
-        if (!visible || hiding || !deferred) return;
-        autoTimer.current = window.setTimeout(() => setHiding(true), 3000);
+        if (!visible || hiding) return;
+        // ٣ ثواني من أول ظهور وبعدين يختفي. الاستثناء الوحيد: آيفون اللي مفيهوش
+        // سهم تثبيت في الهيدر — هناك الشريط بيفضل بخطوتين لحد ما العميل يقفله،
+        // عشان ما يبقاش فيه أي طريقة ظاهرة يثبّت بيها.
+        autoTimer.current = window.setTimeout(() => {
+            if (!deferred && ios.current) return;
+            setHiding(true);
+        }, 3000);
         return () => {
             if (autoTimer.current) {
                 window.clearTimeout(autoTimer.current);
