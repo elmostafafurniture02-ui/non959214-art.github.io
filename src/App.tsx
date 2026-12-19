@@ -1305,6 +1305,11 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
                             playsInline
                             autoPlay
                             preload="none"
+                            onLoadedMetadata={(e) => {
+                                // المعاينة بتبدأ من لقطة قريبة للموديل بدل أول ثانية (لقطة واسعة للمعرض)
+                                const v = e.currentTarget;
+                                if (v.duration > 8 && v.currentTime < 1) v.currentTime = 8;
+                            }}
                             aria-hidden="true"
                             tabIndex={-1}
                         />
