@@ -508,7 +508,7 @@ function AiPanel({ onClose }: { onClose: () => void }) {
                             <Link key={p.id} className="store-ai-card" to={`/product/${p.id}`} onClick={onClose}>
                                 <img src={p.image} alt={p.name} loading="lazy" />
                                 <span className="store-ai-card-name">{p.name}</span>
-                                <span className="store-ai-card-code" dir="ltr">{String(p.id).toUpperCase().replace(/^MOS(\d)/, 'MOS$1')}</span>
+                                <span className="store-ai-card-code" dir="ltr">{String(p.id).toUpperCase().replace(/-/g, '')}</span>
                             </Link>
                         ))}
                     </div>
