@@ -972,7 +972,7 @@ function CategoryCard({ cat }: { cat: Category }) {
 // شريط الأقسام في الرئيسية: بيزحف أفقيًا بهدوء ويلف من أول وجديد.
 // النسخة التانية من اللستة مخليّة اللفة تبقى من غير فراغ في الآخر.
 // بيوقف لو الزائر لمسه أو وقف عليه بإيده، وبيكمل لوحده بعد ٣.٥ ثانية.
-function CategoryStrip({ items, moving, coverFor }: { items: Category[]; moving: boolean; coverFor: (cat: Category) => string }) {
+function CategoryStrip({ items, moving, coverFor, isEmpty }: { items: Category[]; moving: boolean; coverFor: (cat: Category) => string; isEmpty: (cat: Category) => boolean }) {
     const [paused, setPaused] = useState(false);
     const timer = useRef<number | null>(null);
     const hold = () => {
@@ -985,7 +985,7 @@ function CategoryStrip({ items, moving, coverFor }: { items: Category[]; moving:
     };
     useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
     const tile = (cat: Category, key: string) => (
-        <CategoryTile key={key} cat={cat} image={coverFor(cat)} empty={false} />
+        <CategoryTile key={key} cat={cat} image={coverFor(cat)} empty={isEmpty(cat)} />
     );
     return (
         <div
@@ -1341,6 +1341,7 @@ function Home() {
                     items={orderedCategories}
                     moving={catsMoving}
                     coverFor={(cat) => categoryCoverFor(cat, homeDay)}
+                    isEmpty={(cat) => !products.some((p) => p.categoryId === cat.id)}
                 />
             </section>
 
