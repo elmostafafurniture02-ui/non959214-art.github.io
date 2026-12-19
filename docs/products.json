@@ -27173,6 +27173,32 @@
       "priceLabel": "",
       "priceShort": "",
       "priceNote": ""
+    },
+    {
+      "name": "صالون أبيض وذهبي كلاسيك MOS1754",
+      "id": "mos-1754",
+      "categoryId": "730",
+      "image": "/photos/salon/mos-1754.jpg",
+      "photos": [
+        "/photos/salon/mos-1754.jpg"
+      ],
+      "short": "صالون كلاسيك أبيض وذهبي: كنبة وكراسي مفردة وطقم طاولات، وكونسول بسطح رخام وحلية مذهّبة.",
+      "long": "صالون كلاسيك أبيض وذهبي بتفاصيل مذهّبة على الخشب، بيضم كنبة وكراسي مفردة وطقم طاولات، ومعاهم كونسول أبيض بسطح رخام. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+      "colors": [
+        {
+          "name": "ابيض",
+          "hex": "#f2efe6"
+        }
+      ],
+      "specs": [],
+      "clip": "/photos/clips/a1754.mp4",
+      "preview": "/photos/clips/a1754.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
     }
   ]
 }
