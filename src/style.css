@@ -198,7 +198,19 @@ body { background: #0d0d0f; }
 .store-movestrip-track { display: flex; width: max-content; will-change: transform; }
 .store-movestrip-group { display: flex; gap: 12px; padding-inline-end: 12px; }
 .store-movestrip .store-card { flex: 0 0 44vw; width: 44vw; }
-.store-movestrip .store-cattile { flex: 0 0 140px; width: 140px; }
+/* الأقسام: ٣ كروت كاملة في عرض الشاشة بالظبط، في الوضع الثابت والمتحرك. */
+.store-movestrip .store-cattile { flex: 0 0 calc((100vw - 56px) / 3); width: calc((100vw - 56px) / 3); }
+/* الوضع الثابت: صف أفقي بيتسحب بالإصبع، وبيوقف على حدود الكارت (snap). */
+.store-catstrip.is-static {
+    display: flex; flex-wrap: nowrap; gap: 10px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px; scrollbar-width: none;
+}
+.store-catstrip.is-static::-webkit-scrollbar { display: none; }
+.store-catstrip.is-static .store-cattile {
+    flex: 0 0 calc((100% - 20px) / 3); width: calc((100% - 20px) / 3);
+    scroll-snap-align: start; scroll-snap-stop: always;
+}
 .store-movestrip { user-select: none; -webkit-user-select: none; }
 @media (prefers-reduced-motion: reduce) {
     .store-movestrip.is-moving .store-movestrip-track { animation: none; }
@@ -206,6 +218,7 @@ body { background: #0d0d0f; }
 @media (min-width: 768px) {
     .store-movestrip .store-card { flex: 0 0 300px; width: 300px; }
     .store-movestrip .store-cattile { flex: 0 0 190px; width: 190px; }
+    .store-catstrip.is-static .store-cattile { flex: 0 0 calc((100% - 32px) / 4); width: calc((100% - 32px) / 4); }
 }
 /* شريط الأقسام المتحرك في الرئيسية: زحف أفقي هادي ولفة من غير فراغ. */
 .store-catstrip { margin-top: 14px; overflow: hidden; position: relative; }

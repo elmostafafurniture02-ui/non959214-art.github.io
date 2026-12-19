@@ -1112,7 +1112,7 @@ function MovingStrip({ moving, className, render, count, speed = 18 }: { moving:
         </div>
     );
 
-    if (!moving) return <div className={className}>{Array.from({ length: count }, (_, i) => render(`a-${i}`))}</div>;
+    if (!moving) return <div className={`${className} is-static`}>{Array.from({ length: count }, (_, i) => render(`a-${i}`))}</div>;
 
     return (
         <div
