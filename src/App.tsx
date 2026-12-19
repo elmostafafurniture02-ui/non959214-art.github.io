@@ -521,41 +521,32 @@ function isIOSDevice() {
 
 function InstallStrip() {
     const slot = window as any;
+    // تنظيف علامة الإخفاء القديمة (كانت بتخلي الشريط ما يظهرش تاني للأبد).
+    useEffect(() => {
+        try { localStorage.removeItem(INSTALL_HIDE_KEY); } catch { /* التخزين مقفول */ }
+    }, []);
     const [deferred, setDeferred] = useState<any>(() => slot.__INSTALL_PROMPT__ || null);
-    const [hidden, setHidden] = useState(() => {
-        if (isStandaloneApp()) return true;
-        try {
-            return localStorage.getItem(INSTALL_HIDE_KEY) === '1';
-        } catch {
-            return false;
-        }
-    });
+    // الشريط بيظهر في كل زيارة من الأول (مفيش إخفاء دائم متسجّل في المتصفح)،
+    // ويختفي لوحده بعد ٣ ثواني. المتجر المتثبت خلاص بس هو اللي مش بيظهر فيه.
+    const [hidden, setHidden] = useState(() => isStandaloneApp());
     const [mobile, setMobile] = useState(() => window.matchMedia?.('(max-width: 900px)').matches ?? true);
     const [steps, setSteps] = useState(false);
     const ios = useRef(isIOSDevice());
 
-    // الإخفاء التلقائي: الشريط بيقعد ٥ ثواني من أول ظهور وبعدين يختفي لوحده
-    // بفيد أوت. الإخفاء ده مش بيتسجل في الجهاز، فبيرجع تاني في أي زيارة جديدة.
-    // علامة ✕ بس هي اللي بتقفله بشكل دائم.
+    // الإخفاء التلقائي: الشريط بيقعد ٣ ثواني من أول ظهور وبعدين يختفي لوحده بفيد أوت،
+    // وعلامة ✕ بتقفله على طول. مفيش أي حاجة بتتسجل في المتصفح، فبيرجع في كل زيارة.
     const barRef = useRef<HTMLDivElement | null>(null);
     const autoTimer = useRef<number | null>(null);
     const [hiding, setHiding] = useState(false);
     const visible = !hidden && mobile;
 
-    const hide = (remember: boolean) => {
+    const hide = () => {
         setHidden(true);
-        if (remember) {
-            try {
-                localStorage.setItem(INSTALL_HIDE_KEY, '1');
-            } catch {
-                /* التخزين ممكن يكون مقفول في المتصفح */
-            }
-        }
     };
 
     useEffect(() => {
         const sync = () => setDeferred(slot.__INSTALL_PROMPT__ || null);
-        const onInstalled = () => hide(true);
+        const onInstalled = () => hide();
         const mq = window.matchMedia?.('(max-width: 900px)');
         const onResize = () => setMobile(!!mq?.matches);
         window.addEventListener('store-install-ready', sync);
@@ -577,15 +568,17 @@ function InstallStrip() {
     // العدّاد بيبدأ من أول ظهور. تغيير حالة الخطوتين مش بيعيد تشغيله،
     // لأن الشرط إن الـ٥ ثواني تتحسب من أول ظهور للشريط.
     useEffect(() => {
-        if (!visible || hiding) return;
-        autoTimer.current = window.setTimeout(() => setHiding(true), 5000);
+        // بنخفي الشريط لوحده بس لو فيه سهم تثبيت في الهيدر يفضل مكانه.
+        // على آيفون (مفيش beforeinstallprompt) الشريط بيفضل بخطوتين، عشان العميل يلاقي طريقة يثبّت بيها.
+        if (!visible || hiding || !deferred) return;
+        autoTimer.current = window.setTimeout(() => setHiding(true), 3000);
         return () => {
             if (autoTimer.current) {
                 window.clearTimeout(autoTimer.current);
                 autoTimer.current = null;
             }
         };
-    }, [visible, hiding]);
+    }, [visible, hiding, deferred]);
 
     // الفيد أوت: بنقيس ارتفاع الشريط الحقيقي وننزّله لصفر مع الشفافية،
     // عشان اللي تحته يطلع بسلاسة من غير نقلة مفاجئة، وبعدين يتشال من الصفحة.
@@ -639,7 +632,7 @@ function InstallStrip() {
         window.dispatchEvent(new Event('store-install-ready'));
         // الشريط بيختفي مع فتح نافذة التثبيت على طول، من غير ما نستنى العميل
         // يختار، عشان ما يفضلش واقف ورا النافذة وهو مش عارف يعمل إيه.
-        hide(true);
+        hide();
         try {
             await ev.prompt();
         } catch {
@@ -671,7 +664,7 @@ function InstallStrip() {
                 {!steps && (
                     <button type="button" className="store-installbar-btn" onClick={onInstall}>تثبيت</button>
                 )}
-                <button type="button" className="store-installbar-x" onClick={() => hide(true)} aria-label="إغلاق شريط التثبيت">
+                <button type="button" className="store-installbar-x" onClick={() => hide()} aria-label="إغلاق شريط التثبيت">
                     <IconClose size={16} />
                 </button>
             </div>
