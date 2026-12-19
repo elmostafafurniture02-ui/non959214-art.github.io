@@ -5,7 +5,7 @@
   "occasionFont": "naskh",
   "occasionSize": "md",
   "occasionColor": "yellow",
-  "catsMotion": "still",
+  "catsMotion": "moving",
   "dailyOrderMode": "auto",
   "seasonBanner": "",
   "occasion": "",

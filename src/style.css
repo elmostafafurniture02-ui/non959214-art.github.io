@@ -38,7 +38,7 @@ body { background: #0d0d0f; }
 }
 /* صف البراند: اللوجو والاسم، وجنبه زرار التثبيت. الزرار بيقعد على ناحية اليمين
    في RTL يعني بين اسم المتجر وأيقونة السلة، وجوه نفس ارتفاع الهيدر بالظبط. */
-.store-brand-row { order: 2; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.store-brand-row { order: 1; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .store-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .store-brand-name {
     font-family: "Cairo", system-ui, sans-serif; font-weight: 700; font-size: 15px;
@@ -46,11 +46,11 @@ body { background: #0d0d0f; }
     overflow: hidden; text-overflow: ellipsis;
 }
 .store-logo { height: 46px; width: auto; flex: 0 0 auto; }
-.store-top-actions { order: 1; display: inline-flex; align-items: center; gap: 2px; }
+.store-top-actions { order: 2; display: inline-flex; align-items: center; gap: 2px; }
 /* زرار القائمة في طرف الهيدر: البراند والأزرار على اليمين، والقائمة لوحدها على آخر الشمال */
 .store-menubtn { order: 3; margin-inline-start: auto; }
 .store-install {
-    order: -1; flex: 0 0 auto;
+    flex: 0 0 auto;
     display: inline-flex; align-items: center; justify-content: center;
     width: 28px; height: 28px; padding: 0; border-radius: 9px;
     border: 1px solid rgba(212, 184, 127, 0.45); background: rgba(212, 184, 127, 0.1);
