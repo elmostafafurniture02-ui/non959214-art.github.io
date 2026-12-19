@@ -14,5 +14,6 @@
   "occasionFont": "naskh",
   "occasionSize": "md",
   "occasionColor": "yellow",
-  "dailyOrderMode": "auto"
+  "dailyOrderMode": "auto",
+  "catsMotion": "moving"
 }
