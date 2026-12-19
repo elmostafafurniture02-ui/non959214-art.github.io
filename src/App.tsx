@@ -1202,8 +1202,9 @@ function Home() {
     // «الأقسام تتحرك لوحدها» من المظهر: بتتقرا وقت الرسم (مش وقت تحميل الملف)،
     // وأي حاجة غير «ثابتة» معناها إن الشريط بيتحرك.
     const theme = useTheme();
-    // الحركة بتشتغل بس لو المدير اختار «تتحرك»؛ أي حاجة تانية (أو مفيش قيمة) = ثابتة.
-    const homeMoving = theme.homeMotion === 'moving';
+    // كل زرار لوحده: شريط الأقسام من «المظهر»، وكل صف من «أقسام الرئيسية».
+    // الحركة بتشتغل بس لو الاختيار «تتحرك»؛ أي حاجة تانية (أو مفيش قيمة) = ثابتة.
+    const catsMoving = theme.catsMotion === 'moving';
     usePageMeta({
         title: `${SITE_NAME} | أثاث ومطابخ وانتريهات`,
         description: 'مطابخ، انتريهات، ركنات، غرف نوم، سفرة، وحدات تخزين ومكاتب. اسأل عن أي موديل على واتساب.',
@@ -1286,7 +1287,7 @@ function Home() {
                     </div>
                 )}
                 <MovingStrip
-                    moving={homeMoving}
+                    moving={sec.motion === 'moving'}
                     className={grid}
                     count={sec.items.length}
                     render={(key) => {
@@ -1349,7 +1350,7 @@ function Home() {
                     <Link className="store-all" to="/categories">عرض الكل ←</Link>
                     </div>
                 <MovingStrip
-                    moving={homeMoving}
+                    moving={catsMoving}
                     className="store-cattiles store-catstrip"
                     count={orderedCategories.length}
                     render={(key) => {

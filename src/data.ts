@@ -307,6 +307,8 @@ export type HomeSection = {
     codes?: string[];
     // «أنا أختار» بس: بتتغير كل يوم بين الأكواد اللي كتبتها، أو ثابتة على أول أكواد.
     rotation?: 'daily' | 'fixed';
+    // الصف يتحرك لوحده (زحف أفقي) — متوقف افتراضيًا لحد ما المدير يشغّله.
+    motion?: 'moving' | 'still';
 };
 
 // رقم الترتيب: الأرقام بتيجي قبل اللي من غير رقم، وكل مجموعة بترتيب اللستة جواها.
@@ -348,6 +350,7 @@ export const homeSections: HomeSection[] = (() => {
             imageSource: x.imageSource === 'custom' ? 'custom' as const : 'auto' as const,
             codes: Array.isArray(x.codes) ? x.codes.map((c: any) => String(c || '')) : [],
             rotation: x.rotation === 'fixed' ? 'fixed' as const : 'daily' as const,
+            motion: x.motion === 'moving' ? 'moving' as const : 'still' as const,
         }));
     return clean.length > 0 ? sortByManualOrder(clean) : defaultHomeSections;
 })();
