@@ -30,7 +30,7 @@ async function downloadWatermarked(src: string, code: string) {
     const base = Math.min(canvas.width, canvas.height);
     const pad = Math.max(10, Math.round(base * 0.035));
     // اللوجو والكود أكبر وأوضح من الأول، وفي الركن لوحده عشان ما يغطّوش المنتج.
-    const logoH = Math.max(28, Math.round(base * 0.155));
+    const logoH = Math.max(28, Math.round(base * 0.145));
     const fs = Math.max(18, Math.round(base * 0.058));
     let textRight = canvas.width - pad;
     let lw = 0;
@@ -52,13 +52,13 @@ async function downloadWatermarked(src: string, code: string) {
     // شريط خفيف ورا العلامة بس (مش على الصورة كلها) عشان اللوجو والكود يبانوا على أي خلفية.
     const blockW = (lg ? lw + gap : 0) + textW;
     const blockH = Math.max(logoH, fs);
-    const scrimX = Math.max(0, textRight - blockW - Math.round(pad * 0.6));
-    const scrimY = canvas.height - blockH - pad - Math.round(pad * 0.6);
-    const scrimW = Math.min(canvas.width - scrimX, blockW + Math.round(pad * 1.2));
-    const scrimH = Math.min(canvas.height - scrimY, blockH + Math.round(pad * 1.2));
+    const scrimX = Math.max(0, textRight - blockW - Math.round(pad * 0.45));
+    const scrimY = canvas.height - blockH - pad - Math.round(pad * 0.45);
+    const scrimW = Math.min(canvas.width - scrimX, blockW + Math.round(pad * 0.9));
+    const scrimH = Math.min(canvas.height - scrimY, blockH + Math.round(pad * 0.9));
     const r = Math.round(Math.min(scrimW, scrimH) * 0.18);
     ctx.save();
-    ctx.globalAlpha = 0.42;
+    ctx.globalAlpha = 0.3;
     ctx.fillStyle = '#000000';
     ctx.beginPath();
     ctx.moveTo(scrimX + r, scrimY);
