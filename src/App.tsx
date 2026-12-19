@@ -1444,6 +1444,48 @@ function OfferBanner({ product }: { product: Product }) {
     );
 }
 
+/* ---------- تلج خفيف في الشتا: ديسمبر–فبراير بس، جوه الهيرو ---------- */
+const WINTER_MONTHS = [11, 0, 1]; // ديسمبر، يناير، فبراير
+
+function WinterSnow() {
+    const flakes = useMemo(() => {
+        // عدد قليل جدًا ومواضع ثابتة لكل تحميل — عشان مايبقاش فيه حساب كل فريم
+        const count = window.matchMedia('(max-width: 640px)').matches ? 6 : 7;
+        return Array.from({ length: count }, (_, i) => {
+            const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+            return {
+                left: (6 + r(1) * 88).toFixed(2),
+                size: (2 + r(2) * 1.6).toFixed(1),
+                delay: (-r(3) * 18).toFixed(2),
+                duration: (16 + r(4) * 10).toFixed(1),
+                drift: (r(5) * 14 - 7).toFixed(1),
+                opacity: (0.18 + r(6) * 0.22).toFixed(2),
+            };
+        });
+    }, []);
+    const winter = WINTER_MONTHS.includes(new Date().getMonth());
+    if (!winter) return null;
+    return (
+        <span className="store-wintersnow" aria-hidden="true">
+            {flakes.map((f, i) => (
+                <span
+                    key={i}
+                    className="store-wintersnow-flake"
+                    style={{
+                        left: `${f.left}%`,
+                        width: `${f.size}px`,
+                        height: `${f.size}px`,
+                        opacity: Number(f.opacity),
+                        animationDelay: `${f.delay}s`,
+                        animationDuration: `${f.duration}s`,
+                        ['--snow-drift' as any]: `${f.drift}px`,
+                    }}
+                />
+            ))}
+        </span>
+    );
+}
+
 /* ---------- قرص الشمس: قوس نهار المنيا الحقيقي، في الرئيسية بس ---------- */
 function DaySun() {
     const [arc, setArc] = useState(() => sunArc(testInstant(new Date()) || new Date()));
@@ -1459,10 +1501,10 @@ function DaySun() {
     }, []);
     const rise = Math.sin(Math.PI * arc.progress);
     // شفافية: خافتة عند الأفق وواضحة في وسط النهار، ومختفية تمامًا بعد الغروب
-    const opacity = arc.up ? Math.min(0.9, 0.34 + rise * 0.56) : 0;
+    const opacity = arc.up ? Math.min(0.95, 0.46 + rise * 0.5) : 0;
     return (
         <span
-            className="store-sun"
+            className="store-daysun"
             aria-hidden="true"
             style={{
                 ['--sun-x' as any]: `${(96 - arc.progress * 92).toFixed(2)}%`,
@@ -1579,6 +1621,7 @@ function Home() {
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
                 <div className="store-hero-veil" />
                 <DaySun />
+                <WinterSnow />
                 <Link to="/game" className="store-lamp store-lamp-hero" aria-label="العب معانا">
                     <span className="store-lamp-cord" aria-hidden="true" />
                     <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
