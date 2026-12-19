@@ -1,18 +1,19 @@
 {
   "logo": "/photos/logo.webp",
   "hero": "/photos/hero-living-room.jpg",
+  "occasionText": "",
+  "occasionFont": "naskh",
+  "occasionSize": "md",
+  "occasionColor": "yellow",
+  "catsMotion": "moving",
+  "dailyOrderMode": "auto",
   "seasonBanner": "",
+  "occasion": "",
   "seasonDecor": "",
   "bg": "#0d0d0f",
   "card": "#1c1c1e",
   "ink": "#ececee",
   "gold": "#d4b87f",
   "goldBright": "#f5d34a",
-  "foot": "#10131f",
-  "occasion": "",
-  "occasionText": "",
-  "occasionFont": "naskh",
-  "occasionSize": "md",
-  "occasionColor": "yellow",
-  "dailyOrderMode": "auto"
+  "foot": "#10131f"
 }
