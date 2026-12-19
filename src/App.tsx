@@ -844,11 +844,10 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                 )}
             </div>
             <div className="store-top-actions">
-                {aiVisible && (
-                    <button type="button" className="store-iconbtn store-aibtn" onClick={() => setAiOpen(true)} aria-label="AI" title="AI">
-                        <IconStar size={20} /><span className="store-aibtn-txt">AI</span>
-                    </button>
-                )}
+                <Link className="store-iconbtn store-cartbtn" to="/cart" aria-label={count > 0 ? `السلة، ${count} قطعة` : 'السلة'}>
+                    <IconCart size={23} />
+                    {count > 0 && <span className="store-cart-count">{count}</span>}
+                </Link>
                 <div className="store-share" ref={shareWrap}>
                     <button type="button" className="store-iconbtn store-sharebtn" onClick={() => setShareOpen((v) => !v)}
                         aria-label="مشاركة المتجر" title="مشاركة المتجر" aria-haspopup="menu" aria-expanded={shareOpen}>
@@ -879,10 +878,11 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                         </div>
                     )}
                 </div>
-                <Link className="store-iconbtn store-cartbtn" to="/cart" aria-label={count > 0 ? `السلة، ${count} قطعة` : 'السلة'}>
-                    <IconCart size={23} />
-                    {count > 0 && <span className="store-cart-count">{count}</span>}
-                </Link>
+                {aiVisible && (
+                    <button type="button" className="store-iconbtn store-aibtn" onClick={() => setAiOpen(true)} aria-label="AI" title="AI">
+                        <IconStar size={20} /><span className="store-aibtn-txt">AI</span>
+                    </button>
+                )}
                 <button type="button" className="store-iconbtn" onClick={onMenu} aria-label="تصفّح">
                     <IconMenu size={24} />
                 </button>
