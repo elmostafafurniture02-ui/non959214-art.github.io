@@ -969,23 +969,47 @@ const categoryNameOf = (id: string) => {
     return c ? c.name : '';
 };
 
+// كلمات عامة مالهاش قيمة في المطابقة (لون، غرفة، طلب...) عشان ما تجيبش نتايج غلط
+const AI_STOP = new Set([
+    'لون', 'الوان', 'لونين', 'لغرفه', 'غرفه', 'غرف', 'مع', 'في', 'من', 'علي', 'الي', 'او', 'و',
+    'كمان', 'عايز', 'عايزه', 'محتاج', 'محتاجه', 'ممكن', 'ليا', 'لي', 'عندك', 'عندكم', 'فيه', 'فيها',
+    'شكل', 'موديل', 'موديلات', 'كود', 'سعر', 'بكام', 'كام', 'مقاس', 'مقاسات', 'جديد', 'جديده',
+    'حلو', 'حلوه', 'جميل', 'جميله', 'ده', 'دي', 'ال', 'بتاع', 'بتاعت', 'زي', 'بس', 'ابي', 'عاوز',
+]);
+
+// حاجات المتجر ما بيبيعهاش: لو العميل طلبها منعرضش عليه أثاث غلط
+const AI_NOT_FURNITURE = new Set([
+    'ثلاجه', 'تلاجه', 'غساله', 'بوتاجاز', 'تكييف', 'تليفزيون', 'تلفزيون', 'شاشه', 'مكنسه', 'مروحه',
+    'ميكروويف', 'ميكرويف', 'فريزر', 'كولر', 'سخان', 'مكواه', 'خلاط', 'لمبه', 'لمبات', 'نجفه',
+    'سجاده', 'سجاد', 'ستاره', 'ستاير', 'مرتبه', 'مراتب', 'بطانيه', 'ملايه', 'طقم سفره', 'اطباق',
+    'موبايل', 'لاب توب', 'لابتوب', 'كمبيوتر', 'ساعه', 'عربيه', 'عربية', 'دراجه', 'تلفون',
+]);
+
 export const aiSearch = (query: string, limit = 8): Product[] => {
     const q = normAr(query);
     if (!q) return [];
-    const tokens = q.split(' ').filter((t) => t.length > 1);
+    const allTokens = q.split(' ').filter((t) => t.length > 1);
+    // طلب حاجة المتجر ما بيبيعهاش؟ منرجّعش نتايج، والعميل بيتوجّه للواتس
+    if (allTokens.some((t) => AI_NOT_FURNITURE.has(t))) return [];
+    const tokens = allTokens.filter((t) => !AI_STOP.has(t));
+    if (!tokens.length) return [];
     const scored: { p: Product; score: number }[] = [];
     for (const p of products) {
         const name = normAr(p.name);
-        const hay = normAr([p.name, p.short, p.long, categoryNameOf(p.categoryId), (p.colors || []).join(' '), (p.specs || []).join(' ')].join(' '));
+        const cat = normAr(categoryNameOf(p.categoryId));
+        const colors = normAr((p.colors || []).map((c) => (typeof c === 'string' ? c : c.name)).join(' '));
+        const hay = normAr([p.name, p.short, p.long, categoryNameOf(p.categoryId), colors, (p.specs || []).join(' ')].join(' '));
         let score = 0;
         for (const t of tokens) {
+            if (colors.includes(t)) { score += 2; continue; }
             if (!hay.includes(t)) continue;
             score += 1;
             if (name.includes(t)) score += 2;
-            if (normAr(categoryNameOf(p.categoryId)).includes(t)) score += 1;
+            if (cat.includes(t)) score += 1;
         }
         if (name.includes(q)) score += 3;
-        if (score > 0) scored.push({ p, score });
+        // لازم الكلمة تبقى مطابقة بجد (اسم أو لون أو قسم)، مش مجرد كلمة عابرة في الوصف
+        if (score >= 2) scored.push({ p, score });
     }
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, limit).map((x) => x.p);
