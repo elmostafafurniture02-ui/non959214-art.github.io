@@ -1450,12 +1450,12 @@ const WINTER_MONTHS = [11, 0, 1]; // ديسمبر، يناير، فبراير
 function WinterSnow() {
     const flakes = useMemo(() => {
         // عدد قليل جدًا ومواضع ثابتة لكل تحميل — عشان مايبقاش فيه حساب كل فريم
-        const count = window.matchMedia('(max-width: 640px)').matches ? 6 : 7;
+        const count = window.matchMedia('(max-width: 640px)').matches ? 7 : 9;
         return Array.from({ length: count }, (_, i) => {
             const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
             return {
                 left: (6 + r(1) * 88).toFixed(2),
-                size: (2 + r(2) * 1.6).toFixed(1),
+                size: (3 + r(2) * 2).toFixed(1),
                 delay: (-r(3) * 18).toFixed(2),
                 duration: (16 + r(4) * 10).toFixed(1),
                 drift: (r(5) * 14 - 7).toFixed(1),
