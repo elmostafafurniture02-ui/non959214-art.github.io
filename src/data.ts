@@ -977,6 +977,9 @@ const AI_STOP = new Set([
     'حلو', 'حلوه', 'جميل', 'جميله', 'ده', 'دي', 'ال', 'بتاع', 'بتاعت', 'زي', 'بس', 'ابي', 'عاوز',
 ]);
 
+// كلمات الطراز: بتتحسب مطابقة قوية لأنها وصف حقيقي للموديل حتى لو مكتوبة في الوصف بس
+const AI_STYLE = new Set(['مودرن', 'كلاسيك', 'كلاسيكي', 'كلاسيكيه', 'حديث', 'حديثه', 'موديرن']);
+
 // حاجات المتجر ما بيبيعهاش: لو العميل طلبها منعرضش عليه أثاث غلط
 const AI_NOT_FURNITURE = new Set([
     'ثلاجه', 'تلاجه', 'غساله', 'بوتاجاز', 'تكييف', 'تليفزيون', 'تلفزيون', 'شاشه', 'مكنسه', 'مروحه',
@@ -1003,7 +1006,7 @@ export const aiSearch = (query: string, limit = 8): Product[] => {
         for (const t of tokens) {
             if (colors.includes(t)) { score += 2; continue; }
             if (!hay.includes(t)) continue;
-            score += 1;
+            score += AI_STYLE.has(t) ? 2 : 1;
             if (name.includes(t)) score += 2;
             if (cat.includes(t)) score += 1;
         }
