@@ -199,8 +199,7 @@ body { background: #0d0d0f; }
 .store-movestrip-group { display: flex; gap: 12px; padding-inline-end: 12px; }
 .store-movestrip .store-card { flex: 0 0 44vw; width: 44vw; }
 .store-movestrip .store-cattile { flex: 0 0 140px; width: 140px; }
-.store-movestrip.is-moving .store-movestrip-track { animation: store-cat-marquee 60s linear infinite; }
-.store-movestrip.is-paused .store-movestrip-track { animation-play-state: paused; }
+.store-movestrip { user-select: none; -webkit-user-select: none; }
 @media (prefers-reduced-motion: reduce) {
     .store-movestrip.is-moving .store-movestrip-track { animation: none; }
 }

@@ -1000,17 +1000,100 @@ const motionHandlers = (hold: () => void, release: () => void) => ({
 
 // شريط بيتحرك أفقيًا ويلف من أول وجديد. النسخة التانية من نفس المحتوى مخليّة
 // اللفة تبقى من غير أي فراغ في الآخر.
-function MovingStrip({ moving, className, render, count }: { moving: boolean; className: string; render: (key: string) => React.ReactNode; count: number }) {
-    const { paused, hold, release } = useMotionPause();
+// السحب: الشريط بيلف مع الإصبع/الماوس خطوة بخطوة، وأول ما تسيبه بيكمل من نفس المكان.
+function MovingStrip({ moving, className, render, count, speed = 18 }: { moving: boolean; className: string; render: (key: string) => React.ReactNode; count: number; speed?: number }) {
+    const trackRef = useRef<HTMLDivElement | null>(null);
+    const offset = useRef(0);
+    const dragging = useRef(false);
+    const paused = useRef(false);
+    const moved = useRef(0);
+    const startX = useRef(0);
+    const startOffset = useRef(0);
+    const resumeTimer = useRef<number | null>(null);
+
+    const apply = () => {
+        const el = trackRef.current;
+        if (!el) return;
+        const half = el.scrollWidth / 2;
+        if (half > 0) {
+            while (offset.current >= half) offset.current -= half;
+            while (offset.current < 0) offset.current += half;
+        }
+        el.style.transform = `translateX(${offset.current}px)`;
+    };
+
+    useEffect(() => {
+        if (!moving) return undefined;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+        let stopped = false;
+        let prev = performance.now();
+        let raf = 0;
+        const tick = (now: number) => {
+            if (stopped) return;
+            const dt = Math.min(0.1, (now - prev) / 1000);
+            prev = now;
+            if (!paused.current && !dragging.current) {
+                offset.current += speed * dt;
+                apply();
+            }
+            raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => { stopped = true; cancelAnimationFrame(raf); };
+    }, [moving, speed]);
+
+    useEffect(() => () => { if (resumeTimer.current) window.clearTimeout(resumeTimer.current); }, []);
+
+    const onDown = (e: React.PointerEvent) => {
+        if (!moving) return;
+        dragging.current = true;
+        paused.current = true;
+        moved.current = 0;
+        startX.current = e.clientX;
+        startOffset.current = offset.current;
+        if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+        try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* مش مهم */ }
+    };
+    const onMove = (e: React.PointerEvent) => {
+        if (!moving || !dragging.current) return;
+        const dx = e.clientX - startX.current;
+        moved.current = Math.max(moved.current, Math.abs(dx));
+        offset.current = startOffset.current + dx;
+        apply();
+    };
+    const onUp = () => {
+        if (!moving) return;
+        dragging.current = false;
+        if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+        resumeTimer.current = window.setTimeout(() => { paused.current = false; }, 1200);
+    };
+    const onClickCapture = (e: React.MouseEvent) => {
+        if (moved.current > 8) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved.current = 0;
+        }
+    };
+
     const group = (suffix: string) => (
         <div className="store-movestrip-group" key={suffix}>
             {Array.from({ length: count }, (_, i) => render(`${suffix}-${i}`))}
         </div>
     );
+
     if (!moving) return <div className={className}>{Array.from({ length: count }, (_, i) => render(`a-${i}`))}</div>;
+
     return (
-        <div className={`store-movestrip is-moving${paused ? ' is-paused' : ''} ${className}`} {...motionHandlers(hold, release)}>
-            <div className="store-movestrip-track">
+        <div
+            className={`store-movestrip is-moving ${className}`}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+            onClickCapture={onClickCapture}
+            style={{ touchAction: 'pan-y', cursor: 'grab' }}
+        >
+            <div className="store-movestrip-track" ref={trackRef}>
                 {group('a')}
                 {group('b')}
             </div>

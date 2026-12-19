@@ -19,7 +19,8 @@
       "type": "best",
       "count": 3,
       "visible": true,
-      "order": 2
+      "order": 2,
+      "motion": "moving"
     }
   ]
 }
