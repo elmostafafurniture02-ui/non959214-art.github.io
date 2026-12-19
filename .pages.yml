@@ -481,43 +481,139 @@ content:
         description: 'اختياري. صورة PNG بخلفية شفافة بتظهر كزينة في ركن الشاشة (يمين وشمال) في كل الصفحات. خليها بسيطة ومش كبيرة عشان ما تغطيش الكلام. لو سبتيها فاضية مفيش أي حاجة بتظهر.'
       - name: bg
         label: لون خلفية الموقع
-        type: string
-        pattern:
-          regex: '^#[0-9a-fA-F]{6}$'
-          message: 'اكتبي كود اللون بالشكل ده: #0d0d0f'
-        description: 'اللون الغامق اللي ورا كل حاجة. الافتراضي #0d0d0f'
+        type: select
+        default: '#0d0d0f'
+        options:
+          values:
+            - value: '#0d0d0f'
+              label: أسود غامق (#0d0d0f)
+            - value: '#000000'
+              label: أسود (#000000)
+            - value: '#1c1c1e'
+              label: رمادي غامق (#1c1c1e)
+            - value: '#10131f'
+              label: كحلي غامق (#10131f)
+            - value: '#ffffff'
+              label: أبيض (#ffffff)
+            - value: '#ececee'
+              label: أبيض مائل للرمادي (#ececee)
+            - value: '#d4b87f'
+              label: ذهبي (#d4b87f)
+            - value: '#f5d34a'
+              label: ذهبي فاتح (#f5d34a)
+        description: 'اختاري اللون بالاسم بدل الكود. اللون الغامق اللي ورا كل حاجة. الافتراضي أسود غامق (#0d0d0f)'
       - name: card
         label: لون الكروت
-        type: string
-        pattern:
-          regex: '^#[0-9a-fA-F]{6}$'
-          message: 'اكتبي كود اللون بالشكل ده: #1c1c1e'
-        description: 'لون كروت الموديلات والصناديق. الافتراضي #1c1c1e'
+        type: select
+        default: '#1c1c1e'
+        options:
+          values:
+            - value: '#1c1c1e'
+              label: رمادي غامق (#1c1c1e)
+            - value: '#0d0d0f'
+              label: أسود غامق (#0d0d0f)
+            - value: '#000000'
+              label: أسود (#000000)
+            - value: '#10131f'
+              label: كحلي غامق (#10131f)
+            - value: '#ffffff'
+              label: أبيض (#ffffff)
+            - value: '#ececee'
+              label: أبيض مائل للرمادي (#ececee)
+            - value: '#d4b87f'
+              label: ذهبي (#d4b87f)
+            - value: '#f5d34a'
+              label: ذهبي فاتح (#f5d34a)
+        description: 'اختاري اللون بالاسم بدل الكود. لون كروت الموديلات والصناديق. الافتراضي رمادي غامق (#1c1c1e)'
       - name: ink
         label: لون النص
-        type: string
-        pattern:
-          regex: '^#[0-9a-fA-F]{6}$'
-          message: 'اكتبي كود اللون بالشكل ده: #ececee'
-        description: 'لون الكلام الأساسي. الافتراضي #ececee (أبيض مائل للرمادي)'
+        type: select
+        default: '#ececee'
+        options:
+          values:
+            - value: '#ececee'
+              label: أبيض مائل للرمادي (#ececee)
+            - value: '#0d0d0f'
+              label: أسود غامق (#0d0d0f)
+            - value: '#000000'
+              label: أسود (#000000)
+            - value: '#1c1c1e'
+              label: رمادي غامق (#1c1c1e)
+            - value: '#10131f'
+              label: كحلي غامق (#10131f)
+            - value: '#ffffff'
+              label: أبيض (#ffffff)
+            - value: '#d4b87f'
+              label: ذهبي (#d4b87f)
+            - value: '#f5d34a'
+              label: ذهبي فاتح (#f5d34a)
+        description: 'اختاري اللون بالاسم بدل الكود. لون الكلام الأساسي. الافتراضي أبيض مائل للرمادي (#ececee)'
       - name: gold
         label: لون الأكسنت الذهبي
-        type: string
-        pattern:
-          regex: '^#[0-9a-fA-F]{6}$'
-          message: 'اكتبي كود اللون بالشكل ده: #d4b87f'
-        description: 'الذهبي بتاع العناوين والأزرار والإطارات. الافتراضي #d4b87f'
+        type: select
+        default: '#d4b87f'
+        options:
+          values:
+            - value: '#d4b87f'
+              label: ذهبي (#d4b87f)
+            - value: '#0d0d0f'
+              label: أسود غامق (#0d0d0f)
+            - value: '#000000'
+              label: أسود (#000000)
+            - value: '#1c1c1e'
+              label: رمادي غامق (#1c1c1e)
+            - value: '#10131f'
+              label: كحلي غامق (#10131f)
+            - value: '#ffffff'
+              label: أبيض (#ffffff)
+            - value: '#ececee'
+              label: أبيض مائل للرمادي (#ececee)
+            - value: '#f5d34a'
+              label: ذهبي فاتح (#f5d34a)
+        description: 'اختاري اللون بالاسم بدل الكود. الذهبي بتاع العناوين والأزرار والإطارات. الافتراضي ذهبي (#d4b87f)'
       - name: goldBright
         label: الذهبي الفاتح (اللمعة)
-        type: string
-        pattern:
-          regex: '^#[0-9a-fA-F]{6}$'
-          message: 'اكتبي كود اللون بالشكل ده: #f5d34a'
-        description: 'اللمعة الفاتحة في التدرّجات والهوفر. الافتراضي #f5d34a'
+        type: select
+        default: '#f5d34a'
+        options:
+          values:
+            - value: '#f5d34a'
+              label: ذهبي فاتح (#f5d34a)
+            - value: '#0d0d0f'
+              label: أسود غامق (#0d0d0f)
+            - value: '#000000'
+              label: أسود (#000000)
+            - value: '#1c1c1e'
+              label: رمادي غامق (#1c1c1e)
+            - value: '#10131f'
+              label: كحلي غامق (#10131f)
+            - value: '#ffffff'
+              label: أبيض (#ffffff)
+            - value: '#ececee'
+              label: أبيض مائل للرمادي (#ececee)
+            - value: '#d4b87f'
+              label: ذهبي (#d4b87f)
+        description: 'اختاري اللون بالاسم بدل الكود. اللمعة الفاتحة في التدرّجات والهوفر. الافتراضي ذهبي فاتح (#f5d34a)'
       - name: foot
         label: لون الفوتر
-        type: string
-        pattern:
-          regex: '^#[0-9a-fA-F]{6}$'
-          message: 'اكتبي كود اللون بالشكل ده: #10131f'
-        description: 'خلفية آخر الصفحة. الافتراضي #10131f'
+        type: select
+        default: '#10131f'
+        options:
+          values:
+            - value: '#10131f'
+              label: كحلي غامق (#10131f)
+            - value: '#0d0d0f'
+              label: أسود غامق (#0d0d0f)
+            - value: '#000000'
+              label: أسود (#000000)
+            - value: '#1c1c1e'
+              label: رمادي غامق (#1c1c1e)
+            - value: '#ffffff'
+              label: أبيض (#ffffff)
+            - value: '#ececee'
+              label: أبيض مائل للرمادي (#ececee)
+            - value: '#d4b87f'
+              label: ذهبي (#d4b87f)
+            - value: '#f5d34a'
+              label: ذهبي فاتح (#f5d34a)
+        description: 'اختاري اللون بالاسم بدل الكود. خلفية آخر الصفحة. الافتراضي كحلي غامق (#10131f)'
