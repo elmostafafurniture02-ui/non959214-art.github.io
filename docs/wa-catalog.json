@@ -5094,13 +5094,16 @@
   },
   "MOS1093": {
    "code": "MOS1093",
-   "name": "مطبخ رمادي فاتح بثلاجة ستيل وشواية سودا",
+   "name": "مطبخ",
    "categoryId": "720",
-   "short": "مطبخ رمادي فاتح بوحدات غير لامعة وثلاجة ستيل، وشواية سودا على الحائط.",
+   "short": "مطبخ بوحدات مطفية ومساحة تخزين واسعة، متاح بأكتر من لون.",
    "image": "https://elmostafa-furniture.pages.dev/photos/kitchen/k80.jpg",
-   "photos": [],
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/kitchen/mos-1093-2.jpg",
+    "https://elmostafa-furniture.pages.dev/photos/kitchen/mos-1093-3.jpg"
+   ],
    "page": "https://elmostafa-furniture.pages.dev/product/mos-1093/",
-   "caption": "مطبخ رمادي فاتح بثلاجة ستيل وشواية سودا\nالكود: MOS1093\n\nمطبخ رمادي فاتح بوحدات غير لامعة وثلاجة ستيل، وشواية سودا على الحائط.\n\nمطبخ من مجموعة موبيليات المصطفى. يتم تنفيذ حسب المقاسات المطلوبة وحسب اللون. ضمان من المصنع. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1093/"
+   "caption": "مطبخ\nالكود: MOS1093\n\nمطبخ بوحدات مطفية ومساحة تخزين واسعة، متاح بأكتر من لون.\n\nمطبخ من مجموعة موبيليات المصطفى. وحدات مطفية بمساحات تخزين واسعة وأدراج عميقة، وخامة خشب متينة بتشطيب ناعم يسهل تنظيفه. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتس.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1093/"
   },
   "MOS1094": {
    "code": "MOS1094",
