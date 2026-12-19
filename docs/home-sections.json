@@ -5,21 +5,33 @@
       "type": "featured",
       "count": 3,
       "visible": true,
-      "order": 3
+      "order": 3,
+      "imageSource": "auto",
+      "codes": [],
+      "motion": "moving",
+      "rotation": "daily"
     },
     {
       "title": "عرض اليوم",
       "type": "offer",
       "count": 3,
       "visible": true,
-      "order": 1
+      "order": 1,
+      "imageSource": "auto",
+      "codes": [],
+      "motion": "moving",
+      "rotation": "daily"
     },
     {
       "title": "الأكثر طلبًا",
       "type": "best",
       "count": 3,
       "visible": true,
-      "order": 2
+      "order": 2,
+      "imageSource": "auto",
+      "codes": [],
+      "motion": "moving",
+      "rotation": "daily"
     }
   ]
 }
