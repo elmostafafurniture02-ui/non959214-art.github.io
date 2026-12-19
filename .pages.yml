@@ -400,17 +400,17 @@ content:
             - value: black
               label: أسود
         description: 'الافتراضي ذهبي المتجر. الأسود بيطلع بهالة فاتحة عشان يبان على الخلفية الغامقة.'
-      - name: catsMotion
-        label: الأقسام تتحرك لوحدها
+      - name: homeMotion
+        label: حركة الأقسام وصفوف المنتجات
         type: select
-        default: moving
+        default: still
         options:
           values:
-            - value: moving
-              label: الأقسام تتحرك لوحدها
             - value: still
-              label: ثابتة
-        description: 'الأقسام تتحرك لوحدها = شريط الأقسام في الرئيسية بيزحف لوحده ويلف من أول وجديد، وبيقف لو الزائر لمسه. ثابتة = الشريط واقف مكانه.'
+              label: ثابتة (الافتراضي)
+            - value: moving
+              label: تتحرك لوحدها
+        description: 'ثابتة = كل حاجة واقفة مكانها زي ما هي. تتحرك لوحدها = شريط الأقسام وصفوف الرئيسية (عرض اليوم، الأكثر طلبًا، منتجات مميزة) بيزحفوا أفقيًا بهدوء ويلفوا من أول وجديد، وبيقفوا لو الزائر لمسهم.'
       - name: dailyOrderMode
         label: ترتيب المنتجات اليومي
         type: select

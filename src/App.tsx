@@ -969,10 +969,9 @@ function CategoryCard({ cat }: { cat: Category }) {
 }
 
 // مربع القسم زي الصورة اللي بعتتها: صورة كبيرة، واللوجو شفاف عليها، والاسم وتحته خط وفوقه سهم.
-// شريط الأقسام في الرئيسية: بيزحف أفقيًا بهدوء ويلف من أول وجديد.
-// النسخة التانية من اللستة مخليّة اللفة تبقى من غير فراغ في الآخر.
-// بيوقف لو الزائر لمسه أو وقف عليه بإيده، وبيكمل لوحده بعد ٣.٥ ثانية.
-function CategoryStrip({ items, moving, coverFor, isEmpty }: { items: Category[]; moving: boolean; coverFor: (cat: Category) => string; isEmpty: (cat: Category) => boolean }) {
+// حركة الأقسام وصفوف المنتجات في الرئيسية: بتوقف لما الزائر يلمس/يقف بإيده،
+// وبترجع تكمّل لوحدها بعد ٣.٥ ثانية.
+function useMotionPause() {
     const [paused, setPaused] = useState(false);
     const timer = useRef<number | null>(null);
     const hold = () => {
@@ -984,31 +983,36 @@ function CategoryStrip({ items, moving, coverFor, isEmpty }: { items: Category[]
         timer.current = window.setTimeout(() => setPaused(false), 3500);
     };
     useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
-    const tile = (cat: Category, key: string) => (
-        <CategoryTile key={key} cat={cat} image={coverFor(cat)} empty={isEmpty(cat)} />
+    return { paused, hold, release };
+}
+
+const motionHandlers = (hold: () => void, release: () => void) => ({
+    onPointerDown: hold,
+    onPointerUp: release,
+    onPointerCancel: release,
+    onMouseEnter: hold,
+    onMouseLeave: release,
+    onTouchStart: hold,
+    onTouchEnd: release,
+    onFocus: hold,
+    onBlur: release,
+});
+
+// شريط بيتحرك أفقيًا ويلف من أول وجديد. النسخة التانية من نفس المحتوى مخليّة
+// اللفة تبقى من غير أي فراغ في الآخر.
+function MovingStrip({ moving, className, render, count }: { moving: boolean; className: string; render: (key: string) => React.ReactNode; count: number }) {
+    const { paused, hold, release } = useMotionPause();
+    const group = (suffix: string) => (
+        <div className="store-movestrip-group" key={suffix}>
+            {Array.from({ length: count }, (_, i) => render(`${suffix}-${i}`))}
+        </div>
     );
+    if (!moving) return <div className={className}>{Array.from({ length: count }, (_, i) => render(`a-${i}`))}</div>;
     return (
-        <div
-            className={`store-catstrip${moving ? ' is-moving' : ''}${paused ? ' is-paused' : ''}`}
-            onPointerDown={hold}
-            onPointerUp={release}
-            onPointerCancel={release}
-            onMouseEnter={hold}
-            onMouseLeave={release}
-            onTouchStart={hold}
-            onTouchEnd={release}
-            onFocus={hold}
-            onBlur={release}
-        >
-            <div className="store-catstrip-track">
-                <div className="store-catstrip-group">
-                    {items.map((cat) => tile(cat, cat.id))}
-                </div>
-                {moving && (
-                    <div className="store-catstrip-group">
-                        {items.map((cat) => tile(cat, `${cat.id}-b`))}
-                    </div>
-                )}
+        <div className={`store-movestrip is-moving${paused ? ' is-paused' : ''} ${className}`} {...motionHandlers(hold, release)}>
+            <div className="store-movestrip-track">
+                {group('a')}
+                {group('b')}
             </div>
         </div>
     );
@@ -1198,7 +1202,8 @@ function Home() {
     // «الأقسام تتحرك لوحدها» من المظهر: بتتقرا وقت الرسم (مش وقت تحميل الملف)،
     // وأي حاجة غير «ثابتة» معناها إن الشريط بيتحرك.
     const theme = useTheme();
-    const catsMoving = theme.catsMotion !== 'still';
+    // الحركة بتشتغل بس لو المدير اختار «تتحرك»؛ أي حاجة تانية (أو مفيش قيمة) = ثابتة.
+    const homeMoving = theme.homeMotion === 'moving';
     usePageMeta({
         title: `${SITE_NAME} | أثاث ومطابخ وانتريهات`,
         description: 'مطابخ، انتريهات، ركنات، غرف نوم، سفرة، وحدات تخزين ومكاتب. اسأل عن أي موديل على واتساب.',
@@ -1280,9 +1285,15 @@ function Home() {
                         <Link className="store-all" to="/search">عرض الكل ←</Link>
                     </div>
                 )}
-                <div className={grid}>
-                    {sec.items.map((p) => <ProductCard key={p.id} product={p} badgeSlot={sec.type === 'offer'} />)}
-                </div>
+                <MovingStrip
+                    moving={homeMoving}
+                    className={grid}
+                    count={sec.items.length}
+                    render={(key) => {
+                        const p = sec.items[Number(key.split('-').pop()) % sec.items.length];
+                        return <ProductCard key={key} product={p} badgeSlot={sec.type === 'offer'} />;
+                    }}
+                />
             </section>
         );
     };
@@ -1337,11 +1348,14 @@ function Home() {
                 <div className="store-sec-tools">
                     <Link className="store-all" to="/categories">عرض الكل ←</Link>
                     </div>
-                <CategoryStrip
-                    items={orderedCategories}
-                    moving={catsMoving}
-                    coverFor={(cat) => categoryCoverFor(cat, homeDay)}
-                    isEmpty={(cat) => !products.some((p) => p.categoryId === cat.id)}
+                <MovingStrip
+                    moving={homeMoving}
+                    className="store-cattiles store-catstrip"
+                    count={orderedCategories.length}
+                    render={(key) => {
+                        const cat = orderedCategories[Number(key.split('-').pop()) % orderedCategories.length];
+                        return <CategoryTile key={key} cat={cat} image={categoryCoverFor(cat, homeDay)} empty={!products.some((p) => p.categoryId === cat.id)} />;
+                    }}
                 />
             </section>
 
