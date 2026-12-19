@@ -969,6 +969,51 @@ function CategoryCard({ cat }: { cat: Category }) {
 }
 
 // مربع القسم زي الصورة اللي بعتتها: صورة كبيرة، واللوجو شفاف عليها، والاسم وتحته خط وفوقه سهم.
+// شريط الأقسام في الرئيسية: بيزحف أفقيًا بهدوء ويلف من أول وجديد.
+// النسخة التانية من اللستة مخليّة اللفة تبقى من غير فراغ في الآخر.
+// بيوقف لو الزائر لمسه أو وقف عليه بإيده، وبيكمل لوحده بعد ٣.٥ ثانية.
+function CategoryStrip({ items, moving, coverFor }: { items: Category[]; moving: boolean; coverFor: (cat: Category) => string }) {
+    const [paused, setPaused] = useState(false);
+    const timer = useRef<number | null>(null);
+    const hold = () => {
+        if (timer.current) window.clearTimeout(timer.current);
+        setPaused(true);
+    };
+    const release = () => {
+        if (timer.current) window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setPaused(false), 3500);
+    };
+    useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
+    const tile = (cat: Category, key: string) => (
+        <CategoryTile key={key} cat={cat} image={coverFor(cat)} empty={false} />
+    );
+    return (
+        <div
+            className={`store-catstrip${moving ? ' is-moving' : ''}${paused ? ' is-paused' : ''}`}
+            onPointerDown={hold}
+            onPointerUp={release}
+            onPointerCancel={release}
+            onMouseEnter={hold}
+            onMouseLeave={release}
+            onTouchStart={hold}
+            onTouchEnd={release}
+            onFocus={hold}
+            onBlur={release}
+        >
+            <div className="store-catstrip-track">
+                <div className="store-catstrip-group">
+                    {items.map((cat) => tile(cat, cat.id))}
+                </div>
+                {moving && (
+                    <div className="store-catstrip-group">
+                        {items.map((cat) => tile(cat, `${cat.id}-b`))}
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
+
 function CategoryTile({ cat, image, empty = false }: { cat: Category; image: string; empty?: boolean }) {
     return (
         <Link to={`/category/${cat.id}`} className="store-cattile">
@@ -1150,6 +1195,10 @@ function OfferBanner({ product }: { product: Product }) {
 }
 
 function Home() {
+    // «الأقسام تتحرك لوحدها» من المظهر: بتتقرا وقت الرسم (مش وقت تحميل الملف)،
+    // وأي حاجة غير «ثابتة» معناها إن الشريط بيتحرك.
+    const theme = useTheme();
+    const catsMoving = theme.catsMotion !== 'still';
     usePageMeta({
         title: `${SITE_NAME} | أثاث ومطابخ وانتريهات`,
         description: 'مطابخ، انتريهات، ركنات، غرف نوم، سفرة، وحدات تخزين ومكاتب. اسأل عن أي موديل على واتساب.',
@@ -1288,16 +1337,11 @@ function Home() {
                 <div className="store-sec-tools">
                     <Link className="store-all" to="/categories">عرض الكل ←</Link>
                     </div>
-                <div className="store-cattiles">
-                    {orderedCategories.map((cat) => (
-                        <CategoryTile
-                            key={cat.id}
-                            cat={cat}
-                            image={categoryCoverFor(cat, storeNoonCycleNumber())}
-                            empty={!products.some((p) => p.categoryId === cat.id)}
-                        />
-                        ))}
-                    </div>
+                <CategoryStrip
+                    items={orderedCategories}
+                    moving={catsMoving}
+                    coverFor={(cat) => categoryCoverFor(cat, homeDay)}
+                />
             </section>
 
             {orderedSections.map((sec) => renderHomeSection(sec))}

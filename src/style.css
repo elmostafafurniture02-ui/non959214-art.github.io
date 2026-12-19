@@ -191,6 +191,23 @@ body { background: #0d0d0f; }
 
 /* ---------- categories ---------- */
 .store-catrows { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+/* شريط الأقسام المتحرك في الرئيسية: زحف أفقي هادي ولفة من غير فراغ. */
+.store-catstrip { margin-top: 14px; overflow: hidden; position: relative; }
+.store-catstrip-track { display: flex; width: max-content; will-change: transform; }
+.store-catstrip-group { display: flex; gap: 12px; padding-inline-end: 12px; }
+.store-catstrip .store-cattile { flex: 0 0 140px; width: 140px; }
+.store-catstrip.is-moving .store-catstrip-track { animation: store-cat-marquee 55s linear infinite; }
+.store-catstrip.is-paused .store-catstrip-track { animation-play-state: paused; }
+@keyframes store-cat-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .store-catstrip.is-moving .store-catstrip-track { animation: none; }
+}
+@media (min-width: 768px) {
+    .store-catstrip .store-cattile { flex: 0 0 190px; width: 190px; }
+}
 .store-cattiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .store-cattile { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
 .store-cattile-media { position: relative; display: block; aspect-ratio: 1 / 1; background: #1c1c20; min-height: 0; overflow: hidden; }
