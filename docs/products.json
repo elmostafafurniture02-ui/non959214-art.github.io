@@ -27277,6 +27277,32 @@
       "priceLabel": "",
       "priceShort": "",
       "priceNote": ""
+    },
+    {
+      "name": "صالون موف بحلية ذهبية MOS1758",
+      "id": "mos-1758",
+      "categoryId": "730",
+      "image": "/photos/salon/mos-1758.jpg",
+      "photos": [
+        "/photos/salon/mos-1758.jpg"
+      ],
+      "short": "صالون كلاسيك بحلية ذهبية، كراسي موف مخمل وكنبة كريمي، وطاولة رخام.",
+      "long": "صالون كلاسيك بحلية ذهبية على الخشب، الكراسي موف مخمل مكسر والكنبة كريمي، مع طاولة رخام بحلية ذهبية. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+      "colors": [
+        {
+          "name": "موف",
+          "hex": "#7b4a5e"
+        }
+      ],
+      "specs": [],
+      "clip": "/photos/clips/e1758.mp4",
+      "preview": "/photos/clips/e1758.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
     }
   ]
 }
