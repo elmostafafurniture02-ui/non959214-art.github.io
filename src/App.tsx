@@ -370,7 +370,7 @@ function SeasonLayer() {
         </div>
     );
 }
-import { bestSellerPool, categories, categoryCoverFor, categoryOrderForDay, firstOfCategoryForDay, homeRowForSection, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverFor, categoryOrderForDay, firstOfCategoryForDay, aiSearch, homeRowForSection, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- عنوان ووصف وصورة المشاركة ---------- */
@@ -450,6 +450,81 @@ const IconFacebook = ({ size = 18 }: { size?: number }) => (
 const IconWhatsApp = ({ size = 18 }: { size?: number }) => (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.5a9.4 9.4 0 0 0-8.1 14.14L2.5 21.5l4.98-1.4A9.4 9.4 0 1 0 12.04 2.5m0 1.7a7.7 7.7 0 1 1-3.94 14.32l-.32-.19-2.94.83.84-2.86-.2-.33A7.7 7.7 0 0 1 12.04 4.2m-3.5 3.5c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.68 2.68 4.14 3.66 2.04.82 2.46.66 2.9.62.44-.04 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.38.1-.5.12-.12.26-.3.38-.46.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.18-.44-.36-.44-.5-.44z" /></svg>
 );
+
+// ---------- مساعد المتجر (نجمة + AI) ----------
+const IconStar = ({ size = 18 }: { size?: number }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.6 6.7 19.4l1.1-5.9L3.5 9.4l5.9-.8z" />
+    </svg>
+);
+
+// الاختيارات السريعة: العميل يقدر يكتب أو يدوس على اللي يناسبه.
+const AI_CHIPS: { label: string; words: string }[] = [
+    { label: 'مطبخ', words: 'مطبخ' },
+    { label: 'غرفة نوم', words: 'غرفة نوم' },
+    { label: 'صالون', words: 'صالون' },
+    { label: 'سفرة', words: 'سفرة' },
+    { label: 'ركنة', words: 'ركنة' },
+    { label: 'انتريه', words: 'انتريه' },
+    { label: 'مكتب', words: 'مكتب' },
+    { label: 'بني', words: 'بني' },
+    { label: 'أبيض', words: 'ابيض' },
+    { label: 'أسود', words: 'اسود' },
+    { label: 'كلاسيك', words: 'كلاسيك' },
+    { label: 'مودرن', words: 'مودرن' },
+];
+
+function AiPanel({ onClose }: { onClose: () => void }) {
+    const [q, setQ] = useState('');
+    const [asked, setAsked] = useState(false);
+    const results = useMemo(() => (asked ? aiSearch(q, 8) : []), [q, asked]);
+    useEffect(() => {
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+        window.addEventListener('keydown', onKey);
+        return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+    }, [onClose]);
+    const run = (text: string) => { setQ(text); setAsked(true); };
+    return (
+        <div className="store-ai-overlay" role="dialog" aria-modal="true" aria-label="مساعد المتجر">
+            <div className="store-ai-sheet">
+                <div className="store-ai-head">
+                    <span className="store-ai-title"><IconStar size={18} /><b>AI</b></span>
+                    <button type="button" className="store-ai-x" onClick={onClose} aria-label="إغلاق"><IconClose size={18} /></button>
+                </div>
+                <form className="store-ai-form" onSubmit={(e) => { e.preventDefault(); run(q); }}>
+                    <input value={q} onChange={(e) => { setQ(e.target.value); setAsked(false); }} placeholder="اكتب اللي بتدور عليه: مطبخ بني، ركنة صغيرة..." aria-label="اكتب طلبك" />
+                    <button type="submit" className="store-ai-go" aria-label="ابحث"><IconSearch size={18} /></button>
+                </form>
+                <div className="store-ai-chips">
+                    {AI_CHIPS.map((c) => (
+                        <button key={c.label} type="button" className="store-ai-chip" onClick={() => run(q.trim() ? `${q.trim()} ${c.words}` : c.words)}>{c.label}</button>
+                    ))}
+                </div>
+                {asked && results.length > 0 && (
+                    <div className="store-ai-results">
+                        {results.map((p) => (
+                            <Link key={p.id} className="store-ai-card" to={`/product/${p.id}`} onClick={onClose}>
+                                <img src={p.image} alt={p.name} loading="lazy" />
+                                <span className="store-ai-card-name">{p.name}</span>
+                                <span className="store-ai-card-code" dir="ltr">{String(p.id).toUpperCase().replace(/^MOS(\d)/, 'MOS$1')}</span>
+                            </Link>
+                        ))}
+                    </div>
+                )}
+                {asked && results.length === 0 && (
+                    <div className="store-ai-empty">
+                        <p>مفيش حاجة قريبة من طلبك دلوقتي.</p>
+                        <a className="store-btn store-btn-gold" href={store.whatsappLink} target="_blank" rel="noopener noreferrer">
+                            <IconWhatsApp size={16} /> كلمنا على واتساب
+                        </a>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
 
 /* ---------- shell ---------- */
 
@@ -717,6 +792,10 @@ async function nativeShareStore() {
 function TopBar({ onMenu }: { onMenu: () => void }) {
     const { count } = useCart();
     const install = useInstallPrompt();
+    const theme = useTheme();
+    // زر AI في الهيدر: ظاهر افتراضيًا، ويتخفي لو المدير اختار «مخفي» من المظهر.
+    const aiVisible = theme.aiButton !== 'hide';
+    const [aiOpen, setAiOpen] = useState(false);
     const [shareOpen, setShareOpen] = useState(false);
     const [copied, setCopied] = useState(false);
     const shareWrap = useRef<HTMLDivElement | null>(null);
@@ -765,6 +844,11 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                 )}
             </div>
             <div className="store-top-actions">
+                {aiVisible && (
+                    <button type="button" className="store-iconbtn store-aibtn" onClick={() => setAiOpen(true)} aria-label="AI" title="AI">
+                        <IconStar size={20} /><span className="store-aibtn-txt">AI</span>
+                    </button>
+                )}
                 <div className="store-share" ref={shareWrap}>
                     <button type="button" className="store-iconbtn store-sharebtn" onClick={() => setShareOpen((v) => !v)}
                         aria-label="مشاركة المتجر" title="مشاركة المتجر" aria-haspopup="menu" aria-expanded={shareOpen}>
@@ -803,6 +887,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                     <IconMenu size={24} />
                 </button>
             </div>
+            {aiOpen && <AiPanel onClose={() => setAiOpen(false)} />}
         </header>
     );
 }

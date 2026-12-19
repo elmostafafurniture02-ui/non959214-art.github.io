@@ -1535,3 +1535,41 @@ body { background: #0d0d0f; }
 .store-rating-face-btn:hover { background: rgba(212, 184, 127, 0.18); }
 .store-rating-thanks { color: var(--gold-bright); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .store-rating-face { font-size: 22px; }
+
+/* ---------- مساعد المتجر (نجمة + AI) ---------- */
+.store-aibtn { display: inline-flex; align-items: center; gap: 4px; color: var(--gold); }
+.store-aibtn-txt { font-size: 12.5px; font-weight: 800; letter-spacing: 0.5px; }
+.store-ai-overlay {
+    position: fixed; inset: 0; z-index: 90; background: rgba(6, 7, 10, 0.78);
+    display: flex; align-items: flex-end; justify-content: center; backdrop-filter: blur(2px);
+}
+.store-ai-sheet {
+    width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px 20px 0 0;
+    padding: 16px 16px 22px;
+}
+@media (min-width: 768px) { .store-ai-overlay { align-items: center; } .store-ai-sheet { border-radius: 20px; } }
+.store-ai-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.store-ai-title { display: inline-flex; align-items: center; gap: 6px; color: var(--gold); font-size: 15px; }
+.store-ai-title b { color: var(--ink); letter-spacing: 1px; }
+.store-ai-x { background: transparent; border: 0; color: var(--ink-2); cursor: pointer; padding: 6px; }
+.store-ai-form { display: flex; gap: 8px; }
+.store-ai-form input {
+    flex: 1 1 auto; min-width: 0; background: #14141a; border: 1px solid var(--line); border-radius: 12px;
+    color: var(--ink); padding: 12px 14px; font-size: 14px; font-family: inherit;
+}
+.store-ai-form input::placeholder { color: var(--ink-2); }
+.store-ai-go { flex: 0 0 auto; width: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--gold); color: #111; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.store-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.store-ai-chip {
+    background: #14141a; border: 1px solid var(--line); color: var(--ink); border-radius: 999px;
+    padding: 7px 13px; font-size: 12.5px; font-family: inherit; cursor: pointer;
+}
+.store-ai-chip:hover { border-color: var(--gold); color: var(--gold); }
+.store-ai-results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.store-ai-card { display: flex; flex-direction: column; background: #14141a; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; }
+.store-ai-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #101015; }
+.store-ai-card-name { color: var(--ink); font-size: 12.5px; font-weight: 700; padding: 8px 10px 2px; line-height: 1.4; }
+.store-ai-card-code { color: var(--ink-2); font-size: 11px; padding: 0 10px 10px; }
+.store-ai-empty { margin-top: 16px; text-align: center; color: var(--ink-2); font-size: 13.5px; }
+.store-ai-empty .store-btn { margin-top: 10px; }

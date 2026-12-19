@@ -411,6 +411,17 @@ content:
             - value: black
               label: أسود
         description: 'الافتراضي ذهبي المتجر. الأسود بيطلع بهالة فاتحة عشان يبان على الخلفية الغامقة.'
+      - name: aiButton
+        label: علامة AI في الهيدر
+        type: select
+        default: show
+        options:
+          values:
+            - value: show
+              label: تظهر (الافتراضي)
+            - value: hide
+              label: مخفية
+        description: 'علامة نجمة وكلمة AI جنب علامة المشاركة. العميل بيدوس عليها فيكتب أو يختار، فتظهرله المنتجات المناسبة. اقفليها لو مش عايزاها.'
       - name: catsMotion
         label: شريط الأقسام يتحرك لوحده
         type: select

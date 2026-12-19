@@ -951,4 +951,44 @@ export const homeRowForSection = (
     return picked.slice(0, count);
 };
 
+// ---------- البحث الذكي (مساعد المتجر) ----------
+// مطابقة كلمات محلية على اسم المنتج ووصفه وقسمه وألوانه. مفيش أي خدمة خارجية ولا مفتاح.
+const normAr = (v: unknown) =>
+    String(v || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+        .replace(/\u0640/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+
+const categoryNameOf = (id: string) => {
+    const c = categories.find((x) => x.id === String(id));
+    return c ? c.name : '';
+};
+
+export const aiSearch = (query: string, limit = 8): Product[] => {
+    const q = normAr(query);
+    if (!q) return [];
+    const tokens = q.split(' ').filter((t) => t.length > 1);
+    const scored: { p: Product; score: number }[] = [];
+    for (const p of products) {
+        const name = normAr(p.name);
+        const hay = normAr([p.name, p.short, p.long, categoryNameOf(p.categoryId), (p.colors || []).join(' '), (p.specs || []).join(' ')].join(' '));
+        let score = 0;
+        for (const t of tokens) {
+            if (!hay.includes(t)) continue;
+            score += 1;
+            if (name.includes(t)) score += 2;
+            if (normAr(categoryNameOf(p.categoryId)).includes(t)) score += 1;
+        }
+        if (name.includes(q)) score += 3;
+        if (score > 0) scored.push({ p, score });
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, limit).map((x) => x.p);
+};
+
 export const money = (n: number) => `${n.toLocaleString('en-US')} ج.م`;
