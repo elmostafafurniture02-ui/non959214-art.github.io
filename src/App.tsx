@@ -1285,9 +1285,17 @@ function ProductCard({ product, action = 'اختر الخيارات', badgeSlot 
         const v = videoRef.current;
         if (!v) return;
         const tryPlay = () => { v.play().catch(() => {}); };
+        // preload=none بيمنع تحميل الفيديو لحد ما نطلبه، وبعض المتصفحات بتتجاهل
+        // play() لو الميتاداتا لسه ما وصلتش، فبنبدأ التحميل صريح قبل التشغيل.
+        v.preload = 'auto';
+        if (v.readyState === 0) { try { v.load(); } catch (e) {} }
         tryPlay();
+        v.addEventListener('loadedmetadata', tryPlay);
         v.addEventListener('canplay', tryPlay);
-        return () => v.removeEventListener('canplay', tryPlay);
+        return () => {
+            v.removeEventListener('loadedmetadata', tryPlay);
+            v.removeEventListener('canplay', tryPlay);
+        };
     }, [previewOn]);
     const addToCart = () => {
         add(product.id);
