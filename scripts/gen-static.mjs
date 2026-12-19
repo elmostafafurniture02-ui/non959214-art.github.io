@@ -12,6 +12,7 @@ import path from 'node:path';
 
 const ORIGIN = 'https://elmostafa-furniture.pages.dev';
 const SITE_NAME = 'موبيليات المصطفى';
+const DEFAULT_OG = `${ORIGIN}/photos/og-logo.png`;
 
 const escAttr = (s) =>
     String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -40,8 +41,17 @@ function pageHtml(shell, { title, description, image, url, noindex }) {
     html = replaceTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${escAttr(title)}" />`, 'og:title');
     html = replaceTag(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${escAttr(description)}" />`, 'og:description');
     html = replaceTag(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${escAttr(image)}" />`, 'og:image');
+    html = replaceTag(html, /<meta property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${escAttr(title)}" />`, 'og:image:alt');
     html = replaceTag(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${escAttr(url)}" />`, 'og:url');
     html = replaceTag(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${escAttr(url)}" />`, 'canonical');
+    html = replaceTag(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${escAttr(title)}" />`, 'twitter:title');
+    html = replaceTag(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${escAttr(description)}" />`, 'twitter:description');
+    html = replaceTag(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${escAttr(image)}" />`, 'twitter:image');
+    // مقاسات صورة الرئيسية (١٢٠٠×٦٣٠) مش صح لصور الموديلات والأقسام، فبنشيلها
+    // من الصفحات دي عشان واتساب ما يقراش مقاس غلط.
+    if (image !== DEFAULT_OG) {
+        html = html.replace(/<meta property="og:image:(type|width|height)"[^>]*>\s*/g, '');
+    }
     if (noindex) html = html.replace('</head>', '<meta name="robots" content="noindex,follow" />\n</head>');
     return html;
 }
