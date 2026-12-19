@@ -978,16 +978,33 @@ const RATING_FACES = [
 ];
 const RATING_ENDPOINT = 'https://api.staticforms.dev/submit';
 const RATING_KEY = 'sf_0469a4d84f36621c6c6f7571';
+// تقييم الزائر بيتحفظ على جهازه: يقيّم مرة واحدة بس، وبعد كده بنعرضله تقييمه بدل ما نطلبه تاني.
+const RATING_STORE_KEY = 'mostafa_site_rating_v1';
 
 function SiteRating() {
     const [open, setOpen] = useState(false);
-    const [sent, setSent] = useState<string | null>(null);
+    const [mine, setMine] = useState<{ face: string; label: string } | null>(null);
     const [busy, setBusy] = useState(false);
+    useEffect(() => {
+        try {
+            const raw = window.localStorage.getItem(RATING_STORE_KEY);
+            if (!raw) return;
+            const saved = JSON.parse(raw) as { face?: string; label?: string };
+            if (saved && saved.face) setMine({ face: saved.face, label: saved.label || '' });
+        } catch {
+            /* التخزين مقفول */
+        }
+    }, []);
     const send = async (face: string, label: string) => {
-        if (busy) return;
+        if (busy || mine) return;
         setBusy(true);
-        setSent(face);
+        setMine({ face, label });
         setOpen(false);
+        try {
+            window.localStorage.setItem(RATING_STORE_KEY, JSON.stringify({ face, label, at: new Date().toISOString() }));
+        } catch {
+            /* التخزين مقفول */
+        }
         try {
             await fetch(RATING_ENDPOINT, {
                 method: 'POST',
@@ -1008,16 +1025,16 @@ function SiteRating() {
     };
     return (
         <div className="store-rating">
-            {sent ? (
+            {mine ? (
                 <p className="store-rating-thanks">
-                    <span className="store-rating-face">{sent}</span> شكراً لتقييمك
+                    <span className="store-rating-face">{mine.face}</span> تقييمك{mine.label ? `: ${mine.label}` : ''}، شكراً لك
                 </p>
             ) : (
                 <button type="button" className="store-rating-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
                     قيّم الموقع <span aria-hidden="true">←</span>
                 </button>
             )}
-            {open && !sent && (
+            {open && !mine && (
                 <div className="store-rating-faces" role="group" aria-label="اختر تقييمك">
                     {RATING_FACES.map((f) => (
                         <button key={f.face} type="button" className="store-rating-face-btn" onClick={() => send(f.face, f.label)} aria-label={`تقييم ${f.face} ${f.label}`}>
