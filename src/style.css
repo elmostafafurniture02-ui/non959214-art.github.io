@@ -1579,31 +1579,30 @@ body { background: #0d0d0f; }
 .store-ai-empty { margin-top: 16px; text-align: center; color: var(--ink-2); font-size: 13.5px; }
 .store-ai-empty .store-btn { margin-top: 10px; }
 
-/* ---------- قرص الشمس في الرئيسية ---------- */
-/* القوس: يمين (الشروق) ← شمال (الغروب)، والارتفاع من الوقت الحقيقي.
-   z-index: 0 مع إنه بعد الفيل في الترتيب، فالنصوص كلها بتترسم فوقه. */
-.store-daysun {
+/* ---------- إضاءة النهار في الرئيسية ---------- */
+/* مفيش جسم شمس: وهج دافي (gradient) فوق صورة الهيرو، مكانه يمين الصبح ← شمال
+   آخر النهار، وشفافيته من الوقت الحقيقي. z-index: 0 وبعده النصوص، فالكلام فوقه. */
+.store-daylight {
     position: absolute;
+    inset: 0;
     z-index: 0;
-    top: calc(62% - var(--sun-rise, 0) * 28%);
-    left: var(--sun-x, 50%);
-    width: clamp(20px, 2.6vw, 30px);
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
     pointer-events: none;
+    mix-blend-mode: screen;
     background:
-        radial-gradient(circle at 42% 38%, #fffdf3 0 18%, #ffeeb8 42%, #f0c862 72%, #d9a842 100%);
-    box-shadow:
-        inset 0 0 0 1px rgba(255, 246, 214, 0.55),
-        0 0 0 1px rgba(180, 138, 60, 0.45),
-        0 0 10px 2px rgba(245, 211, 74, 0.28),
-        0 0 34px 12px rgba(245, 211, 74, 0.12);
-    transition: top 900ms linear, left 900ms linear, opacity 900ms linear;
-    will-change: top, left, opacity;
+        radial-gradient(56% 70% at var(--light-x, 98%) 16%,
+            rgba(255, 228, 168, 0.62) 0%,
+            rgba(255, 202, 122, 0.38) 32%,
+            rgba(255, 180, 98, 0.17) 58%,
+            rgba(255, 172, 92, 0) 82%),
+        radial-gradient(92% 120% at var(--light-x, 98%) 6%,
+            rgba(255, 206, 132, 0.26) 0%,
+            rgba(255, 188, 104, 0.12) 46%,
+            rgba(255, 182, 100, 0) 76%);
+    transition: background 900ms linear, opacity 900ms linear;
+    will-change: background, opacity;
 }
 @media (prefers-reduced-motion: reduce) {
-    .store-daysun { transition: none; }
+    .store-daylight { transition: none; }
 }
 
 /* ---------- تلج الشتا (ديسمبر–فبراير): ٦–٧ حبيبات بس، خفيفة جدًا ---------- */

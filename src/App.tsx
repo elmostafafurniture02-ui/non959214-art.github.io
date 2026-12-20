@@ -1486,8 +1486,10 @@ function WinterSnow() {
     );
 }
 
-/* ---------- قرص الشمس: قوس نهار المنيا الحقيقي، في الرئيسية بس ---------- */
-function DaySun() {
+/* ---------- إضاءة النهار: مفيش قرص شمس، إضاءة دافية على صورة الهيرو بس ---------- */
+/* المكان بيمشي يمين (الشروق) ← شمال (الغروب)، والقوة من الوقت الحقيقي:
+   قوية من أول الصبح لحد الضهر، وبعد الضهر بتقل، وبعد الغروب مفيش إضاءة خالص. */
+function DayLight() {
     // ?h= / ?t= بيثبّت الساعة للمعاينة بس، من غيرهم الوقت الحقيقي
     const sunAt = () => previewInstant(new Date()) || testInstant(new Date()) || new Date();
     const [arc, setArc] = useState(() => sunArc(sunAt()));
@@ -1501,17 +1503,20 @@ function DaySun() {
             window.removeEventListener('resize', tick);
         };
     }, []);
-    const rise = Math.sin(Math.PI * arc.progress);
-    // شفافية: خافتة عند الأفق وواضحة في وسط النهار، ومختفية تمامًا بعد الغروب
-    const opacity = arc.up ? Math.min(0.95, 0.46 + rise * 0.5) : 0;
+    const p = arc.progress;
+    let strength = 0;
+    if (arc.up) {
+        if (p < 0.22) strength = 0.72 + (p / 0.22) * 0.28; // أول الصبح قوية وبتزيد شوية
+        else if (p <= 0.5) strength = 1; // الضهر
+        else strength = Math.max(0, 1 - Math.pow((p - 0.5) / 0.5, 0.9)); // بعد الضهر بتخفت
+    }
     return (
         <span
-            className="store-daysun"
+            className="store-daylight"
             aria-hidden="true"
             style={{
-                ['--sun-x' as any]: `${(96 - arc.progress * 92).toFixed(2)}%`,
-                ['--sun-rise' as any]: rise.toFixed(4),
-                opacity,
+                ['--light-x' as any]: `${(98 - p * 96).toFixed(2)}%`,
+                opacity: strength.toFixed(4),
             }}
         />
     );
@@ -1622,7 +1627,7 @@ function Home() {
             <section className="store-hero">
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
                 <div className="store-hero-veil" />
-                <DaySun />
+                <DayLight />
                 <WinterSnow />
                 <Link to="/game" className="store-lamp store-lamp-hero" aria-label="العب معانا">
                     <span className="store-lamp-cord" aria-hidden="true" />
