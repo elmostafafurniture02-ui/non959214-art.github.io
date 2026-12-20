@@ -1626,8 +1626,8 @@ function Home() {
         <Shell>
             <section className="store-hero">
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
-                <div className="store-hero-veil" />
                 <DayLight />
+                <div className="store-hero-veil" />
                 <WinterSnow />
                 <Link to="/game" className="store-lamp store-lamp-hero" aria-label="العب معانا">
                     <span className="store-lamp-cord" aria-hidden="true" />
