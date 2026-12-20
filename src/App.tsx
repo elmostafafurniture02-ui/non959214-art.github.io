@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { sunArc, testInstant, previewInstant } from './sun';
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -1443,6 +1444,88 @@ function OfferBanner({ product }: { product: Product }) {
     );
 }
 
+/* ---------- تلج خفيف في الشتا: ديسمبر–فبراير بس، جوه الهيرو ---------- */
+const WINTER_MONTHS = [11, 0, 1]; // ديسمبر، يناير، فبراير
+
+function WinterSnow() {
+    const flakes = useMemo(() => {
+        // عدد قليل جدًا ومواضع ثابتة لكل تحميل — عشان مايبقاش فيه حساب كل فريم
+        const count = window.matchMedia('(max-width: 640px)').matches ? 7 : 9;
+        return Array.from({ length: count }, (_, i) => {
+            const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+            return {
+                left: (6 + r(1) * 88).toFixed(2),
+                size: (3 + r(2) * 2).toFixed(1),
+                delay: (-r(3) * 18).toFixed(2),
+                duration: (16 + r(4) * 10).toFixed(1),
+                drift: (r(5) * 14 - 7).toFixed(1),
+                opacity: (0.18 + r(6) * 0.22).toFixed(2),
+            };
+        });
+    }, []);
+    const winter = WINTER_MONTHS.includes(new Date().getMonth());
+    if (!winter) return null;
+    return (
+        <span className="store-wintersnow" aria-hidden="true">
+            {flakes.map((f, i) => (
+                <span
+                    key={i}
+                    className="store-wintersnow-flake"
+                    style={{
+                        left: `${f.left}%`,
+                        width: `${f.size}px`,
+                        height: `${f.size}px`,
+                        opacity: Number(f.opacity),
+                        animationDelay: `${f.delay}s`,
+                        animationDuration: `${f.duration}s`,
+                        ['--snow-drift' as any]: `${f.drift}px`,
+                    }}
+                />
+            ))}
+        </span>
+    );
+}
+
+/* ---------- إضاءة النهار: مفيش قرص شمس، إضاءة دافية على صورة الهيرو بس ---------- */
+/* المكان بيمشي يمين (الشروق) ← شمال (الغروب)، والقوة من الوقت الحقيقي:
+   قوية من أول الصبح لحد الضهر، وبعد الضهر بتقل، وبعد الغروب مفيش إضاءة خالص. */
+function DayLight() {
+    // ?h= / ?t= بيثبّت الساعة للمعاينة بس، من غيرهم الوقت الحقيقي
+    const sunAt = () => previewInstant(new Date()) || testInstant(new Date()) || new Date();
+    const [arc, setArc] = useState(() => sunArc(sunAt()));
+    useEffect(() => {
+        // كل دقيقة، مش حركة مستمرة — أرخص على الصفحة ومن غير أي جافاسكريبت تقيل
+        const tick = () => setArc(sunArc(sunAt()));
+        const id = window.setInterval(tick, 60000);
+        window.addEventListener('resize', tick);
+        return () => {
+            window.clearInterval(id);
+            window.removeEventListener('resize', tick);
+        };
+    }, []);
+    const p = arc.progress;
+    let strength = 0;
+    if (arc.up) {
+        if (p < 0.18) strength = 0.88 + (p / 0.18) * 0.12; // أول الصبح قوية جداً
+        else if (p <= 0.5) strength = 1; // الضهر
+        else if (p < 0.85) strength = 1 - ((p - 0.5) / 0.35) * 0.62; // بعد الضهر بتخفت بالتدريج
+        else strength = 0.38 - ((p - 0.85) / 0.15) * 0.2; // آخر النهار: وهج غروب خفيف
+    } else if (arc.elevation > -6) {
+        // بعد الغروب بشوية (شفق) لسه فيه لمحة خفيفة، وبعدها مفيش إضاءة خالص
+        strength = Math.max(0, 0.12 * (1 + arc.elevation / 6));
+    }
+    return (
+        <span
+            className="store-daylight"
+            aria-hidden="true"
+            style={{
+                ['--light-x' as any]: `${(98 - p * 96).toFixed(2)}%`,
+                opacity: strength.toFixed(4),
+            }}
+        />
+    );
+}
+
 function Home() {
     // «الأقسام تتحرك لوحدها» من المظهر: بتتقرا وقت الرسم (مش وقت تحميل الملف)،
     // وأي حاجة غير «ثابتة» معناها إن الشريط بيتحرك.
@@ -1547,7 +1630,9 @@ function Home() {
         <Shell>
             <section className="store-hero">
                 <img className="store-hero-img" src={phHero} alt="" aria-hidden="true" />
+                <DayLight />
                 <div className="store-hero-veil" />
+                <WinterSnow />
                 <Link to="/game" className="store-lamp store-lamp-hero" aria-label="العب معانا">
                     <span className="store-lamp-cord" aria-hidden="true" />
                     <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>

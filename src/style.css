@@ -1578,3 +1578,55 @@ body { background: #0d0d0f; }
 .store-ai-card-code { color: var(--ink-2); font-size: 11px; padding: 0 10px 10px; }
 .store-ai-empty { margin-top: 16px; text-align: center; color: var(--ink-2); font-size: 13.5px; }
 .store-ai-empty .store-btn { margin-top: 10px; }
+
+/* ---------- إضاءة النهار في الرئيسية ---------- */
+/* مفيش جسم شمس: وهج دافي (gradient) فوق صورة الهيرو، مكانه يمين الصبح ← شمال
+   آخر النهار، وشفافيته من الوقت الحقيقي. z-index: 0 وبعده النصوص، فالكلام فوقه. */
+.store-daylight {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background:
+        radial-gradient(56% 70% at var(--light-x, 98%) 16%,
+            rgba(255, 232, 176, 0.95) 0%,
+            rgba(255, 206, 126, 0.62) 30%,
+            rgba(255, 184, 100, 0.30) 56%,
+            rgba(255, 176, 94, 0) 82%),
+        radial-gradient(92% 120% at var(--light-x, 98%) 6%,
+            rgba(255, 208, 136, 0.45) 0%,
+            rgba(255, 190, 108, 0.22) 46%,
+            rgba(255, 184, 102, 0) 76%);
+    transition: background 900ms linear, opacity 900ms linear;
+    will-change: background, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+    .store-daylight { transition: none; }
+}
+
+/* ---------- تلج الشتا (ديسمبر–فبراير): ٦–٧ حبيبات بس، خفيفة جدًا ---------- */
+.store-wintersnow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.store-wintersnow-flake {
+    position: absolute;
+    top: -8px;
+    border-radius: 50%;
+    background: #f4f7ff;
+    box-shadow: 0 0 4px rgba(244, 247, 255, 0.35);
+    animation-name: store-wintersnow-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+@keyframes store-wintersnow-fall {
+    from { transform: translate3d(0, -10px, 0); }
+    to { transform: translate3d(var(--snow-drift, 0), 470px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .store-wintersnow-flake { animation: none; opacity: 0.16 !important; top: 32%; }
+}
