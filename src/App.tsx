@@ -1506,9 +1506,13 @@ function DayLight() {
     const p = arc.progress;
     let strength = 0;
     if (arc.up) {
-        if (p < 0.22) strength = 0.72 + (p / 0.22) * 0.28; // أول الصبح قوية وبتزيد شوية
+        if (p < 0.18) strength = 0.88 + (p / 0.18) * 0.12; // أول الصبح قوية جداً
         else if (p <= 0.5) strength = 1; // الضهر
-        else strength = Math.max(0, 1 - Math.pow((p - 0.5) / 0.5, 0.9)); // بعد الضهر بتخفت
+        else if (p < 0.85) strength = 1 - ((p - 0.5) / 0.35) * 0.62; // بعد الضهر بتخفت بالتدريج
+        else strength = 0.38 - ((p - 0.85) / 0.15) * 0.2; // آخر النهار: وهج غروب خفيف
+    } else if (arc.elevation > -6) {
+        // بعد الغروب بشوية (شفق) لسه فيه لمحة خفيفة، وبعدها مفيش إضاءة خالص
+        strength = Math.max(0, 0.12 * (1 + arc.elevation / 6));
     }
     return (
         <span
