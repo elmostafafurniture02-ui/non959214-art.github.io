@@ -9,6 +9,7 @@
 // السكربت مابيلمسش docs/products.json ولا أي بيانات، وبيكتب ملفات بس.
 import fs from 'node:fs';
 import path from 'node:path';
+import { injectBody } from './prerender.mjs';
 
 const ORIGIN = 'https://elmostafa-furniture.pages.dev';
 const SITE_NAME = 'موبيليات المصطفى';
@@ -56,7 +57,7 @@ function pageHtml(shell, { title, description, image, url, noindex }) {
     return html;
 }
 
-export function genStatic(root, { pages = true, outDir = 'docs' } = {}) {
+export function genStatic(root, { pages = true, outDir = 'docs', bodies = null } = {}) {
     const out = path.resolve(root, outDir);
     const products = JSON.parse(fs.readFileSync(path.join(root, 'docs/products.json'), 'utf8')).products;
     const catNames = readCategories(root);
@@ -107,7 +108,7 @@ export function genStatic(root, { pages = true, outDir = 'docs' } = {}) {
         });
         const dir = path.join(out, 'product', p.id);
         fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(path.join(dir, 'index.html'), html);
+        fs.writeFileSync(path.join(dir, 'index.html'), bodies && bodies.products.has(p.id) ? injectBody(html, bodies.products.get(p.id)) : html);
         made += 1;
     }
 
@@ -123,7 +124,7 @@ export function genStatic(root, { pages = true, outDir = 'docs' } = {}) {
         });
         const dir = path.join(out, 'category', id);
         fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(path.join(dir, 'index.html'), html);
+        fs.writeFileSync(path.join(dir, 'index.html'), bodies && bodies.categories.has(id) ? injectBody(html, bodies.categories.get(id)) : html);
         made += 1;
     }
 

@@ -44,7 +44,18 @@ fs.cpSync(SRC, OUT, {
 if (!fs.existsSync(path.join(OUT, 'index.html'))) throw new Error('index.html مش موجود في dist');
 
 // robots.txt و sitemap.xml وصفحة معاينة لكل موديل وقسم (عنوان ووصف وصورة المشاركة).
-genStatic(process.cwd(), { pages: true, outDir: OUT });
+// محتوى HTML جاهز لكل صفحة (منتجات وأقسام) + الرئيسية، بيتحط جوّه #root
+let bodies = null;
+try {
+    const { buildBodies, injectBody } = await import('./prerender.mjs');
+    bodies = await buildBodies(process.cwd(), OUT);
+    const indexPath = path.join(OUT, 'index.html');
+    fs.writeFileSync(indexPath, injectBody(fs.readFileSync(indexPath, 'utf8'), bodies.home));
+    console.log('cf-build: صفحات جاهزة —', bodies.products.size, 'منتج،', bodies.categories.size, 'قسم، والرئيسية');
+} catch (err) {
+    console.warn('cf-build: prerender اتخطّت —', err.message);
+}
+genStatic(process.cwd(), { pages: true, outDir: OUT, bodies });
 console.log('cf-build: dist ->', fs.readdirSync(OUT).sort().join(', '));
 
 // تواريخ تغيير صور الأقسام: بتتكتب في dist/ مع كل نشرة، فالموقع يعرف
