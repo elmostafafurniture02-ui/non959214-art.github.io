@@ -554,6 +554,20 @@ body { background: #0d0d0f; }
 /* اسم اللون تحت الصورة المصغرة: بيوضح إن ده اختيار لون لنفس الموديل */
 .pdp-thumb-cap { display: block; font-size: 10.5px; line-height: 1.5; color: #6f675b; padding: 2px 2px 4px; text-align: center; }
 .pdp-thumb.is-on { border-color: var(--gold); }
+/* مربع الفيديو في المعرض: صورة الموديل مظلّلة وعليها علامة تشغيل، عشان الفيديو يبان من أول نظرة */
+.pdp-thumb-video { position: relative; }
+.pdp-thumb-video img { filter: brightness(.62); }
+.pdp-thumb-play {
+    position: absolute; inset-inline: 0; top: 0; height: 74px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 15px; line-height: 1;
+}
+.pdp-thumb-play::before {
+    content: ""; position: absolute; width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(0, 0, 0, .55); border: 1.5px solid rgba(255, 255, 255, .92);
+}
+.pdp-thumb-play { text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.pdp-thumb-video .pdp-thumb-cap { color: var(--gold); font-weight: 700; }
 .pdp-thumb.is-on .pdp-thumb-cap { color: var(--gold); font-weight: 700; }
 /* سطر اللون اللي تحت صورة الموديل الكبيرة */
 .pdp-color-cap { text-align: center; font-size: 12.5px; color: #7d7568; margin: 8px 0 0; }

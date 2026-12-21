@@ -1885,6 +1885,15 @@ function ProductPage({ product }: { product: Product }) {
     const shots = product.photos && product.photos.length > 1 ? product.photos : [product.image];
     const [shot, setShot] = useState(product.image);
     const [viewer, setViewer] = useState(false);
+    // بلوك الفيديو: بننزل عليه ونشغّله لما العميل يدوس على مربع الفيديو في المعرض
+    const clipRef = useRef<HTMLElement | null>(null);
+    const openClip = () => {
+        const box = clipRef.current;
+        if (!box) return;
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const v = box.querySelector('video');
+        if (v) { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    };
     useEffect(() => { setShot(product.image); setViewer(false); }, [product.id, product.image]);
     // اسم اللون اللي تحت الصورة: بيظهر بس لو الموديل متاح بأكتر من لون في المعرض
     const shotLabel = (src: string) => {
@@ -1975,7 +1984,17 @@ function ProductPage({ product }: { product: Product }) {
                 )}
                 {shotLabel(shot) ? <p className="pdp-color-cap">اللون: {shotLabel(shot)}</p> : null}
 
-                {shots.length > 1 && <div className="pdp-thumbs" role="tablist" aria-label="صور الموديل">
+                {(shots.length > 1 || product.clip) && <div className="pdp-thumbs" role="tablist" aria-label="صور الموديل">
+                    {product.clip ? <button
+                        type="button"
+                        className="pdp-thumb pdp-thumb-video"
+                        onClick={openClip}
+                        aria-label="تشغيل فيديو الموديل"
+                    >
+                        <img src={product.image} alt="" loading="lazy" decoding="async" />
+                        <span className="pdp-thumb-play" aria-hidden="true">▶</span>
+                        <span className="pdp-thumb-cap">فيديو</span>
+                    </button> : null}
                     {shots.map((s, i) => (
                         <button
                             key={s}
@@ -1993,8 +2012,8 @@ function ProductPage({ product }: { product: Product }) {
                         ))}
                     </div>}
 
-                {product.clip ? <section className={`pdp-clip${product.videoItem ? ' pdp-clip-tall' : ''}`}>
-                    <p className="pdp-clip-cap">فيديو قصير للموديل</p>
+                {product.clip ? <section ref={clipRef} className={`pdp-clip${product.videoItem ? ' pdp-clip-tall' : ''}`}>
+                    <p className="pdp-clip-cap">فيديو الغرفة</p>
                     <video
                         src={product.clip}
                         poster={product.image}
