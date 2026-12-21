@@ -1970,6 +1970,12 @@ function ProductPage({ product }: { product: Product }) {
                         >
                             <IconDownload size={15} /><span>تحميل</span>
                         </button>
+                        {product.clip ? <button
+                            type="button"
+                            className="pdp-video-badge"
+                            aria-label="تشغيل فيديو الموديل"
+                            onClick={(e) => { e.stopPropagation(); openClip(); }}
+                        >▶ فيديو</button> : null}
                         <span className="pdp-zoom-hint">اضغط للتكبير</span>
                     </div>
                 </div>
