@@ -28540,6 +28540,58 @@
    "priceLabel": "",
    "priceShort": "",
    "priceNote": ""
+  },
+  {
+   "name": "جزامة أبيض بحواف خشب MOS1811",
+   "id": "mos-1811",
+   "categoryId": "727",
+   "image": "/photos/storage/u218.jpg",
+   "photos": [
+    "/photos/storage/u218.jpg",
+    "/photos/storage/u219.jpg",
+    "/photos/storage/u220.jpg"
+   ],
+   "short": "جزامة أبيض بحواف خشب، بدرج علوي وضلفتين، على أرجل خشب.",
+   "pdpShort": "جزامة أبيض بحواف خشب، بدرج علوي وضلفتين، على أرجل خشب.",
+   "long": "جزامة أبيض بحواف خشب، بدرج علوي وضلفتين، على أرجل خشب. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+   "colors": [
+    {
+     "name": "أبيض",
+     "hex": "#f4f1ea"
+    }
+   ],
+   "specs": [],
+   "videoItem": false,
+   "fit": "contain",
+   "badge": "",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "جزامة خشب بأربع ضلف MOS1812",
+   "id": "mos-1812",
+   "categoryId": "727",
+   "image": "/photos/storage/u221.jpg",
+   "photos": [
+    "/photos/storage/u221.jpg"
+   ],
+   "short": "جزامة خشب بأربع ضلف بمقبض خشبي طولي، وفتحة سفلية للجزم.",
+   "pdpShort": "جزامة خشب بأربع ضلف بمقبض خشبي طولي، وفتحة سفلية للجزم.",
+   "long": "جزامة خشب بأربع ضلف بمقبض خشبي طولي، وفتحة سفلية للجزم. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+   "colors": [
+    {
+     "name": "خشب طبيعي",
+     "hex": "#a97a52"
+    }
+   ],
+   "specs": [],
+   "videoItem": false,
+   "fit": "cover",
+   "badge": "",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
   }
  ]
 }
