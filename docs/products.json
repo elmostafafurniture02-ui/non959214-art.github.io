@@ -28800,8 +28800,10 @@
    "image": "/photos/bedroom/mos-1821.jpg",
    "photos": [
     "/photos/bedroom/mos-1821.jpg",
-    "/photos/bedroom/mos-1821-2.jpg",
-    "/photos/bedroom/mos-1821-3.jpg"
+    "/photos/bedroom/mos-1821-beige.jpg",
+    "/photos/bedroom/mos-1821-grey-light.jpg",
+    "/photos/bedroom/mos-1821-grey-dark.jpg",
+    "/photos/bedroom/mos-1821-offwhite.jpg"
    ],
    "short": "سرير منجّد قماش بوكليه بتصميم مربعات، القاعدة والظهر بنفس الشكل، ومتاح بأكثر من لون.",
    "pdpShort": "سرير منجّد قماش بوكليه بتصميم مربعات، القاعدة والظهر بنفس الشكل، ومتاح بأكثر من لون.",
@@ -28810,6 +28812,14 @@
     {
      "name": "برتقالي محروق",
      "hex": "#b4562e"
+    },
+    {
+     "name": "بيج كريمي",
+     "hex": "#ded3c2"
+    },
+    {
+     "name": "رمادي فاتح",
+     "hex": "#b9b7b2"
     },
     {
      "name": "رمادي غامق",
