@@ -52,8 +52,10 @@ try {
     const indexPath = path.join(OUT, 'index.html');
     fs.writeFileSync(indexPath, injectBody(fs.readFileSync(indexPath, 'utf8'), bodies.home));
     console.log('cf-build: صفحات جاهزة —', bodies.products.size, 'منتج،', bodies.categories.size, 'قسم، والرئيسية');
+    fs.writeFileSync(path.join(OUT, 'prerender-ok.txt'), `${bodies.products.size} ${bodies.categories.size}`);
 } catch (err) {
     console.warn('cf-build: prerender اتخطّت —', err.message);
+    try { fs.writeFileSync(path.join(OUT, 'prerender-error.txt'), String((err && err.stack) || err)); } catch (e) {}
 }
 genStatic(process.cwd(), { pages: true, outDir: OUT, bodies });
 console.log('cf-build: dist ->', fs.readdirSync(OUT).sort().join(', '));
