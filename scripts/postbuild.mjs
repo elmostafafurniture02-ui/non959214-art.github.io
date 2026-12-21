@@ -20,6 +20,12 @@ fs.writeFileSync('docs/quiz/index.html', gameHtml);
 
 fs.writeFileSync('docs/200.html', idx);   // Surge: fallback للروابط العميقة
 fs.copyFileSync('scripts/404.html', 'docs/404.html');   // صفحة 404 حقيقية بترجع status 404
+// صفحات بتتبني بالجافاسكريبت بس (ملهاش ملف ثابت): بنحط ليها نسخة من index.html
+// عشان تفضل تفتح 200 بعد ما 404.html قفل fallback الـ SPA.
+for (const r of ['categories', 'cart', 'search', 'wishlist', 'about', 'contact']) {
+    fs.mkdirSync(`docs/${r}`, { recursive: true });
+    fs.writeFileSync(`docs/${r}/index.html`, idx);
+}
 fs.writeFileSync('docs/.nojekyll', '');
 genStatic(process.cwd(), { pages: false, outDir: 'docs' });
 console.log('postbuild: 200.html, 404.html, .nojekyll');
