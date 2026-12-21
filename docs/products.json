@@ -29320,6 +29320,80 @@
    "priceLabel": "",
    "priceShort": "",
    "priceNote": ""
+  },
+  {
+   "name": "غرفة نوم بتنجيد كامل وكومودينو خشب MOS1846",
+   "id": "mos-1846",
+   "categoryId": 722,
+   "image": "/photos/bedroom/mos-1846.jpg",
+   "photos": [
+    "/photos/bedroom/mos-1846.jpg",
+    "/photos/bedroom/mos-1846-2.jpg",
+    "/photos/bedroom/mos-1846-3.jpg",
+    "/photos/bedroom/mos-1846-4.jpg",
+    "/photos/bedroom/mos-1846-5.jpg"
+   ],
+   "short": "غرفة نوم: سرير بتنجيد كامل ورأس منحني، كومودينو خشب بدرج ومقابض نحاسية، وحائط خشب مزخرف خلف السرير.",
+   "pdpShort": "غرفة نوم: سرير بتنجيد كامل ورأس منحني، كومودينو خشب بدرج ومقابض نحاسية، وحائط خشب مزخرف خلف السرير.",
+   "long": "غرفة نوم: سرير بتنجيد كامل ورأس منحني، كومودينو خشب بدرج ومقابض نحاسية، وحائط خشب مزخرف خلف السرير. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+   "colors": [
+    "بيج"
+   ],
+   "specs": [],
+   "videoItem": false,
+   "fit": "cover",
+   "badge": "",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "دولاب غرفة نوم بلون وردي MOS1847",
+   "id": "mos-1847",
+   "categoryId": 722,
+   "image": "/photos/bedroom/mos-1847.jpg",
+   "photos": [
+    "/photos/bedroom/mos-1847.jpg",
+    "/photos/bedroom/mos-1847-2.jpg",
+    "/photos/bedroom/mos-1847-3.jpg",
+    "/photos/bedroom/mos-1847-4.jpg"
+   ],
+   "short": "دولاب غرفة نوم: أبواب سحاب وباب زجاج، أرفف ودرج، ومقابض معدنية.",
+   "pdpShort": "دولاب غرفة نوم: أبواب سحاب وباب زجاج، أرفف ودرج، ومقابض معدنية.",
+   "long": "دولاب غرفة نوم: أبواب سحاب وباب زجاج، أرفف ودرج، ومقابض معدنية. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+   "colors": [
+    "وردي"
+   ],
+   "specs": [],
+   "videoItem": false,
+   "fit": "cover",
+   "badge": "",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "غرفة نوم سرير مخمل كحلي وكومودينو خشب MOS1848",
+   "id": "mos-1848",
+   "categoryId": 722,
+   "image": "/photos/bedroom/mos-1848.jpg",
+   "photos": [
+    "/photos/bedroom/mos-1848.jpg",
+    "/photos/bedroom/mos-1848-2.jpg"
+   ],
+   "short": "غرفة نوم: سرير مخمل بلون كحلي بظهر عالي، كومودينو خشب بدرج، وحائط خشب خلف السرير.",
+   "pdpShort": "غرفة نوم: سرير مخمل بلون كحلي بظهر عالي، كومودينو خشب بدرج، وحائط خشب خلف السرير.",
+   "long": "غرفة نوم: سرير مخمل بلون كحلي بظهر عالي، كومودينو خشب بدرج، وحائط خشب خلف السرير. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+   "colors": [
+    "كحلي"
+   ],
+   "specs": [],
+   "videoItem": false,
+   "fit": "cover",
+   "badge": "",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
   }
  ]
 }
