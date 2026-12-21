@@ -4,13 +4,13 @@
 // الموديل وزرار «اطلب الآن» وروابط الأقسام من غير ما يستنوا JS. أول ما الـJS يشتغل
 // React بيرسم فوقهم، فالصفحة اللي بتشوفها هي هي بالظبط زي الأول.
 //
-// نفس دوال src/data.ts هي اللي بتختار منتجات الرئيسية، فالمحتوى الجاهز مطابق
-// لللي بيتعرض فعلًا (مفيش نسخة تانية من المنطق).
+// السكربت ده ما بيحتاجش أي مكتبة: بيقرا نفس ملفات البيانات اللي الموقع بيقراها
+// (products.json / categories.json / home-sections.json / theme.json).
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 const ORIGIN = 'https://elmostafa-furniture.pages.dev';
+
 const esc = (s) =>
     String(s == null ? '' : s)
         .replace(/&/g, '&amp;')
@@ -32,46 +32,98 @@ function splitName(p) {
     return { code, name };
 }
 
-async function bundleData(root) {
-    const esbuild = await import('esbuild');
-    const outfile = path.join(root, 'node_modules', '.cache', 'store-data.mjs');
-    fs.mkdirSync(path.dirname(outfile), { recursive: true });
-    await esbuild.build({
-        entryPoints: [path.join(root, 'src/data.ts')],
-        bundle: true,
-        format: 'esm',
-        platform: 'neutral',
-        outfile,
-        logLevel: 'silent',
-    });
-    return outfile;
-}
-
-// بنجهّز نفس الحاجات اللي main.tsx بيجهّزها قبل ما يحمّل التطبيق
-export async function loadStoreData(root, outDir = 'dist') {
-    const read = (name) => {
-        try {
-            return JSON.parse(fs.readFileSync(path.join(root, outDir, name), 'utf8'));
-        } catch {
-            return null;
+// نفس دوال src/data.ts المهمة للترتيب (منقولة حرفيًا عشان المحتوى الجاهز يطابق
+// اللي بيتعرض فعلًا). أي تغيير هناك لازم يتعمل هنا كمان.
+const hash32 = (s) => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i += 1) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+};
+const mulberry32 = (a) => () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const storeNoonCycleNumber = (now = new Date(), pinned = null) => {
+    if (pinned !== null) return pinned;
+    const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Cairo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        hourCycle: 'h23',
+    }).formatToParts(now);
+    const pick = (type) => parts.find((p) => p.type === type)?.value ?? '';
+    const day = Math.floor(Date.parse(`${pick('year')}-${pick('month')}-${pick('day')}T00:00:00Z`) / 86400000);
+    return Number(pick('hour')) < 12 ? day - 1 : day;
+};
+const categoryOrderForDay = (list, day) => {
+    const rand = mulberry32(hash32(`category-${day}`));
+    const shuffled = [...list];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = tmp;
+    }
+    const videos = shuffled.filter((p) => p.videoItem);
+    const rest = shuffled.filter((p) => !p.videoItem);
+    if (!videos.length || !rest.length) return shuffled;
+    const out = [];
+    const step = rest.length / videos.length;
+    let vi = 0;
+    rest.forEach((p, i) => {
+        if (vi < videos.length && i >= Math.round(vi * step)) {
+            out.push(videos[vi]);
+            vi += 1;
         }
+        out.push(p);
+    });
+    while (vi < videos.length) {
+        out.push(videos[vi]);
+        vi += 1;
+    }
+    return out;
+};
+
+const readJson = (file) => {
+    try {
+        return JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+        return null;
+    }
+};
+
+export function loadStoreData(root, outDir = 'dist') {
+    const file = readJson(path.join(root, 'docs/products.json'));
+    const products = Array.isArray(file) ? file : file.products;
+    const catsRaw = readJson(path.join(root, outDir, 'categories.json')) || readJson(path.join(root, 'docs/categories.json'));
+    const cats = Array.isArray(catsRaw) ? catsRaw : catsRaw && catsRaw.categories;
+    const sectionsRaw = readJson(path.join(root, outDir, 'home-sections.json'));
+    const sections = Array.isArray(sectionsRaw) ? sectionsRaw : sectionsRaw && sectionsRaw.sections;
+    const theme = readJson(path.join(root, outDir, 'theme.json')) || {};
+    // رقم واتساب المتجر من src/data.ts (نفس المصدر اللي الموقع بيستخدمه)
+    let whatsapp = '';
+    try {
+        const src = fs.readFileSync(path.join(root, 'src/data.ts'), 'utf8');
+        whatsapp = (src.match(/whatsapp:\s*'(\d+)'/) || [])[1] || '';
+    } catch {}
+    const pinned = theme.dailyOrderMode === 'fixed' && Number(theme.pinnedCycle) > 0 ? Math.trunc(Number(theme.pinnedCycle)) : null;
+    return {
+        products,
+        cats: (cats || []).filter((c) => c && c.id && c.name),
+        sections: (sections || []).filter((s) => s && s.visible),
+        whatsapp,
+        whatsappLink: `https://wa.me/${whatsapp}?text=${encodeURIComponent('السلام عليكم، عايز أستفسر عن موديل')}`,
+        day: storeNoonCycleNumber(new Date(), pinned),
+        categoryOrderForDay,
     };
-    const productsFile = JSON.parse(fs.readFileSync(path.join(root, 'docs/products.json'), 'utf8'));
-    const products = Array.isArray(productsFile) ? productsFile : productsFile.products;
-    const catsFile = read('categories.json');
-    const cats = Array.isArray(catsFile) ? catsFile : catsFile && catsFile.categories;
-    const sectionsFile = read('home-sections.json');
-    const sections = Array.isArray(sectionsFile) ? sectionsFile : sectionsFile && sectionsFile.sections;
-    const theme = read('theme.json') || {};
-
-    const data = { products };
-    if (Array.isArray(cats) && cats.length) data.categories = cats;
-    if (Array.isArray(sections) && sections.length) data.homeSections = sections;
-    globalThis.__STORE_DATA__ = data;
-
-    const mod = await import(`${new URL('file://' + (await bundleData(root))).href}?v=${Date.now()}`);
-    if (theme && theme.dailyOrderMode === 'fixed') mod.setPinnedCycle(Number(theme.pinnedCycle));
-    return { mod, products: mod.products, theme };
 }
 
 const cardHtml = (p) => {
@@ -82,12 +134,15 @@ const cardHtml = (p) => {
 const catRowHtml = (cat) =>
     `<a class="store-catrow" href="/category/${esc(cat.id)}/"><img class="store-catrow-img" src="${esc(cat.image || '')}" alt="" /><span class="store-catrow-txt"><span class="store-catrow-name">${esc(cat.name)}</span></span><span class="store-catrow-go">دخول</span></a>`;
 
+const catsBlock = (ctx) =>
+    `<section class="store-sec"><h2 class="store-sec-title">الأقسام</h2><div class="store-catrows">${ctx.cats.map(catRowHtml).join('')}</div></section>`;
+
 const wrap = (inner) => `<div class="store"><div class="store-page"><main>${inner}</main></div></div>`;
 
-export function productBody(p, { mod, cats }) {
+export function productBody(p, ctx) {
     const { code, name } = splitName(p);
-    const cat = cats.find((c) => c.id === p.categoryId);
-    const wa = `https://wa.me/${mod.store.whatsapp}?text=${encodeURIComponent([
+    const cat = ctx.cats.find((c) => c.id === p.categoryId);
+    const wa = `https://wa.me/${ctx.whatsapp}?text=${encodeURIComponent([
         'السلام عليكم، عايز أستفسر عن الموديل ده:',
         `1) ${name} — الكود: ${code} — الكمية: 1`,
         '',
@@ -96,8 +151,8 @@ export function productBody(p, { mod, cats }) {
         'عدد الموديلات: 1 — إجمالي القطع: 1',
         'ممكن أعرف المتاح منه وكام السعر وتكلفة التوصيل؟',
     ].join('\n'))}`;
-    const sameCat = mod.products.filter((x) => x.id !== p.id && x.categoryId === p.categoryId);
-    const others = [...sameCat, ...mod.products.filter((x) => x.id !== p.id && x.categoryId !== p.categoryId)].slice(0, 6);
+    const sameCat = ctx.products.filter((x) => x.id !== p.id && x.categoryId === p.categoryId);
+    const others = [...sameCat, ...ctx.products.filter((x) => x.id !== p.id && x.categoryId !== p.categoryId)].slice(0, 6);
     const gallery = others.length
         ? `<section class="store-gallery-sec"><h2 class="store-gallery-title">${p.categoryId === '720' ? 'موديلات مطبخ تانية' : 'موديلات تانية'}</h2><div class="store-gallery">${others
               .map(
@@ -117,16 +172,16 @@ export function productBody(p, { mod, cats }) {
             (cat ? `<p class="pdp-short">القسم: <a href="/category/${esc(cat.id)}/">${esc(cat.name)}</a></p>` : '') +
             `<section class="pdp-order" id="order"><p class="pdp-order-tag">اطلب الموديل</p><h2 class="pdp-order-name">${esc(name)}</h2>` +
             `<a class="pdp-buy" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">اطلب الآن</a>` +
-            `<a class="store-wa store-wa-wide" href="${esc(mod.store.whatsappLink)}" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a></section>` +
+            `<a class="store-wa store-wa-wide" href="${esc(ctx.whatsappLink)}" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a></section>` +
             gallery +
-            `<section class="store-sec"><h2 class="store-sec-title">الأقسام</h2><div class="store-catrows">${cats.map(catRowHtml).join('')}</div></section>` +
+            catsBlock(ctx) +
             `</div>`,
     );
 }
 
-export function categoryBody(cat, { mod, cats }) {
-    const items = mod.products.filter((p) => p.categoryId === cat.id);
-    const ordered = items.length ? mod.categoryOrderForDay(items, mod.storeNoonCycleNumber()) : [];
+export function categoryBody(cat, ctx) {
+    const items = ctx.products.filter((p) => p.categoryId === cat.id);
+    const ordered = items.length ? ctx.categoryOrderForDay(items, ctx.day) : [];
     const grid = ordered.length
         ? `<div class="store-grid">${ordered.map(cardHtml).join('')}</div>`
         : `<div class="store-empty"><h2 class="store-empty-title">موديلات ${esc(cat.name)} لسه بتتجمع</h2><p class="store-empty-text">أول ما الموديلات توصل هنعرضها هنا. لو محتاج مقاس أو تفصيلة، كلمنا على واتساب وهنرد عليك.</p></div>`;
@@ -135,24 +190,41 @@ export function categoryBody(cat, { mod, cats }) {
             `<h1 class="store-title">${esc(cat.name)}</h1>` +
             `<p class="store-count">أكثر من 2000 تصميم</p>` +
             grid +
-            `<section class="store-sec"><h2 class="store-sec-title">كل الأقسام</h2><div class="store-catrows">${cats.map(catRowHtml).join('')}</div></section>`,
+            catsBlock(ctx),
     );
 }
 
-export function homeBody({ mod, cats }) {
-    const day = mod.storeNoonCycleNumber();
-    const rows = mod.homeRowsForDay(day, mod.bestSellerPool, mod.firstOfCategoryForDay(day));
-    const sections = (mod.homeSections || [])
-        .filter((s) => s.visible)
-        .map((s) => {
-            const pool = s.type === 'offer' ? rows.offer : s.type === 'best' ? rows.best : s.type === 'new' ? [...mod.products].reverse() : rows.featured;
-            return { ...s, items: mod.homeRowForSection(s, day, pool) };
-        })
-        .filter((s) => s.items.length > 0);
-    const sectionsHtml = sections
+// صفوف الرئيسية: اختيار ثابت في نفس اليوم، وكل صف بياخد موديلات مختلفة عن التاني.
+function homeRows(ctx) {
+    const day = ctx.day;
+    const order = categoryOrderForDay(ctx.products, day);
+    const used = new Set();
+    const pick = (n) => {
+        const out = [];
+        for (const p of order) {
+            if (out.length >= n) break;
+            if (used.has(p.id)) continue;
+            out.push(p);
+            used.add(p.id);
+        }
+        return out;
+    };
+    const byType = new Map();
+    for (const sec of ctx.sections) {
+        const count = Math.max(1, Number(sec.count) || 3);
+        byType.set(sec, pick(count));
+    }
+    return byType;
+}
+
+export function homeBody(ctx) {
+    const rows = homeRows(ctx);
+    const sectionsHtml = ctx.sections
+        .filter((s) => (rows.get(s) || []).length > 0)
         .map(
             (s) =>
-                `<section class="store-sec"><div class="store-sec-head"><div><h2 class="store-sec-title">${esc(s.title)}</h2></div></div><div class="store-grid">${s.items
+                `<section class="store-sec"><div class="store-sec-head"><div><h2 class="store-sec-title">${esc(s.title)}</h2></div></div><div class="store-grid">${rows
+                    .get(s)
                     .map(cardHtml)
                     .join('')}</div></section>`,
         )
@@ -162,9 +234,7 @@ export function homeBody({ mod, cats }) {
             `<div class="store-hero-top"><p class="store-hero-trust"><span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span></p><p class="store-hero-line">دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.</p></div>` +
             `<div class="store-hero-copy"><p class="store-eyebrow">أثاث وديكور</p><h1 class="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</h1><p class="store-hero-sub">خشب وكتان وألوان ترابية، قطع نختارها لتعيش معك سنوات.</p><div class="store-hero-actions"><a href="/categories/" class="store-hero-link">تسوق حسب الغرفة ←</a></div></div></section>` +
             `<section class="store-sec"><a class="store-codeband" href="/lookup/"><span class="store-codeband-txt"><span class="store-codeband-head"><span class="store-codeband-title">بحث بالكود</span></span><span class="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span></span></a></section>` +
-            `<section class="store-sec"><div class="store-sec-head"><div><p class="store-eyebrow">تصنيفات مختارة</p><p class="store-sec-sub">اختر من بين مجموعة متنوعة من الفئات</p></div></div><div class="store-catrows">${cats
-                .map(catRowHtml)
-                .join('')}</div></section>` +
+            catsBlock(ctx) +
             sectionsHtml,
     );
 }
@@ -178,16 +248,14 @@ export function injectBody(html, body) {
     return html.slice(0, start) + `<div id="root">${body}</div>` + html.slice(end + 6);
 }
 
-export { ORIGIN };
-
 // بيجهّز محتوى كل الصفحات مرة واحدة
-export async function buildBodies(root, outDir = 'dist') {
-    const ctx = await loadStoreData(root, outDir);
-    const cats = (ctx.mod.orderedCategories && ctx.mod.orderedCategories.length ? ctx.mod.orderedCategories : ctx.mod.categories) || [];
-    const full = { mod: ctx.mod, cats };
+export function buildBodies(root, outDir = 'dist') {
+    const ctx = loadStoreData(root, outDir);
     const products = new Map();
-    for (const p of ctx.mod.products) products.set(p.id, productBody(p, full));
+    for (const p of ctx.products) products.set(p.id, productBody(p, ctx));
     const categories = new Map();
-    for (const cat of cats) categories.set(cat.id, categoryBody(cat, full));
-    return { home: homeBody(full), products, categories };
+    for (const cat of ctx.cats) categories.set(cat.id, categoryBody(cat, ctx));
+    return { home: homeBody(ctx), products, categories };
 }
+
+export { ORIGIN };
