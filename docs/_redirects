@@ -13,3 +13,21 @@
 /product/mos-1553/ /product/mos-1533 301
 /product/mos-1796 /category/723/ 301
 /product/mos-1796/ /category/723/ 301
+# صفحات بتتبني بالجافاسكريبت في المتصفح: بنرجّعها من index.html عشان تفضل شغالة
+# (صفحات المنتجات والأقسام ملفات ثابتة، فمش محتاجة قاعدة هنا)
+/categories /index.html 200
+/categories/ /index.html 200
+/product /index.html 200
+/product/ /index.html 200
+/search /index.html 200
+/search/ /index.html 200
+/cart /index.html 200
+/cart/ /index.html 200
+/wishlist /index.html 200
+/wishlist/ /index.html 200
+/about /index.html 200
+/about/ /index.html 200
+/contact /index.html 200
+/contact/ /index.html 200
+# ملف تحقق جوجل: يترجّع 200 زي ما هو بدل ما يتحوّل للنسخة من غير .html
+/google3ea082fa0870e734.html /google3ea082fa0870e734.html 200

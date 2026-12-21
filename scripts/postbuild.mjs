@@ -19,7 +19,7 @@ fs.mkdirSync('docs/quiz', { recursive: true });
 fs.writeFileSync('docs/quiz/index.html', gameHtml);
 
 fs.writeFileSync('docs/200.html', idx);   // Surge: fallback للروابط العميقة
-fs.writeFileSync('docs/404.html', idx);   // GitHub Pages: fallback للروابط العميقة
+fs.copyFileSync('scripts/404.html', 'docs/404.html');   // صفحة 404 حقيقية بترجع status 404
 fs.writeFileSync('docs/.nojekyll', '');
 genStatic(process.cwd(), { pages: false, outDir: 'docs' });
 console.log('postbuild: 200.html, 404.html, .nojekyll');

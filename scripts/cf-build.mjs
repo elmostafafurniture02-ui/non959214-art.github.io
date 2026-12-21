@@ -1,6 +1,8 @@
-// نسخة النشر على Cloudflare Pages: بينسخ docs/ إلى dist/ من غير 404.html
-// (وجود 404.html في الجذر بيمنع fallback الـ SPA، فصفحة المنتج المباشرة ترد 404)
-// ومن غير 200.html (ده بتاع Surge) وملفات إعداد الاستضافات التانية.
+// نسخة النشر على Cloudflare Pages: بينسخ docs/ إلى dist/ من غير 200.html (ده بتاع
+// Surge) وملفات إعداد الاستضافات التانية.
+// 404.html بقى بينزل في dist بالصفحة الحقيقية: بيمنع fallback الـ SPA، فالروابط الغلط
+// بترجع 404 فعلاً. صفحات المنتجات والأقسام ملفات ثابتة موجودة، والروابط اللي بتتبني
+// بالجافاسكريبت بس (زي /cart) ليها rewrite في _redirects.
 import fs from 'node:fs';
 import path from 'node:path';
 import { mergeQueue } from './inbox-merge.mjs';
@@ -15,7 +17,7 @@ mergeQueue(process.cwd());
 
 const SRC = 'docs';
 const OUT = 'dist';
-const SKIP = new Set(['404.html', '200.html', '.nojekyll', '.surge', 'CNAME']);
+const SKIP = new Set(['200.html', '.nojekyll', '.surge', 'CNAME']);
 
 // صفحة البحث بالكود بتتولّد من docs/products.json في كل نشر، فأي إضافة من
 // لوحة التحكم بتوصلها مع نفس النشرة.
@@ -40,7 +42,6 @@ fs.cpSync(SRC, OUT, {
 });
 
 if (!fs.existsSync(path.join(OUT, 'index.html'))) throw new Error('index.html مش موجود في dist');
-if (fs.existsSync(path.join(OUT, '404.html'))) throw new Error('404.html لسه موجود في dist');
 
 // robots.txt و sitemap.xml وصفحة معاينة لكل موديل وقسم (عنوان ووصف وصورة المشاركة).
 genStatic(process.cwd(), { pages: true, outDir: OUT });
