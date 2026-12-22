@@ -68,6 +68,15 @@ h1{margin:0;font-size:21px;font-weight:700;line-height:1.4}
 .empty span{color:var(--ink2);font-size:13.5px}
 .empty .q{color:var(--gold);font-weight:700;direction:ltr;display:inline-block}
 .list{display:flex;flex-direction:column;gap:8px}
+.tiles{display:flex;flex-direction:column;gap:10px}
+.tile{padding:0;border:0;background:#101012;border-radius:18px;overflow:hidden;cursor:pointer;display:block;width:100%;line-height:0;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.tile img{width:100%;height:auto;display:block}
+.tile:active{transform:scale(.995)}
+@media(min-width:700px){.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
+.sheet .card{max-width:660px;margin:0 auto}
+.sheet .shot img{aspect-ratio:auto;height:auto;object-fit:contain}
+.sheet-x{position:fixed;top:12px;inset-inline-start:12px;z-index:60;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:start;font-family:inherit;color:inherit;cursor:pointer;width:100%}
 .row img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:#101012}
 .row .t{min-width:0;flex:1}
@@ -298,17 +307,33 @@ h1{margin:0;font-size:21px;font-weight:700;line-height:1.4}
     return res.map(function (r) { return r.it; });
   }
 
+  function closeSheet() {
+    var s = document.querySelector('.sheet');
+    if (s && s.parentNode) s.parentNode.removeChild(s);
+    document.documentElement.style.overflow = '';
+  }
+
+  function openItem(it) {
+    var ov = el('div', 'sheet');
+    var x = el('button', 'sheet-x', '✕'); x.type = 'button';
+    x.setAttribute('aria-label', 'قفل');
+    x.addEventListener('click', closeSheet);
+    ov.appendChild(x);
+    ov.appendChild(card(it));
+    ov.addEventListener('click', function (e) { if (e.target === ov) closeSheet(); });
+    document.body.appendChild(ov);
+    document.documentElement.style.overflow = 'hidden';
+  }
+
+  // النتايج: صور كبيرة تحت بعض من غير أي كلام. الاسم والكود بيظهروا لما تتفتح الصورة.
   function rows(list) {
-    var box = el('div', 'list');
+    var box = el('div', 'tiles');
     list.slice(0, 60).forEach(function (it) {
-      var b = el('button', 'row'); b.type = 'button';
-      var im = el('img'); im.src = it.img; im.alt = ''; im.loading = 'lazy';
+      var b = el('button', 'tile'); b.type = 'button';
+      b.setAttribute('aria-label', it.n);
+      var im = el('img'); im.src = it.img; im.alt = it.n; im.loading = 'lazy'; im.decoding = 'async';
       b.appendChild(im);
-      var t = el('div', 't');
-      t.appendChild(el('b', null, it.n));
-      t.appendChild(el('i', null, codeOf(it) + (secName(it.c) ? ' — ' + secName(it.c) : '')));
-      b.appendChild(t);
-      b.addEventListener('click', function () { q.value = codeOf(it); render(); q.focus(); });
+      b.addEventListener('click', function () { openItem(it); });
       box.appendChild(b);
     });
     if (list.length > 60) box.appendChild(el('div', 'count', 'لسه فيه ' + (list.length - 60) + ' نتيجة — ضيّق البحث بكلمة تانية.'));
