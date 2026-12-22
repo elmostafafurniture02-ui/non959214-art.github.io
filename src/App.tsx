@@ -572,7 +572,13 @@ function useInstallPrompt() {
         }
     };
 
-    return { ready: !!deferred && !installed, open };
+    // الزرار بيفضل ظاهر حتى لو المتصفح مابعتش beforeinstallprompt (سفاري، أو
+    // متصفح جوه تطبيق). ساعتها بيفتح خطوات التثبيت اليدوية بدل ما يختفي.
+    const openFallback = () => {
+        try { window.dispatchEvent(new Event('store-install-steps')); } catch { /* مش متاح */ }
+    };
+
+    return { ready: !!deferred && !installed, fallback: !installed, open, openFallback };
 }
 
 /* ---------- شريط التثبيت ---------- */
@@ -625,13 +631,16 @@ function InstallStrip() {
         const onInstalled = () => hide();
         const mq = window.matchMedia?.('(max-width: 900px)');
         const onResize = () => setMobile(!!mq?.matches);
+        const onSteps = () => { setHiding(false); setHidden(false); setSteps(true); };
         window.addEventListener('store-install-ready', sync);
         window.addEventListener('appinstalled', onInstalled);
+        window.addEventListener('store-install-steps', onSteps);
         mq?.addEventListener?.('change', onResize);
         sync();
         return () => {
             window.removeEventListener('store-install-ready', sync);
             window.removeEventListener('appinstalled', onInstalled);
+            window.removeEventListener('store-install-steps', onSteps);
             mq?.removeEventListener?.('change', onResize);
         };
     }, []);
@@ -838,8 +847,9 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
                     <span className="store-brand-name">{store.name}</span>
                     <img className="store-logo" src={logo} alt="" aria-hidden="true" />
                 </Link>
-                {install.ready && (
-                    <button type="button" className="store-install" onClick={install.open} aria-label="تثبيت المتجر على الشاشة" title="تثبيت المتجر">
+                {(install.ready || install.fallback) && (
+                    <button type="button" className="store-install" onClick={() => (install.ready ? install.open() : install.openFallback())}
+                        aria-label="تثبيت المتجر على الشاشة" title="تثبيت المتجر">
                         <IconDownload size={15} />
                     </button>
                 )}
