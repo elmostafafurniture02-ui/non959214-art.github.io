@@ -371,7 +371,7 @@ function SeasonLayer() {
         </div>
     );
 }
-import { bestSellerPool, categories, categoryCoverFor, categoryOrderForDay, firstOfCategoryForDay, aiSearch, homeRowForSection, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, type Category, type Product } from './data';
+import { bestSellerPool, categories, categoryCoverFor, categoryOrderForDay, firstOfCategoryForDay, aiSearch, homeRowForSection, homeRowsForDay, homeSections, money, orderedCategories, products, searchOrderForDay, store, storeNoonCycleNumber, mapDirectionsUrl, type Category, type Product } from './data';
 import { CartProvider, useCart } from './cart';
 
 /* ---------- عنوان ووصف وصورة المشاركة ---------- */
@@ -2374,9 +2374,9 @@ function ContactPage() {
                 <IconWhatsApp size={18} /> واتساب: <bdi dir="ltr">{store.phoneDisplay}</bdi>
             </a>
 
-            <a className="store-map-link" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer" aria-label="موقع الورشة على الخريطة على جوجل ماب">
+            <a className="store-map-link" href={mapDirectionsUrl} target="_blank" rel="noopener noreferrer" aria-label="موقع المصنع على الخريطة على جوجل ماب">
                 <div className="store-map">
-                    <img className="store-map-img" src={mapImg} alt="موقع الورشة على الخريطة" />
+                    <img className="store-map-img" src={mapImg} alt="موقع المصنع في المنطقة الصناعية بالمنيا الجديدة على الخريطة" />
                     <span className="store-map-credit">© OpenStreetMap</span>
                 </div>
             </a>
