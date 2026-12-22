@@ -95,7 +95,7 @@ h1{margin:0;font-size:21px;font-weight:700;line-height:1.4}
 .tile img{width:100%;height:auto;display:block}
 .tile:active{transform:scale(.995)}
 @media(min-width:700px){.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
+.sheet{position:fixed;inset:0;background:#0d0d0f;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 10px calc(24px + env(safe-area-inset-bottom))}
 .sheet .card{max-width:660px;margin:0 auto}
 .sheet .shot img{aspect-ratio:auto;height:auto;object-fit:contain}
 .sheet-x{position:fixed;top:12px;inset-inline-start:12px;z-index:60;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
