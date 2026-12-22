@@ -185,7 +185,7 @@ body { background: #0d0d0f; }
 /* ---------- section heads ---------- */
 .store-sec { margin-top: 26px; }
 .store-sec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.store-eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 0.02em; }
+.store-eyebrow { color: var(--gold); font-size: 12px; font-weight: 400; letter-spacing: 0.02em; }
 .store-sec-title { font-size: 23px; font-weight: 700; line-height: 1.35; margin-top: 2px; }
 .store-sec-sub { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
 .store-sec-tools { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 10px; }
