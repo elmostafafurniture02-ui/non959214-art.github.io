@@ -112,6 +112,40 @@ const CLIENT_JS = `
   var count = document.getElementById('count');
   var toastEl = null, toastTimer = null;
 
+  // خريطة الكلمات المترابطة — q: الكلمات اللي بتتكتب، m: الكلمات اللي بتتطابق كمان.
+  // عشان تزوّدي كلمة: ضيفيها في q في سطر جديد، وحطي في m كل الكلمات اللي المفروض تظهر معاها.
+  var SYNONYMS = [
+    { q: ['تسريحه'], m: ['تسريحه', 'مرايه', 'دريسنج', 'كونسول'] },
+    { q: ['مرايه'], m: ['مرايه', 'تسريحه', 'دريسنج', 'كونسول'] },
+    { q: ['دولاب', 'دواليب'], m: ['دولاب', 'دواليب', 'دريسنج', 'تسريحه'] },
+    { q: ['خزانه', 'كبت'], m: ['خزانه', 'كبت', 'دولاب', 'دواليب'] },
+    { q: ['مكتب'], m: ['مكتب', 'مكتبه', 'مذاكره', 'دراسه'] },
+    { q: ['مذاكره', 'دراسه'], m: ['مذاكره', 'دراسه', 'مكتب', 'مكتبه'] },
+    { q: ['سرير'], m: ['سرير', 'سراير'] },
+    { q: ['ركنه'], m: ['ركنه', 'ركن'] },
+    { q: ['انتريه'], m: ['انتريه', 'صالون', 'كنبه'] },
+    { q: ['صالون'], m: ['صالون', 'انتريه'] },
+    { q: ['مطبخ'], m: ['مطبخ', 'مطابخ'] },
+    { q: ['سفره'], m: ['سفره', 'طاوله'] },
+    { q: ['جزامه'], m: ['جزامه', 'شوز', 'احذيه'] },
+    { q: ['شوز', 'احذيه'], m: ['شوز', 'احذيه', 'جزامه'] },
+    { q: ['ديكور'], m: ['ديكور', 'ديكورات'] }
+  ];
+  var SYN = null;
+  function buildSyn() {
+    if (SYN) return SYN;
+    SYN = {};
+    SYNONYMS.forEach(function (g) {
+      var ms = g.m.map(function (w) { var t = tok(w); return t[0] || ''; }).filter(Boolean);
+      g.q.forEach(function (w) {
+        var key = tok(w)[0]; if (!key) return;
+        var cur = SYN[key] || (SYN[key] = []);
+        ms.forEach(function (x) { if (cur.indexOf(x) < 0) cur.push(x); });
+      });
+    });
+    return SYN;
+  }
+
   var byKey = {};
   function addKey(k, it) { if (!k) return; (byKey[k] || (byKey[k] = [])).push(it); }
   ITEMS.forEach(function (it) {
@@ -126,6 +160,20 @@ const CLIENT_JS = `
       .replace(/[\\u0660-\\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
       .replace(/[\\u06f0-\\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
       .replace(/[^a-z0-9]/g, '');
+  }
+  function canon(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\\u064b-\\u0652\\u0670\\u0640]/g, '')
+      .replace(/[\\u0660-\\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\\u06f0-\\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
+      .replace(/[\\u0623\\u0625\\u0622\\u0671]/g, '\\u0627')
+      .replace(/\\u0649/g, '\\u064a')
+      .replace(/\\u0626/g, '\\u064a')
+      .replace(/\\u0624/g, '\\u0648')
+      .replace(/\\u0629/g, '\\u0647')
+      .replace(/\\u0627\\u064a/g, '\\u0627')
+      .replace(/[^\\u0600-\\u06ff0-9a-z]+/g, ' ')
+      .trim();
   }
   function noZeros(s) { return s.replace(/^0+(?=\\d)/, ''); }
   function codeOf(it) { return it.i.replace(/[^0-9a-z]/gi, '').toUpperCase(); }
@@ -212,9 +260,55 @@ const CLIENT_JS = `
     return c;
   }
 
+  var TINDEX = null;
+  function tok(s) {
+    var c = canon(s); if (!c) return [];
+    return c.split(' ').filter(Boolean).map(function (w) {
+      if (w.length > 5 && '\\u0648\\u0628\\u0644\\u0643\\u0641'.indexOf(w.charAt(0)) >= 0 && w.slice(1, 3) === '\\u0627\\u0644') w = w.slice(3);
+      return (w.length > 3 && w.slice(0, 2) === '\\u0627\\u0644') ? w.slice(2) : w;
+    });
+  }
+  function buildIndex() {
+    if (TINDEX) return TINDEX;
+    TINDEX = ITEMS.map(function (it) {
+      var txt = it.n + ' ' + (it.d || '') + ' ' + secName(it.c) + ' ' + codeOf(it) + ' ' + ((it.cols || []).join(' '));
+      return { it: it, toks: tok(txt), name: canon(it.n) };
+    });
+    return TINDEX;
+  }
+  function codeNum(it) { var m = it.i.match(/(\\d+)/); return m ? parseInt(m[1], 10) : 0; }
+  function tokMatch(t, w) {
+    if (t === w) return true;
+    if (w.length >= 4 && t.indexOf(w) === 0) return true;
+    if (t.length >= 4 && w.indexOf(t) === 0) return true;
+    return false;
+  }
+  function textHits(raw) {
+    var qq = canon(raw); if (!qq) return [];
+    var qt = tok(raw); if (!qt.length) return [];
+    var syn = buildSyn();
+    var alts = qt.map(function (w) { var e = syn[w]; return e && e.length ? [w].concat(e) : [w]; });
+    var idx = buildIndex(), res = [];
+    idx.forEach(function (e) {
+      for (var i = 0; i < alts.length; i++) {
+        var ok = false;
+        for (var j = 0; j < e.toks.length && !ok; j++) {
+          for (var k = 0; k < alts[i].length; k++) {
+            if (tokMatch(e.toks[j], alts[i][k])) { ok = true; break; }
+          }
+        }
+        if (!ok) return;
+      }
+      var sc = e.name.indexOf(qq) >= 0 ? 0 : (e.name.indexOf(qt[0]) >= 0 ? 1 : 2);
+      res.push({ it: e.it, s: sc });
+    });
+    res.sort(function (a, b) { return a.s - b.s || codeNum(a.it) - codeNum(b.it); });
+    return res.map(function (r) { return r.it; });
+  }
+
   function rows(list) {
     var box = el('div', 'list');
-    list.slice(0, 12).forEach(function (it) {
+    list.slice(0, 60).forEach(function (it) {
       var b = el('button', 'row'); b.type = 'button';
       var im = el('img'); im.src = it.img; im.alt = ''; im.loading = 'lazy';
       b.appendChild(im);
@@ -225,18 +319,25 @@ const CLIENT_JS = `
       b.addEventListener('click', function () { q.value = codeOf(it); render(); q.focus(); });
       box.appendChild(b);
     });
+    if (list.length > 60) box.appendChild(el('div', 'count', 'لسه فيه ' + (list.length - 60) + ' نتيجة — ضيّق البحث بكلمة تانية.'));
     return box;
   }
 
   function notFound(typed) {
     var e = el('div', 'empty');
-    e.appendChild(el('b', null, 'مش موجود'));
+    e.appendChild(el('b', null, 'مفيش حاجة بالاسم ده'));
     var s = el('span');
-    s.appendChild(document.createTextNode('مفيش موديل بالكود '));
+    s.appendChild(document.createTextNode('مفيش نتيجة لـ '));
     s.appendChild(el('span', 'q', typed));
-    s.appendChild(document.createTextNode('. راجع الكود أو جرّب الرقم لوحده.'));
+    s.appendChild(document.createTextNode('. جرّب كلمة تانية زي «دولاب» أو «سرير»، أو اكتب الكود كامل زي MOS1846.'));
     e.appendChild(s);
     return e;
+  }
+
+  function show(list) {
+    count.textContent = list.length === 1 ? ('قسم ' + (secName(list[0].c) || 'المتجر')) : list.length + ' نتيجة';
+    if (list.length === 1) out.appendChild(card(list[0]));
+    else out.appendChild(rows(list));
   }
 
   function render() {
@@ -244,31 +345,31 @@ const CLIENT_JS = `
     var k = norm(typed);
     clearBtn.hidden = !typed;
     out.textContent = '';
-    if (!k) { count.textContent = ITEMS.length + ' موديل في المتجر'; return; }
+    if (!typed) { count.textContent = ITEMS.length + ' موديل في المتجر'; return; }
 
-    var hits = byKey[k] || byKey[noZeros(k)] || [];
-    if (!hits.length) {
+    // ١) بحث بالكود — زي الأول بالظبط
+    var hits = k ? (byKey[k] || byKey[noZeros(k)] || []) : [];
+    if (!hits.length && k) {
       // لو بعتت رسالة فيها الكود جوّه كلام، بندوّر على أول رقم فيها.
       var m = k.match(/(?:mos)?(\\d{2,4})/);
       if (m) hits = byKey[m[1]] || byKey[noZeros(m[1])] || [];
     }
-    if (!hits.length) {
+    if (hits.length) { show(hits); return; }
+
+    // ٢) بحث بالكلام — اسم المنتج ووصفه وقسمه ولونه
+    var txt = textHits(typed);
+    if (txt.length) { show(txt); return; }
+
+    // ٣) لو الرقم جزء من كود
+    if (k) {
       var sub = ITEMS.filter(function (it) {
         var idKey = it.i.replace(/[^a-z0-9]/g, '');
         return k.length >= 2 && (idKey.indexOf(k) >= 0 || idKey.replace(/^[a-z]+/, '').indexOf(k) === 0);
       });
-      if (sub.length) {
-        count.textContent = sub.length + ' نتيجة';
-        out.appendChild(rows(sub));
-        return;
-      }
-      count.textContent = 'الكود: ' + typed;
-      out.appendChild(notFound(typed));
-      return;
+      if (sub.length) { show(sub); return; }
     }
-    count.textContent = hits.length === 1 ? ('قسم ' + (secName(hits[0].c) || 'المتجر')) : hits.length + ' نتيجة';
-    if (hits.length === 1) out.appendChild(card(hits[0]));
-    else out.appendChild(rows(hits));
+    count.textContent = 'مفيش نتيجة';
+    out.appendChild(notFound(typed));
   }
 
   q.addEventListener('input', render);
@@ -307,6 +408,8 @@ function buildData(products, categoriesFromFile) {
         p: String(p.priceLabel || ''),
         ps: String(p.priceShort || ''),
         pn: String(p.priceNote || ''),
+        d: (String(p.short || '') + ' ' + String(p.long || '')).slice(0, 260),
+        cols: Array.isArray(p.colors) ? p.colors.map(String) : [],
         fit: p.fit === 'contain' ? 'contain' : '',
     }));
     return { cats, items };
@@ -320,7 +423,7 @@ function renderPage(data) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0d0d0f" />
-<meta name="description" content="اكتب كود الموديل تشوف صورته وقسمه على طول. موبيليات المصطفى." />
+<meta name="description" content="اكتب اسم المنتج أو الكود تشوف صورته وقسمه على طول. موبيليات المصطفى." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="بحث بالكود | موبيليات المصطفى" />
 <meta property="og:description" content="اكتب كود الموديل تشوف صورته وقسمه على طول." />
@@ -338,10 +441,10 @@ function renderPage(data) {
 <div class="wrap">
   <div class="bar">
     <a class="brand" href="/"><img src="/photos/logo.webp" alt="" /><span>موبيليات المصطفى</span></a>
-    <span class="tag">بحث بالكود</span>
+    <span class="tag">بحث المنتجات</span>
   </div>
   <div class="field">
-    <input id="q" type="search" inputmode="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="اكتب الكود… MOS210" aria-label="كود المنتج" />
+    <input id="q" type="search" inputmode="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="اكتب اسم المنتج أو الكود…" aria-label="اسم المنتج أو الكود" />
     <button id="clear" class="clear" type="button" aria-label="مسح" hidden>&#10005;</button>
   </div>
   <div class="count" id="count"></div>
