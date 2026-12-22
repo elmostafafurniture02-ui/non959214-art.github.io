@@ -801,6 +801,9 @@ async function nativeShareStore() {
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
     const { count } = useCart();
+    // اسم البراند هو h1 في الرئيسية بس (نفس العنصر ونفس الشكل). في باقي الصفحات
+    // span عشان ما يبقاش فيه أكتر من h1 في الصفحة الواحدة.
+    const onHome = useLocation().pathname === '/';
     const install = useInstallPrompt();
     const theme = useTheme();
     // زر AI في الهيدر: ظاهر افتراضيًا، ويتخفي لو المدير اختار «مخفي» من المظهر.
@@ -844,7 +847,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
         <header className="store-top">
             <div className="store-brand-row">
                 <Link className="store-brand" to="/" aria-label={store.name}>
-                    <span className="store-brand-name">{store.name}</span>
+                    {onHome ? <h1 className="store-brand-name">{store.name}</h1> : <span className="store-brand-name">{store.name}</span>}
                     <img className="store-logo" src={logo} alt="" aria-hidden="true" />
                 </Link>
                 {(install.ready || install.fallback) && (
@@ -1659,8 +1662,8 @@ function Home() {
                     </div>
                 <OccasionPhrase />
                 <div className="store-hero-copy">
-                    <h1 className="store-eyebrow store-hero-brand">{store.name}</h1>
-                    <p className="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</p>
+                    <p className="store-eyebrow">أثاث وديكور</p>
+                    <h2 className="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</h2>
                     <p className="store-hero-sub">خشب وكتان وألوان ترابية، قطع نختارها لتعيش معك سنوات.</p>
                     <div className="store-hero-actions">
                         <Link to="/categories" className="store-hero-link">تسوق حسب الغرفة <span aria-hidden="true">←</span></Link>

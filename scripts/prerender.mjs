@@ -251,9 +251,10 @@ export function homeBody(ctx) {
         )
         .join('');
     return wrap(
-        `<section class="store-hero"><img class="store-hero-img" src="/photos/hero-living-room.jpg" alt="" aria-hidden="true" /><div class="store-hero-veil"></div>` +
+        `<header class="store-top"><div class="store-brand-row"><a class="store-brand" href="/"><h1 class="store-brand-name">موبيليات المصطفى</h1><img class="store-logo" src="/photos/logo.webp" alt="" aria-hidden="true" /></a></div></header>` +
+            `<section class="store-hero"><img class="store-hero-img" src="/photos/hero-living-room.jpg" alt="" aria-hidden="true" /><div class="store-hero-veil"></div>` +
             `<div class="store-hero-top"><p class="store-hero-trust"><span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span></p><p class="store-hero-line">دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.</p></div>` +
-            `<div class="store-hero-copy"><h1 class="store-eyebrow store-hero-brand">موبيليات المصطفى</h1><p class="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</p><p class="store-hero-sub">خشب وكتان وألوان ترابية، قطع نختارها لتعيش معك سنوات.</p><div class="store-hero-actions"><a href="/categories/" class="store-hero-link">تسوق حسب الغرفة ←</a></div></div></section>` +
+            `<div class="store-hero-copy"><p class="store-eyebrow">أثاث وديكور</p><h2 class="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</h2><p class="store-hero-sub">خشب وكتان وألوان ترابية، قطع نختارها لتعيش معك سنوات.</p><div class="store-hero-actions"><a href="/categories/" class="store-hero-link">تسوق حسب الغرفة ←</a></div></div></section>` +
             `<section class="store-sec"><a class="store-codeband" href="/lookup/"><span class="store-codeband-txt"><span class="store-codeband-head"><span class="store-codeband-title">بحث بالكود</span></span><span class="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span></span></a></section>` +
             catsBlock(ctx) +
             sectionsHtml,
