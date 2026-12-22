@@ -12618,7 +12618,7 @@
   "MOS1846": {
    "code": "MOS1846",
    "name": "غرفة نوم بتنجيد كامل وكومودينو خشب",
-   "categoryId": 722,
+   "categoryId": "722",
    "short": "غرفة نوم: سرير بتنجيد كامل ورأس منحني، كومودينو خشب بدرج ومقابض نحاسية، وحائط خشب مزخرف خلف السرير.",
    "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/mos-1846.jpg",
    "photos": [
@@ -12631,7 +12631,7 @@
   "MOS1847": {
    "code": "MOS1847",
    "name": "دولاب غرفة نوم بلون وردي",
-   "categoryId": 722,
+   "categoryId": "722",
    "short": "دولاب غرفة نوم: أبواب سحاب وباب زجاج، أرفف ودرج، ومقابض معدنية.",
    "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/mos-1847.jpg",
    "photos": [
@@ -12644,7 +12644,7 @@
   "MOS1848": {
    "code": "MOS1848",
    "name": "غرفة نوم سرير مخمل كحلي وكومودينو خشب",
-   "categoryId": 722,
+   "categoryId": "722",
    "short": "غرفة نوم: سرير مخمل بلون كحلي بظهر عالي، كومودينو خشب بدرج، وحائط خشب خلف السرير.",
    "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/mos-1848.jpg",
    "photos": [
@@ -12656,7 +12656,7 @@
   "MOS1849": {
    "code": "MOS1849",
    "name": "سرير منجّد بلون بيج بظهر مقوّس",
-   "categoryId": 722,
+   "categoryId": "722",
    "short": "سرير منجّد بلون بيج بظهر مقوّس وقاعدة مبطّنة، مع مرتبة بيضاء.",
    "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/mos-1849.jpg",
    "photos": [
@@ -12668,7 +12668,7 @@
   "MOS1850": {
    "code": "MOS1850",
    "name": "كومود بدرجتين لون بني غامق",
-   "categoryId": 727,
+   "categoryId": "727",
    "short": "كومود بدرجتين بلون بني غامق، بأدراج واسعة ومقابض مخفية.",
    "image": "https://elmostafa-furniture.pages.dev/photos/storage/mos-1850.jpg",
    "photos": [
@@ -12680,7 +12680,7 @@
   "MOS1851": {
    "code": "MOS1851",
    "name": "كومود أبيض بثلاث درج ومقابض سودا",
-   "categoryId": 727,
+   "categoryId": "727",
    "short": "كومود أبيض بثلاث درج بمقابض سودا ووجه مزخرف.",
    "image": "https://elmostafa-furniture.pages.dev/photos/storage/mos-1851.jpg",
    "photos": [
@@ -12692,7 +12692,7 @@
   "MOS1852": {
    "code": "MOS1852",
    "name": "دولاب ثلاث أبواب باب منهم بمرآة لون بني غامق",
-   "categoryId": 727,
+   "categoryId": "727",
    "short": "دولاب خشب بثلاث أبواب، الباب الأوسط بمرآة، بلون بني غامق.",
    "image": "https://elmostafa-furniture.pages.dev/photos/storage/mos-1852.jpg",
    "photos": [
@@ -12705,7 +12705,7 @@
   "MOS1853": {
    "code": "MOS1853",
    "name": "سرير أطفال فرداني أبيض",
-   "categoryId": 723,
+   "categoryId": "723",
    "short": "سرير فرداني أبيض بظهر مرتفع، مناسب لغرف الأطفال.",
    "image": "https://elmostafa-furniture.pages.dev/photos/kids/mos-1853.jpg",
    "photos": [],
@@ -12715,7 +12715,7 @@
   "MOS1854": {
    "code": "MOS1854",
    "name": "غرفة أطفال سرير فرداني وردي مع كومود ودولاب",
-   "categoryId": 723,
+   "categoryId": "723",
    "short": "غرفة أطفال كاملة: سرير فرداني بلون وردي، كومود بأدراج، ودولاب.",
    "image": "https://elmostafa-furniture.pages.dev/photos/kids/mos-1854.jpg",
    "photos": [],
@@ -12725,7 +12725,7 @@
   "MOS1855": {
    "code": "MOS1855",
    "name": "غرفة أطفال سريرين بلون أخضر مع دولاب ومكتب",
-   "categoryId": 723,
+   "categoryId": "723",
    "short": "غرفة أطفال بسريرين بلون أخضر، دولاب بتقسيمات مفتوحة، ومكتب بكرسيين.",
    "image": "https://elmostafa-furniture.pages.dev/photos/kids/mos-1855.jpg",
    "photos": [],
@@ -12735,7 +12735,7 @@
   "MOS1856": {
    "code": "MOS1856",
    "name": "غرفة أطفال سرير منجّد بيج مع دولاب ومكتب",
-   "categoryId": 723,
+   "categoryId": "723",
    "short": "غرفة أطفال بسرير منجّد بلون بيج، دولاب بلون رمادي، ومكتب أبيض.",
    "image": "https://elmostafa-furniture.pages.dev/photos/kids/mos-1856.jpg",
    "photos": [],
@@ -12745,7 +12745,7 @@
   "MOS1857": {
    "code": "MOS1857",
    "name": "غرفة أطفال دولاب بباب مرايا لون أصفر مع سرير",
-   "categoryId": 723,
+   "categoryId": "723",
    "short": "غرفة أطفال بدولاب باب منه مرايا بلون أصفر ورمادي، مع سرير خشبي.",
    "image": "https://elmostafa-furniture.pages.dev/photos/kids/mos-1857.jpg",
    "photos": [],
@@ -12755,7 +12755,7 @@
   "MOS1858": {
    "code": "MOS1858",
    "name": "غرفة أطفال دولاب أبيض ووردي مع مكتب وكرسي",
-   "categoryId": 723,
+   "categoryId": "723",
    "short": "غرفة أطفال بدولاب أبيض ووردي، مكتب، وكرسي بلون وردي.",
    "image": "https://elmostafa-furniture.pages.dev/photos/kids/mos-1858.jpg",
    "photos": [],
@@ -12765,7 +12765,7 @@
   "MOS1859": {
    "code": "MOS1859",
    "name": "غرفة أطفال سرير منجّد رمادي ووردي مع دولاب وكومود",
-   "categoryId": 723,
+   "categoryId": "723",
    "short": "غرفة أطفال بسرير منجّد بلون رمادي ووردي، دولاب، وكومود بدرجتين.",
    "image": "https://elmostafa-furniture.pages.dev/photos/kids/mos-1859.jpg",
    "photos": [],
@@ -12915,7 +12915,7 @@
   "MOS1874": {
    "code": "MOS1874",
    "name": "غرفة نوم أخضر زيتي بسرير منجّد ومرآة بيضاوية",
-   "categoryId": 722,
+   "categoryId": "722",
    "short": "غرفة نوم بلون أخضر زيتي: سرير بظهر منجّد ومظلّة قماش فوقه، وحدة بأبواب زجاج مقوّسة ومقابض ذهبية، تسريحة بمرآة بيضاوية، كومودينو بنفسجي، وبانش عند قدم السرير.",
    "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/mos-1874.jpg",
    "photos": [
@@ -12928,7 +12928,7 @@
   "MOS1875": {
    "code": "MOS1875",
    "name": "غرفة نوم كريمي بسرير منجّد بظهر مموّج",
-   "categoryId": 722,
+   "categoryId": "722",
    "short": "غرفة نوم بلون كريمي: سرير بظهر منجّد مموّج، دولاب بأبواب زجاج أسود، تسريحة بمرآة وأدراج، كومودينو بدرج، وبانش عند قدم السرير.",
    "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/mos-1875.jpg",
    "photos": [
@@ -12941,7 +12941,7 @@
   "MOS1876": {
    "code": "MOS1876",
    "name": "غرفة نوم سرير بني ودولاب بأبواب زجاج مضيئة",
-   "categoryId": 722,
+   "categoryId": "722",
    "short": "غرفة نوم: سرير بظهر بلون بني وحواف خشب، دولاب بواجهة كريمي وشرائح خشب وأبواب زجاج مضيئة، وكومودينو بدرج.",
    "image": "https://elmostafa-furniture.pages.dev/photos/bedroom/mos-1876.jpg",
    "photos": [
