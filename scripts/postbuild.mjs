@@ -22,7 +22,8 @@ fs.writeFileSync('docs/200.html', idx);   // Surge: fallback للروابط ال
 fs.copyFileSync('scripts/404.html', 'docs/404.html');   // صفحة 404 حقيقية بترجع status 404
 // صفحات بتتبني بالجافاسكريبت بس (ملهاش ملف ثابت): بنحط ليها نسخة من index.html
 // عشان تفضل تفتح 200 بعد ما 404.html قفل fallback الـ SPA.
-for (const r of ['categories', 'cart', 'search', 'wishlist', 'about', 'contact']) {
+// صفحات الأقسام و«عن الشركة» و«اتصل بنا» بقت بتتولّد في gen-static بعنوانها وكانونيكالها.
+for (const r of ['cart', 'search', 'wishlist']) {
     fs.mkdirSync(`docs/${r}`, { recursive: true });
     fs.writeFileSync(`docs/${r}/index.html`, idx);
 }

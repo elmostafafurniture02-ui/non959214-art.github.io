@@ -1657,3 +1657,10 @@ body { background: #0d0d0f; }
 @media (prefers-reduced-motion: reduce) {
     .store-wintersnow-flake { animation: none; opacity: 0.16 !important; top: 32%; }
 }
+
+/* ---------- عنوان البراند في الهيرو (h1) ---------- */
+/* نفس شكل سطر «أثاث وديكور» اللي كان قبله بالظبط: h1 افتراضيًا عريض، فبنرجّعه ٤٠٠
+   زي <p>، والمسافات بتيجي من الريست العام (كل العناصر margin: 0). */
+.store-hero-brand { font-weight: 400; }
+/* رقم التليفون كنص حقيقي قابل للنقر */
+.store-phone { color: var(--gold); font-weight: 700; letter-spacing: 0.04em; }

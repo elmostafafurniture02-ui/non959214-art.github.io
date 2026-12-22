@@ -454,6 +454,8 @@ function renderPage(data) {
 <meta property="og:description" content="اكتب كود الموديل تشوف صورته وقسمه على طول." />
 <meta property="og:locale" content="ar_EG" />
 <meta property="og:image" content="/photos/hero-living-room.jpg" />
+<meta property="og:url" content="https://elmostafa-furniture.pages.dev/lookup/" />
+<link rel="canonical" href="https://elmostafa-furniture.pages.dev/lookup/" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />

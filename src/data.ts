@@ -257,6 +257,11 @@ const defaultStore = {
     // لينك الورشة على خرايط جوجل اللي بعته (ورشة موبليات المصطفى، المطاهره القبلية، أبيوها، المنيا).
     // اتأكدنا إنه بيفتح على نفس المكان قبل ما يتحط.
     mapPlaceUrl: 'https://maps.app.goo.gl/DfcsK3iZh7PDeXZH9',
+    // العنوانين: المصنع والورشة — الاتنين صح (قالت إنهم فرعين)، والورشة هي نفس المكان
+    // اللي على خرائط جوجل باسم «ورشة موبليات المصطفي».
+    factoryAddress: 'المنطقة الصناعية، المنيا الجديدة، المنيا',
+    workshopAddress: 'المطاهرة القبلية، أبو قرقاص، المنيا',
+    phoneDisplay: '01099146879',
     url: 'https://files.instinct.com/bxkpejqpxwmt',
     facebookShare: 'https://www.facebook.com/share/19peh5WdTj/',
 };

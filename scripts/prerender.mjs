@@ -110,9 +110,20 @@ export function loadStoreData(root, outDir = 'dist') {
     const theme = readJson(path.join(root, outDir, 'theme.json')) || {};
     // رقم واتساب المتجر من src/data.ts (نفس المصدر اللي الموقع بيستخدمه)
     let whatsapp = '';
+    let mapPlaceUrl = '';
+    let facebook = '';
+    let factoryAddress = '';
+    let workshopAddress = '';
+    let phoneDisplay = '';
     try {
         const src = fs.readFileSync(path.join(root, 'src/data.ts'), 'utf8');
-        whatsapp = (src.match(/whatsapp:\s*'(\d+)'/) || [])[1] || '';
+        const pick = (re) => (src.match(re) || [])[1] || '';
+        whatsapp = pick(/whatsapp:\s*'(\d+)'/);
+        mapPlaceUrl = pick(/mapPlaceUrl:\s*'([^']+)'/);
+        facebook = pick(/facebook:\s*'([^']+)'/);
+        factoryAddress = pick(/factoryAddress:\s*'([^']+)'/);
+        workshopAddress = pick(/workshopAddress:\s*'([^']+)'/);
+        phoneDisplay = pick(/phoneDisplay:\s*'([^']+)'/);
     } catch {}
     const pinned = theme.dailyOrderMode === 'fixed' && Number(theme.pinnedCycle) > 0 ? Math.trunc(Number(theme.pinnedCycle)) : null;
     return {
@@ -120,6 +131,11 @@ export function loadStoreData(root, outDir = 'dist') {
         cats: (cats || []).filter((c) => c && c.id && c.name),
         sections: (sections || []).filter((s) => s && s.visible),
         whatsapp,
+        mapPlaceUrl,
+        facebook,
+        factoryAddress,
+        workshopAddress,
+        phoneDisplay,
         whatsappLink: `https://wa.me/${whatsapp}?text=${encodeURIComponent('السلام عليكم، عايز أستفسر عن موديل')}`,
         day: storeNoonCycleNumber(new Date(), pinned),
         categoryOrderForDay,
@@ -232,11 +248,62 @@ export function homeBody(ctx) {
     return wrap(
         `<section class="store-hero"><img class="store-hero-img" src="/photos/hero-living-room.jpg" alt="" aria-hidden="true" /><div class="store-hero-veil"></div>` +
             `<div class="store-hero-top"><p class="store-hero-trust"><span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span></p><p class="store-hero-line">دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.</p></div>` +
-            `<div class="store-hero-copy"><p class="store-eyebrow">أثاث وديكور</p><h1 class="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</h1><p class="store-hero-sub">خشب وكتان وألوان ترابية، قطع نختارها لتعيش معك سنوات.</p><div class="store-hero-actions"><a href="/categories/" class="store-hero-link">تسوق حسب الغرفة ←</a></div></div></section>` +
+            `<div class="store-hero-copy"><h1 class="store-eyebrow store-hero-brand">موبيليات المصطفى</h1><p class="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</p><p class="store-hero-sub">خشب وكتان وألوان ترابية، قطع نختارها لتعيش معك سنوات.</p><div class="store-hero-actions"><a href="/categories/" class="store-hero-link">تسوق حسب الغرفة ←</a></div></div></section>` +
             `<section class="store-sec"><a class="store-codeband" href="/lookup/"><span class="store-codeband-txt"><span class="store-codeband-head"><span class="store-codeband-title">بحث بالكود</span></span><span class="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span></span></a></section>` +
             catsBlock(ctx) +
             sectionsHtml,
     );
+}
+
+// كارت عنوان (المصنع / الورشة) — نفس شكل كارت العنوان في صفحة التواصل
+const infoCard = (label, addr) =>
+    `<div class="store-contact-card"><p class="store-contact-label">${esc(label)}</p><p class="store-contact-addr">${esc(addr)}</p></div>`;
+
+const waHref = (ctx) => `https://wa.me/${ctx.whatsapp}`;
+
+export function contactBody(ctx) {
+    const tel = ctx.whatsapp;
+    return wrap(
+        `<nav class="store-crumb" aria-label="مسار"><a href="/">الرئيسية</a><span>‹</span><span>تواصل معنا</span></nav>` +
+            `<h1 class="store-title">تواصل معنا</h1>` +
+            `<p class="store-lead">كلم صاحب المصنع على طول على واتساب، أو تعالى لنا في المصنع أو الورشة.</p>` +
+            infoCard('المصنع', ctx.factoryAddress) +
+            infoCard('الورشة', ctx.workshopAddress) +
+            `<div class="store-contact-card"><p class="store-contact-label">تليفون وواتساب</p><p class="store-contact-addr"><a class="store-phone" href="tel:+${esc(tel)}" dir="ltr">${esc(ctx.phoneDisplay)}</a></p></div>` +
+            `<a class="store-wa store-wa-wide" href="${esc(waHref(ctx))}" target="_blank" rel="noopener noreferrer">واتساب: <bdi dir="ltr">${esc(ctx.phoneDisplay)}</bdi></a>` +
+            `<a class="store-btn store-btn-gold store-wide-btn store-map-btn" href="${esc(ctx.mapPlaceUrl)}" target="_blank" rel="noopener noreferrer">موقع الورشة على الخريطة</a>` +
+            `<a class="store-fb-line" href="${esc(ctx.facebook)}" target="_blank" rel="noreferrer">صفحتنا على فيسبوك</a>`,
+    );
+}
+
+export function aboutBody(ctx) {
+    return wrap(
+        `<nav class="store-crumb" aria-label="مسار"><a href="/">الصفحة الرئيسية</a><span>‹</span><span>نبذة عنا</span></nav>` +
+            `<h1 class="store-title">موبيليات المصطفى</h1>` +
+            `<div class="store-about">` +
+            `<p class="store-about-text">موبيليات المصطفى ورشة ومصنع أثاث مصري، بدأ شغلنا سنة 2000، وأكثر من ٢٥ سنة بنصنّع أثاث البيت: مطابخ، انتريهات، ركنات، صالونات، غرف نوم، سفرة، وحدات تخزين ومكاتب.</p>` +
+            `<p class="store-about-text">بنشتغل على الخشب بتفاصيل دقيقة وتشطيب نضيف، وبننفّذ حسب الطلب: المقاس واللون والتفصيلة اللي تناسب أوضتك، من غير ما تشتري حاجة جاهزة مش على مقاسك.</p>` +
+            `<p class="store-about-text">دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.</p>` +
+            `</div>` +
+            infoCard('المصنع', ctx.factoryAddress) +
+            infoCard('الورشة', ctx.workshopAddress) +
+            `<a class="store-wa store-wa-wide" href="${esc(waHref(ctx))}" target="_blank" rel="noopener noreferrer">كلمنا على واتساب</a>` +
+            `<p class="store-lead">كل التفاصيل والمقاسات بنتفق عليها في الواتساب.</p>`,
+    );
+}
+
+export function categoriesBody(ctx) {
+    return wrap(
+        `<nav class="store-crumb" aria-label="مسار"><a href="/">الرئيسية</a><span>‹</span><span>الفئات</span></nav>` +
+            `<h1 class="store-title">تصفّح الأقسام</h1>` +
+            catsBlock(ctx),
+    );
+}
+
+// محتوى الصفحات الثابتة التلاتة (عن الشركة / اتصل بنا / الأقسام)
+export function buildInfoBodies(root, outDir = 'dist') {
+    const ctx = loadStoreData(root, outDir);
+    return { about: aboutBody(ctx), contact: contactBody(ctx), categories: categoriesBody(ctx) };
 }
 
 // بيحط المحتوى جوّه #root بدل شاشة التحميل

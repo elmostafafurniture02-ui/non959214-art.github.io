@@ -9,7 +9,7 @@
 // السكربت مابيلمسش docs/products.json ولا أي بيانات، وبيكتب ملفات بس.
 import fs from 'node:fs';
 import path from 'node:path';
-import { injectBody } from './prerender.mjs';
+import { injectBody, buildInfoBodies } from './prerender.mjs';
 
 const ORIGIN = 'https://elmostafa-furniture.pages.dev';
 const SITE_NAME = 'موبيليات المصطفى';
@@ -35,7 +35,32 @@ function replaceTag(html, re, replacement, label) {
     return html.replace(re, replacement);
 }
 
-function pageHtml(shell, { title, description, image, url, noindex }) {
+// بيانات منظّمة: Product لكل موديل (من غير أي سعر) و BreadcrumbList للمسار.
+const productLd = (p, catName, url) => {
+    const m = String(p.name || '').match(/MOS\s*\d+[A-Z]?/i);
+    const code = (m ? m[0] : p.id).replace(/\s+/g, '').toUpperCase();
+    const out = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: String(p.name || '').trim(),
+        image: [ORIGIN + p.image],
+        sku: code,
+        mpn: code,
+        description: String(p.pdpShort || p.short || '').trim(),
+        brand: { '@type': 'Brand', name: SITE_NAME },
+        url,
+    };
+    if (catName) out.category = catName;
+    return out;
+};
+
+const crumbsLd = (items) => ({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
+});
+
+function pageHtml(shell, { title, description, image, url, noindex, jsonld }) {
     let html = shell;
     html = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${escAttr(title)}</title>`, 'title');
     html = replaceTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${escAttr(description)}" />`, 'description');
@@ -52,6 +77,12 @@ function pageHtml(shell, { title, description, image, url, noindex }) {
     // من الصفحات دي عشان واتساب ما يقراش مقاس غلط.
     if (image !== DEFAULT_OG) {
         html = html.replace(/<meta property="og:image:(type|width|height)"[^>]*>\s*/g, '');
+    }
+    if (jsonld && jsonld.length) {
+        const blocks = jsonld
+            .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
+            .join('\n');
+        html = html.replace('</head>', `${blocks}\n</head>`);
     }
     if (noindex) html = html.replace('</head>', '<meta name="robots" content="noindex,follow" />\n</head>');
     return html;
@@ -71,6 +102,8 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
     const urls = [
         `${ORIGIN}/`,
         `${ORIGIN}/categories/`,
+        `${ORIGIN}/about/`,
+        `${ORIGIN}/contact/`,
         ...cats.map((id) => `${ORIGIN}/category/${id}/`),
         ...products.map((p) => `${ORIGIN}/product/${p.id}/`),
     ];
@@ -88,12 +121,49 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
         ['User-agent: *', 'Allow: /', 'Disallow: /cart', 'Disallow: /wishlist', '', `Sitemap: ${ORIGIN}/sitemap.xml`, ''].join('\n'),
     );
 
+    const shell = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+
+    // صفحات ثابتة: عن الشركة / اتصل بنا / الأقسام — عنوان ووصف وكانونيكال ومحتوى حقيقي
+    // (مش نسخة من الرئيسية)، عشان جوجل تشوف كلام الشركة والعنوان والتليفون.
+    const info = bodies && bodies.about ? bodies : buildInfoBodies(root, outDir);
+    const infoPages = [
+        {
+            dir: 'about',
+            url: `${ORIGIN}/about/`,
+            title: `عن الشركة | ${SITE_NAME}`,
+            description: 'موبيليات المصطفى: ورشة ومصنع أثاث من سنة 2000. مطابخ، انتريهات، ركنات، غرف نوم، سفرة، وحدات تخزين ومكاتب، وتنفيذ حسب الطلب. المصنع في المنيا الجديدة والورشة في أبو قرقاص.',
+            body: info.about,
+        },
+        {
+            dir: 'contact',
+            url: `${ORIGIN}/contact/`,
+            title: `اتصل بنا | ${SITE_NAME}`,
+            description: 'عنوان المصنع في المنطقة الصناعية بالمنيا الجديدة، وعنوان الورشة في المطاهرة القبلية بأبو قرقاص، والتليفون والواتساب وموقع الورشة على الخريطة.',
+            body: info.contact,
+        },
+        {
+            dir: 'categories',
+            url: `${ORIGIN}/categories/`,
+            title: `تصفّح الأقسام | ${SITE_NAME}`,
+            description: 'كل أقسام موبيليات المصطفى: مطابخ، انتريهات، ركنات، صالونات، غرف نوم، سفرة، وحدات تخزين، مكاتب وديكورات خشبية.',
+            body: info.categories,
+        },
+    ];
+    for (const pg of infoPages) {
+        const html = injectBody(
+            pageHtml(shell, { title: pg.title, description: pg.description, image: DEFAULT_OG, url: pg.url }),
+            pg.body,
+        );
+        const dir = path.join(out, pg.dir);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'index.html'), html);
+    }
+
     if (!pages) {
-        console.log('gen-static:', outDir, '— robots.txt + sitemap.xml،', urls.length, 'رابط');
+        console.log('gen-static:', outDir, '— robots.txt + sitemap.xml +', infoPages.length, 'صفحة ثابتة');
         return urls.length;
     }
 
-    const shell = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
     let made = 0;
 
     for (const p of products) {
@@ -105,6 +175,14 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
             description: `${(p.pdpShort || p.short).trim().replace(/[.،]\s*$/, '')}. اطلب الموديل أو استفسر عنه على واتساب.`,
             image: ORIGIN + p.image,
             url,
+            jsonld: [
+                productLd(p, catNames.get(p.categoryId), url),
+                crumbsLd([
+                    { name: 'الرئيسية', url: `${ORIGIN}/` },
+                    ...(catNames.get(p.categoryId) ? [{ name: catNames.get(p.categoryId), url: `${ORIGIN}/category/${p.categoryId}/` }] : []),
+                    { name: p.name, url },
+                ]),
+            ],
         });
         const dir = path.join(out, 'product', p.id);
         fs.mkdirSync(dir, { recursive: true });
@@ -121,6 +199,13 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
             description: `${n} موديل ${name} في ${SITE_NAME}. اتفرج على الصور، واطلب أو استفسر عن أي موديل على واتساب.`,
             image: ORIGIN + (catCover.get(id) || '/photos/hero-living-room.jpg'),
             url,
+            jsonld: [
+                crumbsLd([
+                    { name: 'الرئيسية', url: `${ORIGIN}/` },
+                    { name: 'الفئات', url: `${ORIGIN}/categories/` },
+                    { name: name, url },
+                ]),
+            ],
         });
         const dir = path.join(out, 'category', id);
         fs.mkdirSync(dir, { recursive: true });
@@ -128,7 +213,8 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
         made += 1;
     }
 
-    console.log('gen-static:', outDir, '— robots.txt + sitemap.xml +', made, 'صفحة معاينة');
+
+    console.log('gen-static:', outDir, '— robots.txt + sitemap.xml +', made, 'صفحة معاينة +', infoPages.length, 'صفحة ثابتة');
     return made;
 }
 

@@ -1075,6 +1075,7 @@ function SiteFooter() {
                     <p className="store-foot-addr">{store.address}</p>
                     <a className="store-foot-link store-foot-map" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer">موقعنا على الخريطة</a>
                     <Link className="store-foot-link" to="/contact">صفحة التواصل والموقع</Link>
+                    <Link className="store-foot-link" to="/about">عن الشركة</Link>
                     </div>
             </div>
             <p className="store-foot-copy">{store.copyright}</p>
@@ -1658,8 +1659,8 @@ function Home() {
                     </div>
                 <OccasionPhrase />
                 <div className="store-hero-copy">
-                    <p className="store-eyebrow">أثاث وديكور</p>
-                    <h1 className="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</h1>
+                    <h1 className="store-eyebrow store-hero-brand">{store.name}</h1>
+                    <p className="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</p>
                     <p className="store-hero-sub">خشب وكتان وألوان ترابية، قطع نختارها لتعيش معك سنوات.</p>
                     <div className="store-hero-actions">
                         <Link to="/categories" className="store-hero-link">تسوق حسب الغرفة <span aria-hidden="true">←</span></Link>
@@ -2349,31 +2350,41 @@ function WishlistPage() {
 }
 
 function ContactPage() {
+    const tel = store.whatsapp;
     return (
         <Shell>
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><span>تواصل معنا</span></nav>
             <h1 className="store-title">تواصل معنا</h1>
-            <p className="store-lead">كلم صاحب المصنع على طول على واتساب، أو تعالى لنا في المعرض.</p>
+            <p className="store-lead">كلم صاحب المصنع على طول على واتساب، أو تعالى لنا في المصنع أو الورشة.</p>
 
-            <a className="store-map-link" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer" aria-label="موقعنا على الخريطة على جوجل ماب">
+            <div className="store-contact-card">
+                <p className="store-contact-label">المصنع</p>
+                <p className="store-contact-addr">{store.factoryAddress}</p>
+            </div>
+            <div className="store-contact-card">
+                <p className="store-contact-label">الورشة</p>
+                <p className="store-contact-addr">{store.workshopAddress}</p>
+            </div>
+            <div className="store-contact-card">
+                <p className="store-contact-label">تليفون وواتساب</p>
+                <p className="store-contact-addr"><a className="store-phone" href={`tel:+${tel}`} dir="ltr">{store.phoneDisplay}</a></p>
+            </div>
+
+            <a className="store-wa store-wa-wide" href={store.whatsappLink} target="_blank" rel="noopener noreferrer">
+                <IconWhatsApp size={18} /> واتساب: <bdi dir="ltr">{store.phoneDisplay}</bdi>
+            </a>
+
+            <a className="store-map-link" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer" aria-label="موقع الورشة على الخريطة على جوجل ماب">
                 <div className="store-map">
-                    <img className="store-map-img" src={mapImg} alt="موقع المتجر على الخريطة" />
+                    <img className="store-map-img" src={mapImg} alt="موقع الورشة على الخريطة" />
                     <span className="store-map-credit">© OpenStreetMap</span>
                 </div>
             </a>
 
             <a className="store-btn store-btn-gold store-wide-btn store-map-btn" href={store.mapPlaceUrl} target="_blank" rel="noopener noreferrer">
-                <IconPin size={18} /> موقعنا على الخريطة
+                <IconPin size={18} /> موقع الورشة على الخريطة
             </a>
 
-            <div className="store-contact-card">
-                <p className="store-contact-label">العنوان</p>
-                <p className="store-contact-addr">{store.address}</p>
-            </div>
-
-            <a className="store-wa store-wa-wide" href={store.whatsappLink} target="_blank" rel="noopener noreferrer">
-                <IconWhatsApp size={18} /> للتواصل
-            </a>
             <a className="store-fb-line" href={store.facebook} target="_blank" rel="noreferrer">
                 <IconFacebook size={16} /> صفحتنا على فيسبوك
             </a>
@@ -2387,8 +2398,24 @@ function AboutPage() {
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الصفحة الرئيسية</Link><span>‹</span><span>نبذة عنا</span></nav>
             <h1 className="store-title">{store.name}</h1>
             <div className="store-about">
-                <p className="store-about-text">{store.aboutText}</p>
+                <p className="store-about-text">موبيليات المصطفى ورشة ومصنع أثاث مصري، بدأ شغلنا سنة 2000، وأكثر من ٢٥ سنة بنصنّع أثاث البيت: مطابخ، انتريهات، ركنات، صالونات، غرف نوم، سفرة، وحدات تخزين ومكاتب.</p>
+                <p className="store-about-text">بنشتغل على الخشب بتفاصيل دقيقة وتشطيب نضيف، وبننفّذ حسب الطلب: المقاس واللون والتفصيلة اللي تناسب أوضتك، من غير ما تشتري حاجة جاهزة مش على مقاسك.</p>
+                <p className="store-about-text">دقة التفاصيل تعكس مهارة أيدٍ محترفة، لنقدم جودة تُرى وتدوم.</p>
             </div>
+
+            <div className="store-contact-card">
+                <p className="store-contact-label">المصنع</p>
+                <p className="store-contact-addr">{store.factoryAddress}</p>
+            </div>
+            <div className="store-contact-card">
+                <p className="store-contact-label">الورشة</p>
+                <p className="store-contact-addr">{store.workshopAddress}</p>
+            </div>
+
+            <a className="store-wa store-wa-wide" href={store.whatsappLink} target="_blank" rel="noopener noreferrer">
+                <IconWhatsApp size={18} /> كلمنا على واتساب
+            </a>
+            <p className="store-lead">كل التفاصيل والمقاسات بنتفق عليها في الواتساب.</p>
         </Shell>
     );
 }
