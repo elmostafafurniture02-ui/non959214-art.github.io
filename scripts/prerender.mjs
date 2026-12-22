@@ -153,7 +153,12 @@ const catRowHtml = (cat) =>
 const catsBlock = (ctx) =>
     `<section class="store-sec"><h2 class="store-sec-title">الأقسام</h2><div class="store-catrows">${ctx.cats.map(catRowHtml).join('')}</div></section>`;
 
-const wrap = (inner) => `<div class="store"><div class="store-page"><main>${inner}</main></div></div>`;
+// روابط الموقع في آخر كل صفحة جاهزة: بتوصل جوجل لصفحات «عن الشركة» و«اتصل بنا»
+// من كل موديل وكل قسم (React بيرسم الفوتر الحقيقي فوقهم بعد التحميل).
+const siteNav = () =>
+    `<nav class="store-crumb" aria-label="روابط الموقع"><a href="/">الرئيسية</a><span>‹</span><a href="/categories/">الفئات</a><span>‹</span><a href="/about/">عن الشركة</a><span>‹</span><a href="/contact/">تواصل معنا</a></nav>`;
+
+const wrap = (inner) => `<div class="store"><div class="store-page"><main>${inner}${siteNav()}</main></div></div>`;
 
 export function productBody(p, ctx) {
     const { code, name } = splitName(p);
