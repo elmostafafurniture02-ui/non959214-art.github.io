@@ -70,7 +70,7 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
 
     const urls = [
         `${ORIGIN}/`,
-        `${ORIGIN}/categories`,
+        `${ORIGIN}/categories/`,
         ...cats.map((id) => `${ORIGIN}/category/${id}/`),
         ...products.map((p) => `${ORIGIN}/product/${p.id}/`),
     ];
