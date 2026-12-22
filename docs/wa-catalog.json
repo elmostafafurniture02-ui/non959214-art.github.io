@@ -1,6 +1,6 @@
 {
  "origin": "https://elmostafa-furniture.pages.dev",
- "count": 1258,
+ "count": 1260,
  "models": {
   "MOS100": {
    "code": "MOS100",
@@ -12664,6 +12664,30 @@
    ],
    "page": "https://elmostafa-furniture.pages.dev/product/mos-1849/",
    "caption": "سرير منجّد بلون بيج بظهر مقوّس\nالكود: MOS1849\n\nسرير منجّد بلون بيج بظهر مقوّس وقاعدة مبطّنة، مع مرتبة بيضاء.\n\nسرير منجّد بلون بيج بظهر مقوّس وقاعدة مبطّنة، مع مرتبة بيضاء. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1849/"
+  },
+  "MOS1850": {
+   "code": "MOS1850",
+   "name": "كومود بدرجتين لون بني غامق",
+   "categoryId": 727,
+   "short": "كومود بدرجتين بلون بني غامق، بأدراج واسعة ومقابض مخفية.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/mos-1850.jpg",
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/storage/mos-1850-2.jpg"
+   ],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1850/",
+   "caption": "كومود بدرجتين لون بني غامق\nالكود: MOS1850\n\nكومود بدرجتين بلون بني غامق، بأدراج واسعة ومقابض مخفية.\n\nكومود بدرجتين بلون بني غامق، بأدراج واسعة ومقابض مخفية. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1850/"
+  },
+  "MOS1851": {
+   "code": "MOS1851",
+   "name": "كومود أبيض بثلاث درج ومقابض سودا",
+   "categoryId": 727,
+   "short": "كومود أبيض بثلاث درج بمقابض سودا ووجه مزخرف.",
+   "image": "https://elmostafa-furniture.pages.dev/photos/storage/mos-1851.jpg",
+   "photos": [
+    "https://elmostafa-furniture.pages.dev/photos/storage/mos-1851-2.jpg"
+   ],
+   "page": "https://elmostafa-furniture.pages.dev/product/mos-1851/",
+   "caption": "كومود أبيض بثلاث درج ومقابض سودا\nالكود: MOS1851\n\nكومود أبيض بثلاث درج بمقابض سودا ووجه مزخرف.\n\nكومود أبيض بثلاث درج بمقابض سودا ووجه مزخرف. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.\n\nصفحة الموديل: https://elmostafa-furniture.pages.dev/product/mos-1851/"
   }
  }
 }

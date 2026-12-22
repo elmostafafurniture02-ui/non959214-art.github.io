@@ -29417,6 +29417,52 @@
    "priceLabel": "",
    "priceShort": "",
    "priceNote": ""
+  },
+  {
+   "name": "كومود بدرجتين لون بني غامق MOS1850",
+   "id": "mos-1850",
+   "categoryId": 727,
+   "image": "/photos/storage/mos-1850.jpg",
+   "photos": [
+    "/photos/storage/mos-1850.jpg",
+    "/photos/storage/mos-1850-2.jpg"
+   ],
+   "short": "كومود بدرجتين بلون بني غامق، بأدراج واسعة ومقابض مخفية.",
+   "pdpShort": "كومود بدرجتين بلون بني غامق، بأدراج واسعة ومقابض مخفية.",
+   "long": "كومود بدرجتين بلون بني غامق، بأدراج واسعة ومقابض مخفية. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+   "colors": [
+    "بني غامق"
+   ],
+   "specs": [],
+   "videoItem": false,
+   "fit": "cover",
+   "badge": "",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "كومود أبيض بثلاث درج ومقابض سودا MOS1851",
+   "id": "mos-1851",
+   "categoryId": 727,
+   "image": "/photos/storage/mos-1851.jpg",
+   "photos": [
+    "/photos/storage/mos-1851.jpg",
+    "/photos/storage/mos-1851-2.jpg"
+   ],
+   "short": "كومود أبيض بثلاث درج بمقابض سودا ووجه مزخرف.",
+   "pdpShort": "كومود أبيض بثلاث درج بمقابض سودا ووجه مزخرف.",
+   "long": "كومود أبيض بثلاث درج بمقابض سودا ووجه مزخرف. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدها لك من الواتساب.",
+   "colors": [
+    "أبيض"
+   ],
+   "specs": [],
+   "videoItem": false,
+   "fit": "cover",
+   "badge": "",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
   }
  ]
 }
