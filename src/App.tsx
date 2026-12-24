@@ -947,7 +947,9 @@ function TabBar() {
                 <span>السلة</span>
             </NavLink>
             <NavLink to="/search" className="store-tab"><IconSearch size={21} /><span>بحث</span></NavLink>
-            <NavLink to="/size" className="store-tab"><IconRuler size={21} /><span>مقاسك</span></NavLink>
+            {/* أداة المقاسات صفحة ثابتة لوحدها في /size/، فبنروح لها بتحميل صفحة كامل
+                بدل تنقّل جوه الواجهة (كانت بتقع على صفحة «مش موجودة»). */}
+            <a href="/size/" className="store-tab"><IconRuler size={21} /><span>مقاسك</span></a>
         </nav>
     );
 }
@@ -2219,6 +2221,20 @@ function SearchPage() {
 /* ---------- صفحة مش موجودة ---------- */
 
 // أي لينك غلط أو موديل اتشال: رسالة عربي واضحة وطريق رجوع، بدل صفحة فاضية.
+// أداة المقاسات بتتبني كصفحة HTML ثابتة في /size/، مش مسار جوه الواجهة.
+// لو حد وصل لـ /size بالتنقّل الداخلي، بنحوّله على الصفحة الحقيقية.
+function SizeToolRedirect() {
+    useEffect(() => {
+        window.location.replace('/size/');
+    }, []);
+    return (
+        <div style={{ minHeight: '60svh', display: 'grid', placeItems: 'center', gap: 10, padding: 24, textAlign: 'center' }}>
+            <p style={{ margin: 0, opacity: 0.75 }}>بنفتح أداة المقاسات…</p>
+            <a href="/size/" style={{ color: 'var(--gold, #d4b87f)' }}>أداة المقاسات</a>
+        </div>
+    );
+}
+
 function NotFoundPage({ product = false }: { product?: boolean }) {
     usePageMeta({
         title: `الصفحة مش موجودة | ${SITE_NAME}`,
@@ -3596,6 +3612,9 @@ export function App() {
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/game" element={<GamePage />} />
                 <Route path="/quiz" element={<GamePage />} />
+                {/* أداة المقاسات صفحة ثابتة برّه الواجهة: أي وصول داخلي لـ /size بنحوّله عليها */}
+                <Route path="/size" element={<SizeToolRedirect />} />
+                <Route path="/size/*" element={<SizeToolRedirect />} />
                 {/* موديل مش موجود، وأي لينك تاني مالوش صفحة */}
                 <Route path="/product/*" element={<NotFoundPage product />} />
                 <Route path="*" element={<NotFoundPage />} />
