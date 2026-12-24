@@ -30525,6 +30525,79 @@
    "priceLabel": "",
    "priceShort": "",
    "priceNote": ""
+  },
+  {
+   "name": "مطبخ بيج وخشب بجزيرة MOS1899",
+   "id": "mos-1899",
+   "categoryId": "720",
+   "image": "/photos/kitchen/mos-1899.jpg",
+   "photos": [
+    "/photos/kitchen/mos-1899.jpg"
+   ],
+   "short": "مطبخ بوحدات سفلية بيج ووحدات علوية خشب، بجزيرة في النص وفرن مبني في الحيطة.",
+   "pdpShort": "مطبخ بيج وخشب بجزيرة في النص وفرن مبني.",
+   "long": "مطبخ بوحدات سفلية بيج ووحدات علوية خشب، بجزيرة في النص وفرن مبني في الحيطة. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "بيج",
+    "بني"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1899.mp4",
+   "preview": "/photos/clips/mos-1899.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "وحدة تخزين خشب بنيش مقوس وأرفف MOS1900",
+   "id": "mos-1900",
+   "categoryId": "727",
+   "image": "/photos/storage/mos-1900.jpg",
+   "photos": [
+    "/photos/storage/mos-1900.jpg"
+   ],
+   "short": "وحدة خشب بتصميم مقوس، بنيش وأرفف بإضاءة، ورف تحت واسع بيشتغل كترابيزة صغيرة.",
+   "pdpShort": "وحدة خشب بتصميم مقوس، بنيش وأرفف بإضاءة.",
+   "long": "وحدة خشب بتصميم مقوس، بنيش وأرفف بإضاءة، ورف تحت واسع بيشتغل كترابيزة صغيرة. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "بني"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1900.mp4",
+   "preview": "/photos/clips/mos-1900.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "ركنة فيلفت أخضر بخداديات سودا MOS1901",
+   "id": "mos-1901",
+   "categoryId": "724",
+   "image": "/photos/corner/mos-1901.jpg",
+   "photos": [
+    "/photos/corner/mos-1901.jpg"
+   ],
+   "short": "ركنة فيلفت أخضر غامق بخداديات سودا، شكل واسع ومريح، ومعاها طرابيزة سودا.",
+   "pdpShort": "ركنة فيلفت أخضر غامق بخداديات سودا، واسعة ومريحة.",
+   "long": "ركنة فيلفت أخضر غامق بخداديات سودا، شكل واسع ومريح، ومعاها طرابيزة سودا. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "أخضر"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1901.mp4",
+   "preview": "/photos/clips/mos-1901.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
   }
  ]
 }
