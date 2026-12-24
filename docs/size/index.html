@@ -752,7 +752,8 @@ function show(){
   if (vals.some(x => x > 1000)){
     return goMsg("المقاس ده كبير — اكتب المقاس بالسنتيمتر. أوضة 4 متر = 400 (مش 4000).");
   }
-  if (vals.some(x => x < 100)){
+  const smallVals = shown.filter(f => !(picked === "shoe" && f.k === "W")).map(f => typed[f.k]);
+  if (smallVals.some(x => x < 100)){
     return goMsg("المقاس ده صغير — اكتب المقاس بالسنتيمتر، وأقل مقاس بنشتغل عليه 100 سم. لو المكان أصغر من كده، كلمنا ونشوفه معاك.", true);
   }
   const gm = document.getElementById("goMsg");
