@@ -4,6 +4,7 @@
 // بترجع 404 فعلاً. صفحات المنتجات والأقسام ملفات ثابتة موجودة، والروابط اللي بتتبني
 // بالجافاسكريبت بس (زي /cart) ليها rewrite في _redirects.
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { mergeQueue } from './inbox-merge.mjs';
 import { genLookup } from './gen-lookup.mjs';
@@ -14,6 +15,15 @@ import { pinDailyOrder } from './pin-cycle.mjs';
 
 // الفورم السريع من الموبايل: بنضيف اللي فيه على المنتجات قبل أي توليد
 mergeQueue(process.cwd());
+
+// نسخة التحميل من كل فيديو (لوجو المتجر في النص): أي كليب جديد بياخد نسخته هنا
+// قبل النسخ لـ dist، فمستحيل فيديو يوصل الموقع من غير نسخة تحميل. لو ffmpeg مش
+// متاح على بيئة البناء بيتخطّى بصوت عالي بدل ما يوقف النشر (الزر بيرجع للأصل).
+try {
+    execFileSync('node', ['scripts/gen-clip-dl.mjs'], { stdio: 'inherit' });
+} catch (err) {
+    console.warn('cf-build: gen-clip-dl اتخطّت —', err.message);
+}
 
 const SRC = 'docs';
 const OUT = 'dist';

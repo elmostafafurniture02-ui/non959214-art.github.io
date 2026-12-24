@@ -1,0 +1,13 @@
+#!/bin/sh
+# كل كليب جديد لازم ياخد نسخة تحميل بلوجو المتجر في النص قبل ما يتكوميت،
+# عشان الفيديو اللي بينزل من المتجر يبقى فيه اللوجو من غير أي خطوة يدوية.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if ! node scripts/gen-clip-dl.mjs; then
+    echo "pre-commit: gen-clip-dl فشل — الكوميت اتوقف" >&2
+    exit 1
+fi
+if [ -n "$(git ls-files -o --exclude-standard docs/photos/clips/dl)" ] || ! git diff --quiet -- docs/photos/clips/dl/manifest.json; then
+    git add docs/photos/clips/dl || exit 1
+    echo "pre-commit: اتضافت نسخ تحميل جديدة لـ docs/photos/clips/dl"
+fi
+exit 0
