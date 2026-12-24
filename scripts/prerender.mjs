@@ -257,7 +257,10 @@ export function homeBody(ctx) {
             `<div class="store-hero-copy"><h1 class="store-eyebrow">موبيليات المصطفى</h1><h2 class="store-hero-title">بيت هادئ يبدأ بقطعة واحدة</h2><p class="store-hero-sub">خشب وكتان وألوان ترابية، قطع نختارها لتعيش معك سنوات.</p><div class="store-hero-actions"><a href="/categories/" class="store-hero-link">تسوق حسب الغرفة ←</a></div></div></section>` +
             `<section class="store-sec"><a class="store-codeband" href="/lookup/"><span class="store-codeband-txt"><span class="store-codeband-head"><span class="store-codeband-title">بحث بالكود</span></span><span class="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span></span></a></section>` +
             catsBlock(ctx) +
-            sectionsHtml,
+            sectionsHtml +
+            // لينك HTML ثابت لأداة المقاسات (صفحة على جنب الموقع مش جوه الراوتر)،
+            // عشان الزاحف يشوفه من غير جافاسكريبت. React بيرسم الفوتر الحقيقي فوقه.
+            `<p class="store-foot-copy" style="padding:18px 16px 26px"><a class="store-foot-link" href="/size/">مقاسات الغرف</a></p>`,
     );
 }
 
