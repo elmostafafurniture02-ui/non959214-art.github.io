@@ -72,6 +72,7 @@ h1{font-size:21px;margin:0 0 6px;font-weight:700}
 .btn-wa{background:#1f8f4e;color:#fff;margin-top:4px}
 .btn-ghost{background:transparent;border:1px solid var(--goldline);color:var(--gold);margin-top:9px;font-weight:600;font-size:14px}
 .hint{font-size:11.5px;color:var(--ink2);margin:10px 0 0;text-align:center}
+.ex-hint{margin:14px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--ink2);font-size:12.5px;text-align:center}
 .go-msg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--goldsoft,rgba(212,184,127,.10));border:1px solid var(--goldline,rgba(212,184,127,.28));color:var(--ink);font-size:13px;line-height:1.7;text-align:center}
 .go-msg a{color:var(--gold);font-weight:700;text-decoration:none}
 .hidden{display:none!important}
@@ -182,6 +183,19 @@ const TYPES = [
 
 let picked = null;
 
+/* مثال ظاهر تحت الخانات من الأول عشان تعرف تكتب بالسنتيمتر */
+const EXAMPLES = {
+  bed: "مثال: أوضة ٤ متر × ٣ متر = 400 × 300",
+  kids: "مثال: أوضة ٤ متر × ٣ متر = 400 × 300",
+  corner: "مثال: حائط ٣ متر = 300",
+  salon: "مثال: حائط ٣ متر = 300",
+  dining: "مثال: أوضة ٤ متر × ٣ متر = 400 × 300",
+  kitchen: "مثال: حائط المطبخ ٣ متر = 300",
+  office: "مثال: أوضة ٤ متر × ٣ متر = 400 × 300",
+  storage: "مثال: حائط ٣ متر = 300",
+  other: "مثال: مكان ٤ متر × ٣ متر = 400 × 300"
+};
+
 /* ====== الحساب ====== */
 function num(v){ const s = String(v==null?"":v)
   .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x0660))
@@ -256,7 +270,8 @@ function bedroom(v, kids){
 
   if (kids){
     if (L >= bedL + head + R.tightAisle + 120){
-  pieces.push({ n:"المكتب", s:"عرض " + deskW + " × عمق " + R.deskDepth + " سم", w:"على الحائط الطويل" });
+      const deskW = L >= 170 ? R.deskBig : R.deskSmall;
+      pieces.push({ n:"المكتب", s:"عرض " + deskW + " × عمق " + R.deskDepth + " سم", w:"على الحائط الطويل" });
       calc.push("الحائط الطويل " + fmt(L) + " يشيل السرير " + fmt(bedL+head) + " + ممر " + R.tightAisle + " + مكتب 100");
     } else if (W < 240){
       calc.push("لو الأوضة ضيقة كده، السرير بدورين بيوفّر مساحة");
@@ -484,6 +499,11 @@ function renderFields(){
     if (f.hint){ const s = document.createElement("small"); s.textContent = f.hint; wrap.appendChild(s); }
     box.appendChild(wrap);
   });
+  const ex = document.createElement("p");
+  ex.className = "ex-hint";
+  ex.id = "exHint";
+  ex.textContent = EXAMPLES[picked] || "مثال: 300";
+  box.appendChild(ex);
   syncKitchen();
 }
 
@@ -545,6 +565,8 @@ function goMsg(text, wa){
     el.appendChild(a);
   }
   el.classList.remove("hidden");
+  const res = document.getElementById("result");
+  if (res) res.classList.add("hidden");
   try { el.scrollIntoView({ behavior:"smooth", block:"center" }); }
   catch(e){ try { location.hash = "#goMsg"; } catch(_){} }
 }
@@ -554,8 +576,24 @@ function show(){
   if (!picked){ return goMsg("اختار الأول عايز إيه من القايمة اللي فوق (غرفة نوم، مطبخ، ركنة…)، وبعدين اكتب المقاسات."); }
   const typed = {};
   (FIELDS[picked] || []).forEach(f => { const el = document.getElementById("f_" + f.k); typed[f.k] = el ? num(el.value) : 0; });
-  if (!Object.keys(typed).some(k => typed[k] > 0)){
-    return goMsg("اكتب مقاس واحد على الأقل بالسنتيمتر (مثلاً 400)، وبعدين دوس «اعرف المقاسات المناسبة».");
+  /* الخانات الظاهرة بس (بيتخطى خانات الحرف L و U المخفية) */
+  const shown = (FIELDS[picked] || []).filter(f => {
+    if (f.select) return false;
+    const el = document.getElementById("f_" + f.k);
+    const w = el && el.parentNode;
+    return !(w && w.classList && w.classList.contains("hidden"));
+  });
+  const empties = shown.filter(f => !typed[f.k] || typed[f.k] <= 0);
+  if (empties.length){
+    const two = shown.length > 1;
+    return goMsg(two ? "اكتب الطول والعرض الأول بالسنتيمتر (زي المثال اللي تحت الخانات)." : "اكتب المقاس الأول بالسنتيمتر (زي المثال اللي تحت الخانة).");
+  }
+  const vals = shown.map(f => typed[f.k]);
+  if (vals.some(x => x > 1000)){
+    return goMsg("المقاس ده كبير — اكتب المقاس بالسنتيمتر. أوضة ٤ متر = 400 (مش 4000).");
+  }
+  if (vals.some(x => x < 100)){
+    return goMsg("المقاس ده صغير — اكتب المقاس بالسنتيمتر، وأقل مقاس بنشتغل عليه 100 سم. لو المكان أصغر، كلمنا على واتساب ونشوفه معاك.", true);
   }
   const gm = document.getElementById("goMsg");
   if (gm) gm.classList.add("hidden");
