@@ -1,0 +1,8 @@
+/size/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/size/rules.json
+  Cache-Control: no-store
+
+/theme.json
+  Cache-Control: no-store

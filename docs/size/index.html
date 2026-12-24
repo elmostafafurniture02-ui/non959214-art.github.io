@@ -72,6 +72,8 @@ h1{font-size:21px;margin:0 0 6px;font-weight:700}
 .btn-wa{background:#1f8f4e;color:#fff;margin-top:4px}
 .btn-ghost{background:transparent;border:1px solid var(--goldline);color:var(--gold);margin-top:9px;font-weight:600;font-size:14px}
 .hint{font-size:11.5px;color:var(--ink2);margin:10px 0 0;text-align:center}
+.go-msg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--goldsoft,rgba(212,184,127,.10));border:1px solid var(--goldline,rgba(212,184,127,.28));color:var(--ink);font-size:13px;line-height:1.7;text-align:center}
+.go-msg a{color:var(--gold);font-weight:700;text-decoration:none}
 .hidden{display:none!important}
 .res-h{font-size:16px;font-weight:700;margin:0 0 10px;color:var(--ink)}
 .res-sub{font-size:12.5px;color:var(--gold);margin:-4px 0 12px;font-weight:600}
@@ -181,7 +183,10 @@ const TYPES = [
 let picked = null;
 
 /* ====== الحساب ====== */
-function num(v){ const n = parseInt(String(v).replace(/[^\d]/g,""),10); return isNaN(n)?0:n; }
+function num(v){ const s = String(v==null?"":v)
+  .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0)-0x0660))
+  .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0)-0x06F0));
+  const n = parseInt(s.replace(/[^\d]/g,""),10); return isNaN(n)?0:n; }
 function fmt(n){ return String(Math.round(n)); }
 function units(n){ if(n===1) return "وحدة واحدة"; if(n===2) return "وحدتين"; if(n<=10) return n + " وحدات"; return n + " وحدة"; }
 function doors(n){ if(n===1) return "ضلفة واحدة"; if(n===2) return "ضلفتين"; if(n<=10) return n + " ضلف"; return n + " ضلفة"; }
@@ -525,40 +530,77 @@ function dimsText(v){
   return parts.join("، ");
 }
 
+function goMsg(text, wa){
+  let el = document.getElementById("goMsg");
+  if (!el){
+    el = document.createElement("p"); el.id = "goMsg"; el.className = "go-msg";
+    const go = document.getElementById("go");
+    go.parentNode.insertBefore(el, go.nextSibling);
+  }
+  el.textContent = text;
+  if (wa){
+    const a = document.createElement("a");
+    a.href = "https://wa.me/" + R.whatsapp;
+    a.textContent = " كلمنا على واتساب";
+    el.appendChild(a);
+  }
+  el.classList.remove("hidden");
+  try { el.scrollIntoView({ behavior:"smooth", block:"center" }); }
+  catch(e){ try { location.hash = "#goMsg"; } catch(_){} }
+}
+
 function show(){
-  const out = compute();
+  /* أي حالة مش مكتملة لازم تطلع رسالة ظاهرة، مفيش سكوت */
+  if (!picked){ return goMsg("اختار الأول عايز إيه من القايمة اللي فوق (غرفة نوم، مطبخ، ركنة…)، وبعدين اكتب المقاسات."); }
+  const typed = {};
+  (FIELDS[picked] || []).forEach(f => { const el = document.getElementById("f_" + f.k); typed[f.k] = el ? num(el.value) : 0; });
+  if (!Object.keys(typed).some(k => typed[k] > 0)){
+    return goMsg("اكتب مقاس واحد على الأقل بالسنتيمتر (مثلاً 400)، وبعدين دوس «اعرف المقاسات المناسبة».");
+  }
+  const gm = document.getElementById("goMsg");
+  if (gm) gm.classList.add("hidden");
+  let out;
+  try { out = compute(); }
+  catch (err) { return goMsg("حصل خطأ في الحساب. جرّب تاني، ولو حصل تاني", true); }
+
   const label = typeLabel(picked);
-  document.getElementById("rTitle").textContent = "المقاسات المناسبة لـ" + label;
-  document.getElementById("rDims").textContent = "المقاسات اللي كتبتها: " + (dimsText(out.v) || "—");
+  try {
+    document.getElementById("rTitle").textContent = "المقاسات المناسبة لـ" + label;
+    document.getElementById("rDims").textContent = "المقاسات اللي كتبتها: " + (dimsText(out.v) || "—");
 
-  const pw = document.getElementById("rPieces");
-  pw.innerHTML = "";
-  out.pieces.forEach(p => {
-    const d = document.createElement("div"); d.className = "piece";
-    d.innerHTML = '<span class="nm">' + p.n + '</span><span class="dt"><b>' + p.s + '</b><span>' + (p.w || "") + '</span></span>';
-    pw.appendChild(d);
-  });
+    const pw = document.getElementById("rPieces");
+    pw.innerHTML = "";
+    out.pieces.forEach(p => {
+      const d = document.createElement("div"); d.className = "piece";
+      d.innerHTML = '<span class="nm">' + p.n + '</span><span class="dt"><b>' + p.s + '</b><span>' + (p.w || "") + '</span></span>';
+      pw.appendChild(d);
+    });
 
-  const cw = document.getElementById("rCalc");
-  cw.innerHTML = out.calc.length ? '<div class="calc">' + out.calc.map(t => "<p>" + t + "</p>").join("") + "</div>" : "";
+    const cw = document.getElementById("rCalc");
+    cw.innerHTML = out.calc.length ? '<div class="calc">' + out.calc.map(t => "<p>" + t + "</p>").join("") + "</div>" : "";
 
-  const ww = document.getElementById("rWarn");
-  ww.innerHTML = out.warn.length ? '<div class="warns">' + out.warn.map(t => "<p>" + t + "</p>").join("") + "</div>" : "";
+    const ww = document.getElementById("rWarn");
+    ww.innerHTML = out.warn.length ? '<div class="warns">' + out.warn.map(t => "<p>" + t + "</p>").join("") + "</div>" : "";
 
-  const msg = "السلام عليكم، عايز أعمل " + label + " على مقاس المكان.\n"
-    + "مقاسات الحوائط: " + (dimsText(out.v) || "—") + ".\n"
-    + "المقاسات المناسبة اللي طلعتلي من أداة المقاسات: " + out.pieces.map(p => p.n + " " + p.s).join(" / ") + ".\n"
-    + "ممكن نتكلم في التفاصيل والسعر؟";
-  document.getElementById("rWa").href = "https://wa.me/" + R.whatsapp + "?text=" + encodeURIComponent(msg);
+    /* النتيجة تظهر فورًا، قبل أي حاجة تانية ممكن تفشل */
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("rNote").textContent = "كل المقاسات بالسنتيمتر. لو الأرقام مش مظبوطة، صحّحها وأعد الحساب.";
+    try { document.getElementById("result").scrollIntoView({ behavior:"smooth", block:"start" }); }
+    catch(e){ try { location.hash = "#result"; } catch(_){} }
 
-  const cat = R.cats[picked];
-  const cl = document.getElementById("rCat");
-  if (cat){ cl.href = "/category/" + cat; cl.textContent = "شوف موديلات " + label; cl.classList.remove("hidden"); }
-  else { cl.classList.add("hidden"); }
+    const msg = "السلام عليكم، عايز أعمل " + label + " على مقاس المكان.\n"
+      + "مقاسات الحوائط: " + (dimsText(out.v) || "—") + ".\n"
+      + "المقاسات المناسبة اللي طلعتلي من أداة المقاسات: " + out.pieces.map(p => p.n + " " + p.s).join(" / ") + ".\n"
+      + "ممكن نتكلم في التفاصيل والسعر؟";
+    document.getElementById("rWa").href = "https://wa.me/" + R.whatsapp + "?text=" + encodeURIComponent(msg);
 
-  document.getElementById("rNote").textContent = "كل المقاسات بالسنتيمتر. لو الأرقام مش مظبوطة، صحّحها وأعد الحساب.";
-  document.getElementById("result").classList.remove("hidden");
-  document.getElementById("result").scrollIntoView({ behavior:"smooth", block:"start" });
+    const cat = (R.cats || {})[picked];
+    const cl = document.getElementById("rCat");
+    if (cat){ cl.href = "/category/" + cat; cl.textContent = "شوف موديلات " + label; cl.classList.remove("hidden"); }
+    else { cl.classList.add("hidden"); }
+  } catch (err) {
+    goMsg("النتيجة طلعت بس حصل خطأ في تفاصيل إضافية. جرّب تحديث الصفحة، ولو حصل تاني", true);
+  }
 }
 
 function pickType(id){
@@ -604,6 +646,7 @@ function applyTheme(t){
   st.setProperty("--goldline",rgbaOf(gold,0.28));
 }
 function boot(){
+ try {
   if (R.enabled === false){
     document.getElementById("h1").textContent = "أداة المقاسات متوقفة مؤقتاً";
     document.getElementById("intro").textContent = "كلّمنا على واتساب ونقولك المقاسات المناسبة.";
@@ -612,6 +655,10 @@ function boot(){
     return;
   }
   build();
+ } catch (err) {
+   const box = document.getElementById("types");
+   if (box) box.innerHTML = '<a class="btn btn-wa" href="https://wa.me/' + R.whatsapp + '">كلمنا على واتساب ونحسبها لك</a>';
+ }
 }
 
 Promise.all([
