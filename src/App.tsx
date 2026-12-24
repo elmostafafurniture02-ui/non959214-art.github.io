@@ -76,6 +76,22 @@ async function downloadWatermarked(src: string, code: string) {
     ctx.fillRect(0, H - barH, W, barH);
     ctx.restore();
 
+    // لوجو تاني شفاف في نص الصورة، عشان لو حد قص الشريط اللي تحت يفضل فيه علامة للمتجر.
+    // من غير أي كتابة معاه، وعرضه ٣٧٪ من عرض الصورة، وبشفافية ٤٠٪.
+    if (lg) {
+        let cw = Math.round(W * 0.375);
+        let ch = Math.round(cw * (lg.naturalHeight / lg.naturalWidth));
+        const maxH = Math.round(H * 0.55);
+        if (ch > maxH) {
+            ch = maxH;
+            cw = Math.round(ch * (lg.naturalWidth / lg.naturalHeight));
+        }
+        ctx.save();
+        ctx.globalAlpha = 0.4;
+        ctx.drawImage(lg, Math.round((W - cw) / 2), Math.round((H - ch) / 2), cw, ch);
+        ctx.restore();
+    }
+
     const mid = H - barH / 2;
     let x = W - Math.round(22 * s);
     if (lg) {
