@@ -57,6 +57,7 @@ h1{font-size:21px;margin:0 0 6px;font-weight:700}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
 .field small{display:block;font-size:11.5px;color:var(--ink2);margin-top:4px;line-height:1.5}
+.field .tip{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:var(--goldsoft);border:1px solid var(--goldline);color:var(--ink);font-size:12.5px;line-height:1.85}
 .field input,.field select{
   width:100%;background:var(--input);border:1px solid var(--line);border-radius:12px;
   color:var(--ink);font-family:inherit;font-size:17px;font-weight:600;padding:12px 12px;
@@ -183,6 +184,11 @@ const TYPES = [
 
 let picked = null;
 
+/* ====== عمق الوحدة ====== */
+const DEPTHS = [40,50,60,70,80,90];
+const DEPTH_TIP = "المطبخ العلوي مش أكتر من ٤٠ · المطبخ السفلي مش أقل من ٥٠ · الدولاب مش أقل من ٦٠ · الجزامة مش أكتر من ٥٠";
+function depthOf(v, fallback){ const d = num(v && v.DEPTH); return d > 0 ? d : fallback; }
+
 /* مثال ظاهر تحت الخانات من الأول عشان تعرف تكتب بالسنتيمتر */
 const EXAMPLES = {
   bed: "مثال: أوضة ٤ متر × ٣ متر = 400 × 300",
@@ -230,7 +236,8 @@ function bedroom(v, kids){
   const want = R.wardrobeWidth || 170;
   const availLong = L - bedL - head - 30;
   const availShort = W - 20;
-  const footClear = L - bedL - head - R.wardrobeDepth;
+  const dep = depthOf(v, R.wardrobeDepth);
+  const footClear = L - bedL - head - dep;
   let wW = 0, where = "";
   if (availLong >= want){
     wW = want; where = "على الحائط الطويل جانب السرير";
@@ -272,7 +279,8 @@ function bedroom(v, kids){
   if (dWall !== "none" && nWall !== "none" && dWall === nWall) calc.push("الباب والشباك على نفس الحيطة، فالدولاب الأفضل على الحيطة التانية.");
 
   if (wW){
-    pieces.push({ n:"الدولاب", s:"عرض " + wW + " × عمق " + R.wardrobeDepth + " سم (" + doors(Math.round(wW/60)) + ")", w:where });
+    pieces.push({ n:"الدولاب", s:"عرض " + wW + " × عمق " + dep + " سم (" + doors(Math.round(wW/60)) + ")", w:where });
+  if (wW > 0 && dep < 60) warn.push("الدولاب بعمق " + dep + " سم — أقل من ٦٠ سم، فمش هيبقى فيه مكان كافي للشماعة والهدوم. الدولاب المفروض ٦٠ سم على الأقل.");
     if (where.indexOf("الطويل") > -1 && availLong - wW >= R.dresser) pieces.push({ n:"التسريحة", s:"عرض " + R.dresser + " × عمق 45 سم", w:"جانب الدولاب على نفس الحائط" });
   }
 
@@ -400,6 +408,8 @@ function dining(v){
 
 function kitchen(v){
   const shape = v.SHAPE || "line";
+  const base = depthOf(v, R.kitchenBase);
+  const upper = base <= 40 ? base : R.kitchenWall;
   const w1 = num(v.WALL1), w2 = num(v.WALL2), w3 = num(v.WALL3), W = num(v.W);
   const pieces = [], calc = [], warn = [];
   const run = w1 + (shape !== "line" ? w2 : 0) + (shape === "u" ? w3 : 0);
@@ -407,9 +417,11 @@ function kitchen(v){
   const net = run - corners*10;
   const wl = [w1, shape!=="line"?w2:0, shape==="u"?w3:0].filter(Boolean).map(fmt);
   calc.push((wl.length > 1 ? "طول الوحدات = " + wl.join(" + ") + " = " + fmt(run) : "طول الحائط " + fmt(run)) + " سم، وبعد خصم الأركان (" + (corners*10) + " سم) = " + fmt(net) + " سم");
-  const unitsN = Math.max(0, Math.floor(net / R.kitchenBase));
-  pieces.push({ n:"الوحدات السفلية", s:units(unitsN) + " × " + R.kitchenBase + " سم", w:"عمق " + R.kitchenBase + " سم، وارتفاع سطح العمل 90 سم" });
-  pieces.push({ n:"الوحدات العلوية", s:"بعمق " + R.kitchenWall + " سم", w:"فوق سطح العمل" });
+  const unitsN = Math.max(0, Math.floor(net / base));
+  pieces.push({ n:"الوحدات السفلية", s:units(unitsN) + " × " + base + " سم", w:"عمق " + base + " سم، وارتفاع سطح العمل 90 سم" });
+  pieces.push({ n:"الوحدات العلوية", s:"بعمق " + upper + " سم", w:"فوق سطح العمل (مش أكتر من ٤٠ سم)" });
+  if (base < 50) warn.push("المطبخ السفلي مش أقل من ٥٠ سم — انت اخترت " + base + " سم. الحوض والبوتاجاز والأدراج محتاجين ٥٠ سم على الأقل.");
+  if (base > 40) calc.push("الوحدات العلوية بتتعمل " + upper + " سم — مش أكتر من ٤٠ سم عشان متبقاش قدام الوش، والعمق اللي اخترته للوحدات السفلية.");
 
   const zones = [ {n:"تلاجة", w:70}, {n:"حوض", w:60}, {n:"بوتاجاز", w:60}, {n:"مساحة تحضير", w:60} ];
   let left = net, plan = [];
@@ -421,11 +433,11 @@ function kitchen(v){
     warn.push("أقل طول مطبخ كامل " + R.kitchenMinRun + " سم (تلاجة 70 + حوض 60 + بوتاجاز 60 + تحضير 60). عندك " + fmt(net) + " سم، فهنشيل اللي ميدخلش أو نعمل مطبخ أصغر — قولنا على واتساب.");
   }
   const needAisle = shape === "u" ? 120 : R.kitchenAisle;
-  const needWidth = shape === "u" ? R.kitchenBase + needAisle + R.kitchenBase : R.kitchenBase + needAisle;
+  const needWidth = shape === "u" ? base + needAisle + base : base + needAisle;
   if (W >= needWidth){
-    calc.push("عرض المطبخ " + fmt(W) + " سم − الوحدات = " + fmt(W - (shape === "u" ? 2*R.kitchenBase : R.kitchenBase)) + " سم للممر (المطلوب " + needAisle + " سم)");
+    calc.push("عرض المطبخ " + fmt(W) + " سم − الوحدات = " + fmt(W - (shape === "u" ? 2*base : base)) + " سم للممر (المطلوب " + needAisle + " سم)");
   } else if (W > 0){
-    warn.push("عرض المطبخ " + fmt(W) + " سم؛ الممر محتاج " + needWidth + " سم في الشكل ده (وحدات " + R.kitchenBase + (shape==="u" ? " على الناحيتين" : "") + " + ممر " + needAisle + ").");
+    warn.push("عرض المطبخ " + fmt(W) + " سم؛ الممر محتاج " + needWidth + " سم في الشكل ده (وحدات " + base + (shape==="u" ? " على الناحيتين" : "") + " + ممر " + needAisle + ").");
   }
   calc.push("سيب مسافة بين الحوض والبوتاجاز والتلاجة بين 120 و270 سم، عشان الحركة تبقى سهلة");
   return { pieces, calc, warn };
@@ -433,13 +445,14 @@ function kitchen(v){
 
 function office(v){
   const L = num(v.L), W = num(v.W);
+  const deskDepth = depthOf(v, R.deskDepth);
   const pieces = [], calc = [], warn = [];
   const deskW = L >= 170 ? R.deskBig : R.deskSmall;
-  pieces.push({ n:"المكتب", s:deskW + " × " + R.deskDepth + " سم", w:"على الحائط الطويل" });
+  pieces.push({ n:"المكتب", s:deskW + " × " + deskDepth + " سم", w:"على الحائط الطويل" });
   calc.push("الحائط الطويل " + fmt(L) + " − المكتب " + deskW + " = " + fmt(L-deskW) + " سم");
-  const need = R.deskDepth + R.aisle;
+  const need = deskDepth + R.aisle;
   if (W >= need){
-    calc.push("عرض الأوضة " + fmt(W) + " − المكتب " + R.deskDepth + " = " + fmt(W-R.deskDepth) + " سم للكرسي والممر (المطلوب " + R.aisle + " سم)");
+    calc.push("عرض الأوضة " + fmt(W) + " − المكتب " + deskDepth + " = " + fmt(W-deskDepth) + " سم للكرسي والممر (المطلوب " + R.aisle + " سم)");
   } else if (W > 0){
     warn.push("عرض الأوضة " + fmt(W) + " سم؛ المكتب والكرسي محتاجين " + need + " سم على الأقل.");
   }
@@ -452,7 +465,9 @@ function storage(v){
   const pieces = [], calc = [], warn = [];
   const width = Math.max(0, wall - 10);
   const doorsN = Math.max(1, Math.round(width / 60));
-  pieces.push({ n:"الدولاب", s:"عرض " + width + " × عمق " + R.wardrobeDepth + " سم", w:doors(doorsN) + "، وارتفاعه 240 سم أو لحد السقف" });
+  const dep = depthOf(v, R.wardrobeDepth);
+  pieces.push({ n:"الدولاب", s:"عرض " + width + " × عمق " + dep + " سم", w:doors(doorsN) + "، وارتفاعه 240 سم أو لحد السقف" });
+  if (dep < 60) warn.push("الدولاب بعمق " + dep + " سم — أقل من ٦٠ سم، فمش هيبقى فيه مكان كافي للشماعة والهدوم. الدولاب المفروض ٦٠ سم على الأقل.");
   calc.push("طول الحائط " + fmt(wall) + " − 10 سم فراغ = " + fmt(width) + " سم، وكل ضلفة 60 سم");
   if (W < R.wardrobeFront){
     warn.push("قدام الدولاب " + fmt(W) + " سم؛ محتاج " + R.wardrobeFront + " سم على الأقل عشان تفتح وتقف.");
@@ -478,7 +493,8 @@ const FIELDS = {
          {k:"W", label:"عرض الأوضة (سم)", hint:"الحائط التاني"},
              {k:"WW", label:"مكان الدولاب", select:[["auto","اختار لوحدك (الأفضل)"],["long","الحائط الطويل"],["short","الحائط القصير"],["door","الحيطة اللي فيها الباب"],["window","الحيطة اللي فيها الشباك"]]},
              {k:"DOOR", label:"مكان الباب", select:[["none","مش متأكد / مفيش"],["long","الحائط الطويل"],["short","الحائط القصير"]]},
-             {k:"WIN", label:"مكان الشباك", select:[["none","مش متأكد / مفيش"],["long","الحائط الطويل"],["short","الحائط القصير"]]} ],
+             {k:"WIN", label:"مكان الشباك", select:[["none","مش متأكد / مفيش"],["long","الحائط الطويل"],["short","الحائط القصير"]]},
+             {k:"DEPTH", label:"عمق الدولاب (سم)", note:DEPTH_TIP, def:"60", select:DEPTHS.map(d => [String(d), d + " سم"])} ],
   kids: [ {k:"L", label:"طول الأوضة (سم)", hint:"الحائط اللي هتحط عليه السرير"},
           {k:"W", label:"عرض الأوضة (سم)", hint:"الحائط التاني"},
              {k:"WW", label:"مكان الدولاب", select:[["auto","اختار لوحدك (الأفضل)"],["long","الحائط الطويل"],["short","الحائط القصير"],["door","الحيطة اللي فيها الباب"],["window","الحيطة اللي فيها الشباك"]]},
@@ -493,10 +509,13 @@ const FIELDS = {
              {k:"WALL1", label:"طول الحائط الأول (سم)", hint:"الحائط اللي فيه الحوض والبوتاجاز"},
              {k:"WALL2", label:"طول الحائط التاني (سم)", hint:"للحرف L و U بس", only:["l","u"]},
              {k:"WALL3", label:"طول الحائط التالت (سم)", hint:"للحرف U بس", only:["u"]},
-             {k:"W", label:"عرض المطبخ (سم)", hint:"المسافة بين الوحدات والحائط اللي قدامها"} ],
-  office: [ {k:"L", label:"طول الأوضة (سم)", hint:""}, {k:"W", label:"عرض الأوضة (سم)", hint:""} ],
+             {k:"W", label:"عرض المطبخ (سم)", hint:"المسافة بين الوحدات والحائط اللي قدامها"},
+             {k:"DEPTH", label:"عمق الوحدات السفلية (سم)", note:DEPTH_TIP, def:"60", select:DEPTHS.map(d => [String(d), d + " سم"])} ],
+  office: [ {k:"L", label:"طول الأوضة (سم)", hint:""}, {k:"W", label:"عرض الأوضة (سم)", hint:""},
+            {k:"DEPTH", label:"عمق المكتب (سم)", note:"عمق المكتب ٦٠–٧٠ سم هو المريح للكرسي والشاشة", def:"70", select:DEPTHS.map(d => [String(d), d + " سم"])} ],
   storage: [ {k:"WALL", label:"طول الحائط (سم)", hint:"الحائط اللي هتحط عليه الدولاب"},
-             {k:"W", label:"المسافة قدام الدولاب (سم)", hint:""} ],
+             {k:"W", label:"المسافة قدام الدولاب (سم)", hint:""},
+             {k:"DEPTH", label:"عمق الدولاب (سم)", note:DEPTH_TIP, def:"60", select:DEPTHS.map(d => [String(d), d + " سم"])} ],
   other: [ {k:"L", label:"طول المكان (سم)", hint:""}, {k:"W", label:"عرض المكان (سم)", hint:""} ]
 };
 
@@ -520,6 +539,8 @@ function renderFields(){
       input.placeholder = "مثال: 400";
     }
     input.id = id;
+    if (f.note){ const tp = document.createElement("p"); tp.className = "tip"; tp.textContent = f.note; wrap.appendChild(tp); }
+    if (f.select && f.def){ input.value = f.def; }
     const lb = document.createElement("label"); lb.setAttribute("for", id); lb.textContent = f.label;
     wrap.appendChild(lb); wrap.appendChild(input);
     if (f.hint){ const s = document.createElement("small"); s.textContent = f.hint; wrap.appendChild(s); }
@@ -573,6 +594,7 @@ function dimsText(v){
   if (v.WALL1) parts.push("الحائط الأول " + fmt(num(v.WALL1)) + " سم");
   if (v.WALL2 && (v.SHAPE === "l" || v.SHAPE === "u")) parts.push("الحائط التاني " + fmt(num(v.WALL2)) + " سم");
   if (v.WALL3 && v.SHAPE === "u") parts.push("الحائط التالت " + fmt(num(v.WALL3)) + " سم");
+  if (v.DEPTH) parts.push("عمق الوحدة " + fmt(num(v.DEPTH)) + " سم");
   return parts.join("، ");
 }
 
