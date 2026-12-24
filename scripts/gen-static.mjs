@@ -104,6 +104,9 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
         `${ORIGIN}/categories/`,
         `${ORIGIN}/about/`,
         `${ORIGIN}/contact/`,
+        // صفحات ثابتة على جنب الموقع (مش جوه تطبيق React): أداة المقاسات والبحث بالكود
+        `${ORIGIN}/size/`,
+        `${ORIGIN}/lookup/`,
         ...cats.map((id) => `${ORIGIN}/category/${id}/`),
         ...products.map((p) => `${ORIGIN}/product/${p.id}/`),
     ];

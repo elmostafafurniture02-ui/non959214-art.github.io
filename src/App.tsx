@@ -1093,6 +1093,8 @@ function SiteFooter() {
                 <div>
                     <h2 className="store-foot-h">تسوّق</h2>
                     <Link className="store-foot-link" to="/categories">جميع الفئات</Link>
+                    {/* /size/ صفحة ثابتة جانب الموقع، فلازم رابط عادي مش Link بتاع الراوتر */}
+                    <a className="store-foot-link" href="/size/">مقاسات الغرف</a>
                     </div>
                 <div>
                     <h2 className="store-foot-h">تواصل معنا</h2>
