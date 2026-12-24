@@ -19,7 +19,12 @@ function loadImgEl(src: string): Promise<HTMLImageElement> {
     });
 }
 
-// الصورة بتنزل بكادرها الكامل زي ما هي، والعلامة بتترسم صغيرة في ركن واحد (تحت يمين) بشفافية خفيفة.
+// الشريط زي شريط الفيديو بالظبط: أسود شفاف بعرض الصورة، وفيه اللوجو + رقم الواتس + كود الموديل.
+// نفس نسب شريط الفيديو (720×104 للكليب 720 عرض) عشان الصورة والفيديو يطلعوا بشكل واحد.
+const WA_PHONE = '01099146879';
+const WM_BAR_W = 720;
+const WM_BAR_H = 104;
+
 async function downloadWatermarked(src: string, code: string) {
     const img = await loadImgEl(src);
     const canvas = document.createElement('canvas');
@@ -28,70 +33,67 @@ async function downloadWatermarked(src: string, code: string) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.drawImage(img, 0, 0);
-    const base = Math.min(canvas.width, canvas.height);
-    const pad = Math.max(10, Math.round(base * 0.035));
-    // اللوجو والكود أكبر وأوضح من الأول، وفي الركن لوحده عشان ما يغطّوش المنتج.
-    const logoH = Math.max(28, Math.round(base * 0.145));
-    const fs = Math.max(18, Math.round(base * 0.058));
-    let textRight = canvas.width - pad;
-    let lw = 0;
+    const W = canvas.width;
+    const H = canvas.height;
+
     let lg: HTMLImageElement | null = null;
     try {
         lg = await loadImgEl(logo);
-        lw = Math.max(1, Math.round(lg.naturalWidth * (logoH / lg.naturalHeight)));
     } catch {
         lg = null;
     }
-    const gap = Math.round(base * 0.03);
-    const textW = (() => {
-        ctx.save();
-        ctx.font = `800 ${fs}px system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif`;
-        const w = ctx.measureText(code).width;
-        ctx.restore();
-        return w;
-    })();
-    // شريط خفيف ورا العلامة بس (مش على الصورة كلها) عشان اللوجو والكود يبانوا على أي خلفية.
-    const blockW = (lg ? lw + gap : 0) + textW;
-    const blockH = Math.max(logoH, fs);
-    const scrimX = Math.max(0, textRight - blockW - Math.round(pad * 0.45));
-    const scrimY = canvas.height - blockH - pad - Math.round(pad * 0.45);
-    const scrimW = Math.min(canvas.width - scrimX, blockW + Math.round(pad * 0.9));
-    const scrimH = Math.min(canvas.height - scrimY, blockH + Math.round(pad * 0.9));
-    const r = Math.round(Math.min(scrimW, scrimH) * 0.18);
+    const fontOf = (px: number, s: number) =>
+        `700 ${Math.max(9, Math.round(px * s))}px "DejaVu Sans", Verdana, Arial, sans-serif`;
+
+    // ارتفاع الشريط: بنسبة عرض الصورة زي الفيديو، ومش أكبر من 12% من ارتفاع الصورة.
+    let barH = Math.round(Math.min(W * (WM_BAR_H / WM_BAR_W), H * 0.12));
+    barH = Math.max(barH, Math.min(Math.round(H * 0.06), 120));
+
+    const measure = (s: number) => {
+        const logoH = Math.round(66 * s);
+        const lw = lg ? Math.round(lg.naturalWidth * (logoH / lg.naturalHeight)) : 0;
+        ctx.font = fontOf(34, s);
+        const pw = ctx.measureText(WA_PHONE).width;
+        ctx.font = fontOf(30, s);
+        const cw = ctx.measureText(code).width;
+        const need = (lg ? lw + 26 * s : 0) + pw + 28 * s + cw + 44 * s;
+        return { logoH, lw, need };
+    };
+
+    // لو الصورة ضيقة والكتابة مش هتلاقي مكان، بنصغّر الشريط لحد ما تدخل.
+    let s = barH / WM_BAR_H;
+    for (let i = 0; i < 4; i++) {
+        const m = measure(s);
+        if (m.need <= W * 0.94) break;
+        s = s * ((W * 0.94) / m.need);
+        barH = Math.round(WM_BAR_H * s);
+    }
+    const { logoH, lw } = measure(s);
+
+    // الشريط نفسه
     ctx.save();
-    ctx.globalAlpha = 0.3;
-    ctx.fillStyle = '#000000';
-    ctx.beginPath();
-    ctx.moveTo(scrimX + r, scrimY);
-    ctx.lineTo(scrimX + scrimW - r, scrimY);
-    ctx.quadraticCurveTo(scrimX + scrimW, scrimY, scrimX + scrimW, scrimY + r);
-    ctx.lineTo(scrimX + scrimW, scrimY + scrimH - r);
-    ctx.quadraticCurveTo(scrimX + scrimW, scrimY + scrimH, scrimX + scrimW - r, scrimY + scrimH);
-    ctx.lineTo(scrimX + r, scrimY + scrimH);
-    ctx.quadraticCurveTo(scrimX, scrimY + scrimH, scrimX, scrimY + scrimH - r);
-    ctx.lineTo(scrimX, scrimY + r);
-    ctx.quadraticCurveTo(scrimX, scrimY, scrimX + r, scrimY);
-    ctx.closePath();
-    ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.43)';
+    ctx.fillRect(0, H - barH, W, barH);
     ctx.restore();
+
+    const mid = H - barH / 2;
+    let x = W - Math.round(22 * s);
     if (lg) {
-        ctx.save();
-        ctx.globalAlpha = 0.96;
-        ctx.drawImage(lg, textRight - lw, canvas.height - pad - logoH, lw, logoH);
-        ctx.restore();
-        textRight -= lw + gap;
+        ctx.drawImage(lg, Math.round(x - lw), Math.round(mid - logoH / 2), lw, logoH);
+        x -= lw + Math.round(26 * s);
     }
     ctx.save();
-    ctx.globalAlpha = 1;
-    ctx.font = `800 ${fs}px system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif`;
     ctx.textAlign = 'right';
-    ctx.textBaseline = 'alphabetic';
+    ctx.textBaseline = 'middle';
+    ctx.font = fontOf(34, s);
     ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = 'rgba(0,0,0,0.8)';
-    ctx.shadowBlur = Math.round(fs * 0.5);
-    const baseline = canvas.height - pad - Math.max(0, Math.round((logoH - fs) / 2));
-    ctx.fillText(code, textRight, baseline);
+    ctx.fillText(WA_PHONE, x, mid);
+    x -= ctx.measureText(WA_PHONE).width + Math.round(28 * s);
+    ctx.font = fontOf(30, s);
+    ctx.fillStyle = '#d4b87f';
+    ctx.fillText(code, x, mid);
     ctx.restore();
+
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
     if (!blob) return;
     const url = URL.createObjectURL(blob);
