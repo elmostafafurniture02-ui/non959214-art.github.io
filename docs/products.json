@@ -30403,6 +30403,128 @@
    "priceLabel": "",
    "priceShort": "",
    "priceNote": ""
+  },
+  {
+   "name": "دولاب رمادي بمرآة وأرفف مفتوحة وجلسة MOS1894",
+   "id": "mos-1894",
+   "categoryId": "727",
+   "image": "/photos/storage/mos-1894.jpg",
+   "photos": [
+    "/photos/storage/mos-1894.jpg"
+   ],
+   "short": "دولاب رمادي بباب مرآة وأرفف مفتوحة وجلسة عند الشباك، وجوانبه أدراج ورفوف داخلية.",
+   "pdpShort": "دولاب رمادي بباب مرآة وأرفف مفتوحة وجلسة عند الشباك.",
+   "long": "دولاب رمادي بباب مرآة وأرفف مفتوحة وجلسة عند الشباك، وجوانبه أدراج ورفوف داخلية. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "رمادي",
+    "بني"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1894.mp4",
+   "preview": "/photos/clips/mos-1894.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "وحدة أدراج كريمي بإضاءة ومخرج كهربا MOS1895",
+   "id": "mos-1895",
+   "categoryId": "727",
+   "image": "/photos/storage/mos-1895.jpg",
+   "photos": [
+    "/photos/storage/mos-1895.jpg"
+   ],
+   "short": "وحدة أدراج كريمي بثلاث درج ومقابض سودا وذهبي، بإضاءة تحت الدرج ومخرج كهربا بيطلع من فوق.",
+   "pdpShort": "وحدة أدراج كريمي بثلاث درج، بإضاءة تحت الدرج ومخرج كهربا من فوق.",
+   "long": "وحدة أدراج كريمي بثلاث درج ومقابض سودا وذهبي، بإضاءة تحت الدرج ومخرج كهربا بيطلع من فوق. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "كريمي"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1895.mp4",
+   "preview": "/photos/clips/mos-1895.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "وحدة حمام خشب بدرجين وحوض MOS1896",
+   "id": "mos-1896",
+   "categoryId": "727",
+   "image": "/photos/storage/mos-1896.jpg",
+   "photos": [
+    "/photos/storage/mos-1896.jpg"
+   ],
+   "short": "وحدة حمام بلون خشب بدرجين وحوض أبيض، ومعاها نيش علوي بإضاءة وأرفف.",
+   "pdpShort": "وحدة حمام بلون خشب بدرجين وحوض أبيض، بنيش علوي بإضاءة.",
+   "long": "وحدة حمام بلون خشب بدرجين وحوض أبيض، ومعاها نيش علوي بإضاءة وأرفف. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "بني"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1896.mp4",
+   "preview": "/photos/clips/mos-1896.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "مطبخ أسود مطفي بجزيرة MOS1897",
+   "id": "mos-1897",
+   "categoryId": "720",
+   "image": "/photos/kitchen/mos-1897.jpg",
+   "photos": [
+    "/photos/kitchen/mos-1897.jpg"
+   ],
+   "short": "مطبخ بلون أسود مطفي بواجهات ناعمة وجزيرة في النص، مع وحدات علوية وأدراج سفلية.",
+   "pdpShort": "مطبخ أسود مطفي بواجهات ناعمة وجزيرة في النص.",
+   "long": "مطبخ بلون أسود مطفي بواجهات ناعمة وجزيرة في النص، مع وحدات علوية وأدراج سفلية. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "أسود"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1897.mp4",
+   "preview": "/photos/clips/mos-1897.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "مطبخ خشب وأبيض بوحدات زجاج MOS1898",
+   "id": "mos-1898",
+   "categoryId": "720",
+   "image": "/photos/kitchen/mos-1898.jpg",
+   "photos": [
+    "/photos/kitchen/mos-1898.jpg"
+   ],
+   "short": "مطبخ بلون خشب ووحدات بيضاء، مع خزائن زجاج بإضاءة ونيش علوي وأدراج سفلية.",
+   "pdpShort": "مطبخ بلون خشب ووحدات بيضاء، بخزائن زجاج بإضاءة.",
+   "long": "مطبخ بلون خشب ووحدات بيضاء، مع خزائن زجاج بإضاءة ونيش علوي وأدراج سفلية. متاح تنفيذ اللون حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "بني",
+    "أبيض"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1898.mp4",
+   "preview": "/photos/clips/mos-1898.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
   }
  ]
 }
