@@ -580,6 +580,7 @@ function typeLabel(id){ const t = TYPES.find(x => x.id === id); return t ? t.lab
 function renderFields(){
   const box = document.getElementById("fields");
   box.innerHTML = "";
+  if (HASWALLS[picked]) box.appendChild(wallFig());
   (FIELDS[picked] || []).forEach(f => {
     const wrap = document.createElement("div");
     wrap.className = "field";
@@ -606,7 +607,6 @@ function renderFields(){
     }
     box.appendChild(wrap);
   });
-  if (HASWALLS[picked]) box.appendChild(wallFig());
   const ex = document.createElement("p");
   ex.className = "ex-hint";
   ex.id = "exHint";
