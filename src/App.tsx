@@ -19,6 +19,24 @@ function loadImgEl(src: string): Promise<HTMLImageElement> {
     });
 }
 
+// نسخة التحميل من الفيديو: فيها لوجو المتجر الشفاف في النص (٤٥٪).
+// الفيديو اللي بيتفرج عليه في المتجر بيفضل نضيف، واللوجو بيبان في الملف اللي بينزل بس.
+let clipDlManifest: Promise<Set<string>> | null = null;
+function loadClipDl(): Promise<Set<string>> {
+    if (!clipDlManifest) {
+        clipDlManifest = fetch('/photos/clips/dl/manifest.json')
+            .then((r) => (r.ok ? r.json() : { clips: [] }))
+            .then((j: any) => new Set<string>(Array.isArray(j && j.clips) ? j.clips : []))
+            .catch(() => new Set<string>());
+    }
+    return clipDlManifest;
+}
+function clipDownloadHref(clip: string, withLogo: Set<string>): string {
+    const i = clip.lastIndexOf('/');
+    const file = clip.slice(i + 1);
+    return withLogo.has(file) ? `${clip.slice(0, i)}/dl/${file}` : clip;
+}
+
 // الشريط زي شريط الفيديو بالظبط: أسود شفاف بعرض الصورة، وفيه اللوجو + رقم الواتس + كود الموديل.
 // نفس نسب شريط الفيديو (720×104 للكليب 720 عرض) عشان الصورة والفيديو يطلعوا بشكل واحد.
 const WA_PHONE = '01099146879';
@@ -2071,9 +2089,10 @@ function ProductPage({ product }: { product: Product }) {
                     <button
                         type="button"
                         className="pdp-video-dl"
-                        onClick={() => {
+                        onClick={async () => {
+                            const withLogo = await loadClipDl();
                             const a = document.createElement('a');
-                            a.href = product.clip as string;
+                            a.href = clipDownloadHref(product.clip as string, withLogo);
                             a.download = `${pdpCode}.mp4`;
                             document.body.appendChild(a);
                             a.click();
