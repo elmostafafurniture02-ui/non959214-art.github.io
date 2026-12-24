@@ -30648,6 +30648,55 @@
    "priceLabel": "",
    "priceShort": "",
    "priceNote": ""
+  },
+  {
+   "name": "سفرة بيضاوية رخام بكراسي بيج MOS1904",
+   "id": "mos-1904",
+   "categoryId": "721",
+   "image": "/photos/dining/mos-1904.jpg",
+   "photos": [
+    "/photos/dining/mos-1904.jpg"
+   ],
+   "short": "سفرة بيضاوية بسطح رخام أبيض وقاعدة خشب، ومعاها ٦ كراسي بيج، ونجفة كريستال فوقها.",
+   "pdpShort": "سفرة بيضاوية رخام أبيض ب٦ كراسي بيج.",
+   "long": "سفرة بيضاوية بسطح رخام أبيض وقاعدة خشب، ومعاها ٦ كراسي بيج، ونجفة كريستال فوقها. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "أبيض",
+    "بيج"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1904.mp4",
+   "preview": "/photos/clips/mos-1904.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
+  },
+  {
+   "name": "ركنة بيج بترابيزة نحاس MOS1905",
+   "id": "mos-1905",
+   "categoryId": "724",
+   "image": "/photos/corner/mos-1905.jpg",
+   "photos": [
+    "/photos/corner/mos-1905.jpg"
+   ],
+   "short": "ركنة بيج مريحة بأرجل نحاس، وترابيزة وسط دائرية نحاس، وسجاد بيج، وإضاءة سبوتات.",
+   "pdpShort": "ركنة بيج بأرجل نحاس وترابيزة وسط نحاس.",
+   "long": "ركنة بيج مريحة بأرجل نحاس، وترابيزة وسط دائرية نحاس، وسجاد بيج، وإضاءة سبوتات. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+   "colors": [
+    "بيج"
+   ],
+   "specs": [],
+   "clip": "/photos/clips/mos-1905.mp4",
+   "preview": "/photos/clips/mos-1905.mp4",
+   "videoItem": true,
+   "fit": "cover",
+   "badge": "فيديو",
+   "priceLabel": "",
+   "priceShort": "",
+   "priceNote": ""
   }
  ]
 }
