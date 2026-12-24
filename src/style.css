@@ -402,7 +402,7 @@ body { background: #0d0d0f; }
 /* ---------- tab bar ---------- */
 .store-tabbar {
     position: sticky; bottom: 0; z-index: 25;
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(5, 1fr);
     background: #0b0b0d; border-top: 1px solid var(--line);
     padding: 6px 4px 8px; margin-top: 12px;
 }

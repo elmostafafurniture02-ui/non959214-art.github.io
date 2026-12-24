@@ -1,0 +1,51 @@
+{
+  "enabled": true,
+  "whatsapp": "201099146879",
+  "intro": "اكتب مقاسات الحوائط اللي عندك بالسنتيمتر، واختار عايز إيه، ونقولك المقاسات المناسبة. المصنع ينفّذ على مقاسك.",
+  "factoryLine": "المصنع ينفّذ على مقاسك: المقاسات اللي فوق اقتراح، والمدير يأكدها معاك على واتساب.",
+  "aisle": 90,
+  "sideAisle": 60,
+  "tightAisle": 60,
+  "wardrobeDepth": 60,
+  "wardrobeFront": 60,
+  "wardrobeMaxWidth": 240,
+  "bedLength": 200,
+  "bedHead": 10,
+  "bedWidths": [
+    120,
+    160,
+    180,
+    200
+  ],
+  "kidsBedWidths": [
+    90,
+    100,
+    120
+  ],
+  "nightstand": 45,
+  "dresser": 100,
+  "kitchenBase": 60,
+  "kitchenWall": 35,
+  "kitchenAisle": 100,
+  "kitchenMinRun": 250,
+  "diningPull": 75,
+  "sofaThree": 230,
+  "sofaTwo": 180,
+  "sofaChair": 85,
+  "sofaDepth": 100,
+  "deskBig": 140,
+  "deskSmall": 120,
+  "deskDepth": 70,
+  "cats": {
+    "bed": "722",
+    "kids": "723",
+    "corner": "724",
+    "salon": "725",
+    "dining": "721",
+    "kitchen": "720",
+    "office": "728",
+    "storage": "727",
+    "other": ""
+  },
+  "wardrobeWidth": 170
+}

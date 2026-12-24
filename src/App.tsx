@@ -430,6 +430,7 @@ const IconHome = ({ size }: { size?: number }) => svg(<><path d="M3.5 10.5 12 3.
 const IconGrid = ({ size }: { size?: number }) => svg(<><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" /></>, size);
 const IconCart = ({ size }: { size?: number }) => svg(<><path d="M3 4h2.2l2.3 10.4a1.8 1.8 0 0 0 1.8 1.4h7.6a1.8 1.8 0 0 0 1.8-1.4L20.5 8H6.2" /><circle cx="9.5" cy="19.5" r="1.3" /><circle cx="17" cy="19.5" r="1.3" /></>, size);
 const IconSearch = ({ size }: { size?: number }) => svg(<><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></>, size);
+const IconRuler = ({ size }: { size?: number }) => svg(<><rect x="2.5" y="8" width="19" height="8" rx="1.6" /><path d="M7 8v3.2M11 8v4.4M15 8v3.2M19 8v4.4" /></>, size);
 const IconHeart = ({ size }: { size?: number }) => svg(<path d="M12 20.2s-7.2-4.6-7.2-9.6A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.2 3.2c0 5-7.2 9.6-7.2 9.6z" />, size);
 const IconMenu = ({ size }: { size?: number }) => svg(<><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></>, size);
 const IconClose = ({ size }: { size?: number }) => svg(<><path d="M6 6l12 12" /><path d="M18 6 6 18" /></>, size);
@@ -946,6 +947,7 @@ function TabBar() {
                 <span>السلة</span>
             </NavLink>
             <NavLink to="/search" className="store-tab"><IconSearch size={21} /><span>بحث</span></NavLink>
+            <NavLink to="/size" className="store-tab"><IconRuler size={21} /><span>مقاسك</span></NavLink>
         </nav>
     );
 }

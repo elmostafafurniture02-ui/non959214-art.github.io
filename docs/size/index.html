@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0d0f" />
+<title>أداة المقاسات | موبيليات المصطفى</title>
+<meta name="description" content="اكتب مقاسات الحوائط اللي عندك، ونقولك المقاسات المناسبة لغرفة النوم أو الركنة أو المطبخ أو السفرة. المصنع ينفّذ على مقاسك." />
+<link rel="canonical" href="https://elmostafa-furniture.pages.dev/size/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="موبيليات المصطفى" />
+<meta property="og:title" content="أداة المقاسات | موبيليات المصطفى" />
+<meta property="og:description" content="اكتب مقاسات الحوائط، ونقولك المقاسات المناسبة. المصنع ينفّذ على مقاسك." />
+<meta property="og:locale" content="ar_EG" />
+<meta property="og:image" content="https://elmostafa-furniture.pages.dev/photos/hero-living-room.jpg" />
+<meta property="og:url" content="https://elmostafa-furniture.pages.dev/size/" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="أداة المقاسات" />
+<style>
+@font-face{font-family:Cairo;src:url(/fonts/cairo-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-latin-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-arabic-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+@font-face{font-family:Cairo;src:url(/fonts/cairo-latin-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --bg:#0d0d0f; --card:#1c1c1e; --ink:#ececee; --ink2:#a9a9b2; --gold:#d4b87f; --goldb:#f5d34a;
+  --line:rgba(236,236,238,.14); --card2:#16161a; --input:#101014; --goldsoft:rgba(212,184,127,.10); --goldline:rgba(212,184,127,.28); --red:#e5484d; --green:#3fb950; --foot:#10131f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  padding-bottom:40px;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.bar img{width:34px;height:34px;border-radius:9px;object-fit:cover;background:#000}
+.bar .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px}
+.bar .tag{margin-inline-start:auto;font-size:11.5px;color:var(--gold);border:1px solid var(--goldline);border-radius:999px;padding:2px 10px;white-space:nowrap}
+h1{font-size:21px;margin:0 0 6px;font-weight:700}
+.intro{color:var(--ink2);font-size:13.5px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;margin-bottom:14px}
+.card h2{font-size:15.5px;margin:0 0 12px;font-weight:700;color:var(--gold)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tbtn{
+  display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+  background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;
+  color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;text-align:start;cursor:pointer;
+}
+.tbtn small{font-weight:400;font-size:11px;color:var(--ink2);line-height:1.5}
+.tbtn[aria-pressed="true"]{border-color:var(--gold);background:rgba(212,184,127,.12)}
+.tbtn:active{transform:scale(.99)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field small{display:block;font-size:11.5px;color:var(--ink2);margin-top:4px;line-height:1.5}
+.field input,.field select{
+  width:100%;background:var(--input);border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);font-family:inherit;font-size:17px;font-weight:600;padding:12px 12px;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold)}
+.field select{font-size:15px;font-weight:600;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(0% + 18px) 50%,calc(0% + 12px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;
+  font-weight:700;cursor:pointer;text-align:center;
+}
+.btn-gold{background:var(--gold);color:#161208}
+.btn-gold:active{transform:scale(.995)}
+.btn-wa{background:#1f8f4e;color:#fff;margin-top:4px}
+.btn-ghost{background:transparent;border:1px solid var(--goldline);color:var(--gold);margin-top:9px;font-weight:600;font-size:14px}
+.hint{font-size:11.5px;color:var(--ink2);margin:10px 0 0;text-align:center}
+.hidden{display:none!important}
+.res-h{font-size:16px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+.res-sub{font-size:12.5px;color:var(--gold);margin:-4px 0 12px;font-weight:600}
+.piece{display:flex;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.piece:first-child{border-top:0}
+.piece .nm{font-weight:700;font-size:14px;min-width:74px;color:var(--gold)}
+.piece .dt{font-size:13.5px;flex:1}
+.piece .dt b{font-weight:700}
+.piece .dt span{display:block;font-size:11.5px;color:var(--ink2)}
+.calc{margin:12px 0 0;padding:11px 12px;background:var(--goldsoft);border:1px solid var(--goldline);border-radius:12px}
+.calc p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.9}
+.calc p::before{content:"• ";color:var(--gold)}
+.warns{margin:12px 0 0;padding:11px 12px;background:rgba(229,72,77,.09);border:1px solid rgba(229,72,77,.34);border-radius:12px}
+.warns p{margin:0;font-size:12.5px;line-height:1.9;color:#f2b8ba}
+.warns p::before{content:"! ";font-weight:700;color:var(--red)}
+.factory{text-align:center;font-size:12.5px;color:var(--gold);margin:2px 0 18px;line-height:1.9}
+.note{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:10px}
+.back{display:inline-block;font-size:12.5px;color:var(--ink2);margin-top:14px}
+@media (max-width:360px){ .types{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/photos/logo.webp" alt="" /><span>موبيليات المصطفى</span></a>
+    <span class="tag">أداة المقاسات</span>
+  </div>
+
+  <h1 id="h1">اعرف المقاسات المناسبة لمكانك</h1>
+  <p class="intro" id="intro">اكتب مقاسات الحوائط اللي عندك بالسنتيمتر، واختار عايز إيه، ونقولك المقاسات المناسبة. المصنع ينفّذ على مقاسك.</p>
+
+  <section class="card">
+    <h2>١. عايز إيه؟</h2>
+    <div class="types" id="types"></div>
+  </section>
+
+  <section class="card hidden" id="step2">
+    <h2>٢. مقاسات الحوائط</h2>
+    <div id="fields"></div>
+    <button class="btn btn-gold" id="go" type="button">اعرف المقاسات المناسبة</button>
+    <p class="hint">المقاس بالسنتيمتر. لو مش متأكد، قرّب لأقرب ١٠ سم.</p>
+  </section>
+
+  <section class="card hidden" id="result">
+    <p class="res-h" id="rTitle"></p>
+    <p class="res-sub" id="rDims"></p>
+    <div id="rPieces"></div>
+    <div id="rCalc"></div>
+    <div id="rWarn"></div>
+    <a class="btn btn-wa" id="rWa" href="#">اطلب المقاسات على واتساب</a>
+    <a class="btn btn-ghost" id="rCat" href="/">شوف موديلات القسم</a>
+    <p class="note" id="rNote"></p>
+  </section>
+
+  <p class="factory" id="factory">المصنع ينفّذ على مقاسك: المقاسات اللي فوق اقتراح، والمدير يأكدها معاك على واتساب.</p>
+  <a class="back" href="/">‹ رجوع للمتجر</a>
+</div>
+
+<script>
+/* ====== القواعد الافتراضية (بتتغيّر من اللوحة عن طريق rules.json) ====== */
+const D = {
+  enabled: true,
+  whatsapp: "201099146879",
+  intro: "اكتب مقاسات الحوائط اللي عندك بالسنتيمتر، واختار عايز إيه، ونقولك المقاسات المناسبة. المصنع ينفّذ على مقاسك.",
+  factoryLine: "المصنع ينفّذ على مقاسك: المقاسات اللي فوق اقتراح، والمدير يأكدها معاك على واتساب.",
+  aisle: 90,           /* أقل ممر للمشي */
+  sideAisle: 60,       /* الممر جانب السرير */
+  tightAisle: 60,      /* ممر ضيق مسموح */
+  wardrobeDepth: 60,
+  wardrobeFront: 60,
+  wardrobeMaxWidth: 240,
+  wardrobeWidth: 170,
+  bedLength: 200,
+  bedHead: 10,
+  bedWidths: [120,160,180,200],
+  kidsBedWidths: [90,100,120],
+  nightstand: 45,
+  dresser: 100,
+  kitchenBase: 60,
+  kitchenWall: 35,
+  kitchenAisle: 100,
+  kitchenMinRun: 250,
+  diningPull: 75,
+  sofaThree: 230,
+  sofaTwo: 180,
+  sofaChair: 85,
+  sofaDepth: 100,
+  deskBig: 140,
+  deskSmall: 120,
+  deskDepth: 70,
+  cats: { bed:"722", kids:"723", corner:"724", salon:"725", dining:"721", kitchen:"720", office:"728", storage:"727", other:"" }
+};
+let R = Object.assign({}, D);
+
+const TYPES = [
+  { id:"bed",     label:"غرفة نوم",        hint:"سرير ودولاب وكومودينو" },
+  { id:"kids",    label:"غرفة نوم أطفال",  hint:"سرير ومكتب ودولاب" },
+  { id:"corner",  label:"ركنة",            hint:"كنبتين وترابيزة" },
+  { id:"salon",   label:"انتريه / صالون",  hint:"كنب وكراسي وترابيزة" },
+  { id:"dining",  label:"سفرة",            hint:"ترابيزة وكراسي" },
+  { id:"kitchen", label:"مطبخ",            hint:"خط أو حرف L أو حرف U" },
+  { id:"office",  label:"مكتب",            hint:"مكتب ومكتبة" },
+  { id:"storage", label:"وحدات تخزين",     hint:"دولاب أو رفوف" },
+  { id:"other",   label:"حاجة تانية",      hint:"اكتب مقاسك ونسألك" }
+];
+
+let picked = null;
+
+/* ====== الحساب ====== */
+function num(v){ const n = parseInt(String(v).replace(/[^\d]/g,""),10); return isNaN(n)?0:n; }
+function fmt(n){ return String(Math.round(n)); }
+function units(n){ if(n===1) return "وحدة واحدة"; if(n===2) return "وحدتين"; if(n<=10) return n + " وحدات"; return n + " وحدة"; }
+function doors(n){ if(n===1) return "ضلفة واحدة"; if(n===2) return "ضلفتين"; if(n<=10) return n + " ضلف"; return n + " ضلفة"; }
+
+function bedroom(v, kids){
+  const L = num(v.L), W = num(v.W);
+  const head = R.bedHead, bedL = R.bedLength, side = R.sideAisle;
+  const opts = kids ? R.kidsBedWidths : R.bedWidths;
+  const fit = opts.filter(b => b + 2*side <= W);
+  const bedW = fit.length ? Math.max.apply(null, fit) : Math.min.apply(null, opts);
+  const pieces = [], calc = [], warn = [];
+
+  pieces.push({ n:"السرير", s:"عرض " + bedW + " × طول " + bedL + " سم", w:"راسه على الحائط القصير" });
+  calc.push("عرض الأوضة " + fmt(W) + " سم − السرير " + fmt(bedW) + " = " + fmt(W-bedW) + " سم، يعني " + fmt(Math.floor((W-bedW)/2)) + " سم على كل ناحية (أقل ممر " + side + " سم)");
+  if (!fit.length){
+    const mn = Math.min.apply(null, opts);
+    warn.push("عرض الأوضة " + fmt(W) + " سم مش كفاية لسرير " + mn + " سم. أقل عرض محتاج " + fmt(mn + 2*side) + " سم (سرير " + mn + " + " + side + " ممر على كل ناحية).");
+  }
+
+  const needL = bedL + head + R.tightAisle;
+  if (L >= needL){
+    calc.push("طول الأوضة " + fmt(L) + " سم − السرير " + fmt(bedL+head) + " = " + fmt(L-bedL-head) + " سم مساحة قدام السرير (المطلوب " + R.tightAisle + " سم)");
+  } else {
+    warn.push("طول الأوضة " + fmt(L) + " سم؛ محتاجة " + fmt(needL) + " سم على الأقل (سرير " + bedL + " + ظهر " + head + " + " + R.tightAisle + " ممر قدامه).");
+  }
+
+  const want = R.wardrobeWidth || 170;
+  const availLong = L - bedL - head - 30;
+  const availShort = W - 20;
+  const footClear = L - bedL - head - R.wardrobeDepth;
+  let wW = 0, where = "";
+  if (availLong >= want){
+    wW = want; where = "على الحائط الطويل جانب السرير";
+    calc.push("الحائط الطويل " + fmt(L) + " − السرير " + fmt(bedL+head) + " − 30 سم مسافة أمان = " + fmt(availLong) + " سم، والدولاب " + want + " سم داخلين");
+  } else if (availShort >= want && footClear >= R.tightAisle){
+    wW = want; where = "على الحائط القصير المقابل للسرير";
+    calc.push("الحائط الطويل " + fmt(L) + " − السرير " + fmt(bedL+head) + " − 30 سم مسافة أمان = " + fmt(availLong) + " سم، والدولاب " + want + " مش هيدخل جنب السرير");
+    calc.push("فالدولاب على الحائط القصير: عرض الحائط " + fmt(W) + " − الدولاب " + want + " = " + fmt(W-want) + " سم فاضل، والمسافة قدامه " + fmt(footClear) + " سم (المطلوب " + R.tightAisle + " سم)");
+  } else {
+    const fitLong = Math.floor(availLong/60)*60;
+    const fitShort = (footClear >= R.tightAisle) ? Math.floor(availShort/60)*60 : 0;
+    const fit = Math.max(fitLong, fitShort);
+    if (fit >= 60){
+      wW = Math.min(want, fit);
+      where = (fitLong >= fitShort) ? "على الحائط الطويل جانب السرير" : "على الحائط القصير المقابل للسرير";
+      calc.push("الدولاب الافتراضي " + want + " سم مش هيدخل في المساحة دي، فنزلناه لـ " + wW + " سم (" + doors(Math.round(wW/60)) + ") — والمصنع ينفّذ على المقاس");
+    } else {
+      warn.push("مفيش مساحة لدولاب في الأوضة دي: محتاج 60 سم على حائط فاضي + 60 سم قدامه. الحل: سرير أصغر، أو الدولاب على حائط تاني بره الأوضة.");
+    }
+  }
+  if (wW){
+    pieces.push({ n:"الدولاب", s:"عرض " + wW + " × عمق " + R.wardrobeDepth + " سم (" + doors(Math.round(wW/60)) + ")", w:where });
+    if (where.indexOf("الطويل") > -1 && availLong - wW >= R.dresser) pieces.push({ n:"التسريحة", s:"عرض " + R.dresser + " × عمق 45 سم", w:"جانب الدولاب على نفس الحائط" });
+  }
+
+  const side1 = Math.floor((W - bedW) / 2);
+  if (side1 >= R.nightstand + R.tightAisle){
+    pieces.push({ n:"كومودينو", s:"عرض " + R.nightstand + " × عمق 40 سم (قطعتين)", w:"على ناحيتين السرير" });
+    calc.push("المساحة جانب السرير " + fmt(side1) + " سم على كل ناحية = كومودينو " + R.nightstand + " + " + fmt(side1 - R.nightstand) + " سم مشي");
+  } else if (side1 >= R.tightAisle){
+    pieces.push({ n:"كومودينو", s:"عرض " + R.nightstand + " × عمق 40 سم", w:"على ناحية واحدة من السرير" });
+    calc.push("المساحة جانب السرير " + fmt(side1) + " سم على كل ناحية: كومودينو " + R.nightstand + " على ناحية، والمشي " + R.tightAisle + " سم على الناحية التانية");
+  } else {
+    warn.push("المساحة جانب السرير " + fmt(side1) + " سم على كل ناحية؛ الكومودينو محتاج " + R.nightstand + " سم + " + R.tightAisle + " مشي = " + fmt(R.nightstand + R.tightAisle) + " سم.");
+  }
+  if (side1 < 70) calc.push("لو عايز مساحة أوسع جانب السرير، انزل بمقاس السرير درجة");
+
+  if (kids){
+    if (L >= bedL + head + R.tightAisle + 120){
+  pieces.push({ n:"المكتب", s:"عرض " + deskW + " × عمق " + R.deskDepth + " سم", w:"على الحائط الطويل" });
+      calc.push("الحائط الطويل " + fmt(L) + " يشيل السرير " + fmt(bedL+head) + " + ممر " + R.tightAisle + " + مكتب 100");
+    } else if (W < 240){
+      calc.push("لو الأوضة ضيقة كده، السرير بدورين بيوفّر مساحة");
+    }
+  }
+  return { pieces, calc, warn };
+}
+
+function corner(v){
+  const wall = num(v.WALL), W = num(v.W);
+  const pieces = [], calc = [], warn = [];
+  let used = 0;
+  if (wall >= R.sofaThree + 20){
+    pieces.push({ n:"كنبة ثلاثية", s:"طول " + R.sofaThree + " × عمق " + R.sofaDepth + " سم", w:"على الحائط الطويل" });
+    used = R.sofaThree;
+    calc.push("الحائط الطويل " + fmt(wall) + " سم − الكنبة " + R.sofaThree + " = " + fmt(wall-R.sofaThree) + " سم فاضل");
+  } else if (wall >= R.sofaTwo + 20){
+    pieces.push({ n:"كنبة ثنائية", s:"طول " + R.sofaTwo + " × عمق " + R.sofaDepth + " سم", w:"على الحائط الطويل" });
+    used = R.sofaTwo;
+    calc.push("الحائط " + fmt(wall) + " سم مش بياخد كنبة " + R.sofaThree + "، فخدنا الثنائية " + R.sofaTwo + " سم");
+  } else {
+    warn.push("الحائط " + fmt(wall) + " سم ضيق على ركنة؛ أقل حاجة " + (R.sofaTwo+20) + " سم لكنبة " + R.sofaTwo + " سم.");
+  }
+  if (W >= R.sofaTwo + 20){
+    pieces.push({ n:"الكنبة التانية", s:"طول " + R.sofaTwo + " × عمق " + R.sofaDepth + " سم", w:"على الحائط القصير (جنب الأولى)" });
+    calc.push("الحائط القصير (عرض الأوضة) " + fmt(W) + " سم − الكنبة " + R.sofaTwo + " = " + fmt(W-R.sofaTwo) + " سم فاضل");
+  } else if (W > 0) {
+    warn.push("عرض الأوضة " + fmt(W) + " سم مش كفاية لكنبة " + R.sofaTwo + " على الحائط القصير؛ محتاج " + (R.sofaTwo+20) + " سم.");
+  }
+  if (used && wall >= used + R.sofaChair + 40){
+    pieces.push({ n:"كرسي", s:"عرض " + R.sofaChair + " × عمق 80 سم", w:"جنب الكنبة على الحائط الطويل" });
+  }
+  const clear = W - R.sofaDepth;
+  if (clear >= 190){
+    pieces.push({ n:"الترابيزة", s:"طول 100 × عرض 60 سم", w:"قدام الركنة" });
+    calc.push("قدام الركنة " + fmt(clear) + " سم = ترابيزة 60 + " + fmt(clear-60) + " للمشي (المطلوب " + R.aisle + " للممر + 40 فاصل)");
+  } else if (clear >= 175){
+    pieces.push({ n:"الترابيزة", s:"طول 80 × عرض 50 سم", w:"قدام الركنة" });
+    calc.push("قدام الركنة " + fmt(clear) + " سم = ترابيزة 50 + " + fmt(clear-50) + " للمشي");
+  } else if (W > 0){
+    warn.push("قدام الركنة " + fmt(clear) + " سم؛ الترابيزة والممر محتاجين 190 سم. لو ضيقة، ترابيزة صغيرة 60 × 40 أو من غير ترابيزة.");
+  }
+  if (W >= 335){
+    pieces.push({ n:"وحدة تلفزيون", s:"عرض 180 × عمق 45 سم", w:"على الحائط المقابل للركنة" });
+  }
+  return { pieces, calc, warn };
+}
+
+function salon(v){
+  const wall = num(v.WALL), W = num(v.W);
+  const pieces = [], calc = [], warn = [];
+  if (wall >= R.sofaThree + 20){
+    pieces.push({ n:"كنبة ثلاثية", s:"طول " + R.sofaThree + " × عمق " + R.sofaDepth + " سم", w:"على الحائط الطويل" });
+    calc.push("الحائط الطويل " + fmt(wall) + " سم − الكنبة " + R.sofaThree + " = " + fmt(wall-R.sofaThree) + " سم");
+    if (wall >= R.sofaThree + 2*R.sofaChair + 40){
+      pieces.push({ n:"كرسي", s:"عرض " + R.sofaChair + " × عمق 80 سم (قطعتين)", w:"على طرفي الحائط" });
+    } else if (wall >= R.sofaThree + R.sofaChair + 40){
+      pieces.push({ n:"كرسي", s:"عرض " + R.sofaChair + " × عمق 80 سم", w:"على طرف الحائط" });
+    }
+  } else if (wall >= R.sofaTwo + 20){
+    pieces.push({ n:"كنبة ثنائية", s:R.sofaTwo + " × " + R.sofaDepth + " سم", w:"على الحائط الطويل" });
+    calc.push("الحائط " + fmt(wall) + " سم مش بياخد ثلاثية، فخدنا ثنائية " + R.sofaTwo + " سم");
+  } else if (wall > 0){
+    warn.push("الحائط " + fmt(wall) + " سم ضيق؛ أقل حاجة " + (R.sofaTwo+20) + " سم لكنبة " + R.sofaTwo + " سم.");
+  }
+  if (W >= 390){
+    pieces.push({ n:"كنبة ثنائية", s:R.sofaTwo + " × " + R.sofaDepth + " سم", w:"على الحائط المقابل" });
+    pieces.push({ n:"الترابيزة", s:"100 × 60 سم", w:"في النص" });
+    calc.push("عرض الأوضة " + fmt(W) + " = كنبة " + R.sofaDepth + " + 40 فاصل + ترابيزة 60 + " + R.aisle + " ممر + كنبة " + R.sofaDepth + " = 390 سم");
+  } else if (W >= 290){
+    pieces.push({ n:"الترابيزة", s:"100 × 60 سم", w:"قدام الكنبة" });
+    calc.push("عرض الأوضة " + fmt(W) + " = كنبة " + R.sofaDepth + " + 40 فاصل + ترابيزة 60 + " + fmt(W-R.sofaDepth-100) + " للمشي (المطلوب " + R.aisle + ")");
+  } else if (W >= 240){
+    pieces.push({ n:"الترابيزة", s:"80 × 50 سم", w:"قدام الكنبة" });
+    calc.push("عرض الأوضة " + fmt(W) + " = كنبة " + R.sofaDepth + " + ترابيزة 50 + " + fmt(W-R.sofaDepth-50) + " للمشي");
+    warn.push("الممر " + fmt(W-R.sofaDepth-50) + " سم أضيق من " + R.aisle + " سم؛ لو المكان صغير استخدم ترابيزة أصغر.");
+  } else if (W > 0){
+    warn.push("عرض الأوضة " + fmt(W) + " سم؛ أقل حاجة " + (R.sofaDepth + 40 + 50 + R.tightAisle) + " سم عشان كنبة وترابيزة وممر.");
+  }
+  if (W >= 335) pieces.push({ n:"وحدة تلفزيون", s:"180 × 45 سم", w:"على الحائط المقابل" });
+  return { pieces, calc, warn };
+}
+
+function dining(v){
+  const L = num(v.L), W = num(v.W);
+  const pieces = [], calc = [], warn = [];
+  const opts = [ {w:200,d:100,seats:8}, {w:160,d:90,seats:6}, {w:120,d:80,seats:4} ];
+  let pick = null;
+  for (const o of opts){
+    if (L >= o.w + 2*R.diningPull && W >= o.d + 2*R.diningPull){ pick = o; break; }
+  }
+  if (pick){
+    pieces.push({ n:"السفرة", s:"طول " + pick.w + " × عرض " + pick.d + " سم", w:pick.seats + " كراسي" });
+    calc.push("طول الأوضة " + fmt(L) + " − السفرة " + pick.w + " = " + fmt(L-pick.w) + " سم، يعني " + fmt(Math.floor((L-pick.w)/2)) + " سم على كل ناحية (المطلوب " + R.diningPull + " لسحب الكرسي)");
+    calc.push("عرض الأوضة " + fmt(W) + " − السفرة " + pick.d + " = " + fmt(W-pick.d) + " سم، يعني " + fmt(Math.floor((W-pick.d)/2)) + " سم على كل ناحية");
+    if (L - pick.w - 2*R.diningPull >= 45){
+      pieces.push({ n:"البوفيه", s:"عرض 120 × عمق 45 سم", w:"على الحائط الجانبي" });
+    }
+  } else {
+    const min = opts[opts.length-1];
+    warn.push("المساحة صغيرة على سفرة 4 كراسي. أقل حاجة " + (min.w + 2*R.diningPull) + " × " + (min.d + 2*R.diningPull) + " سم (سفرة " + min.w + "×" + min.d + " + " + R.diningPull + " لسحب الكرسي من كل ناحية).");
+    pieces.push({ n:"السفرة", s:"طول " + min.w + " × عرض " + min.d + " سم", w:"4 كراسي — أصغر مقاس عندنا" });
+  }
+  return { pieces, calc, warn };
+}
+
+function kitchen(v){
+  const shape = v.SHAPE || "line";
+  const w1 = num(v.WALL1), w2 = num(v.WALL2), w3 = num(v.WALL3), W = num(v.W);
+  const pieces = [], calc = [], warn = [];
+  const run = w1 + (shape !== "line" ? w2 : 0) + (shape === "u" ? w3 : 0);
+  const corners = shape === "u" ? 2 : shape === "l" ? 1 : 0;
+  const net = run - corners*10;
+  const wl = [w1, shape!=="line"?w2:0, shape==="u"?w3:0].filter(Boolean).map(fmt);
+  calc.push((wl.length > 1 ? "طول الوحدات = " + wl.join(" + ") + " = " + fmt(run) : "طول الحائط " + fmt(run)) + " سم، وبعد خصم الأركان (" + (corners*10) + " سم) = " + fmt(net) + " سم");
+  const unitsN = Math.max(0, Math.floor(net / R.kitchenBase));
+  pieces.push({ n:"الوحدات السفلية", s:units(unitsN) + " × " + R.kitchenBase + " سم", w:"عمق " + R.kitchenBase + " سم، وارتفاع سطح العمل 90 سم" });
+  pieces.push({ n:"الوحدات العلوية", s:"بعمق " + R.kitchenWall + " سم", w:"فوق سطح العمل" });
+
+  const zones = [ {n:"تلاجة", w:70}, {n:"حوض", w:60}, {n:"بوتاجاز", w:60}, {n:"مساحة تحضير", w:60} ];
+  let left = net, plan = [];
+  for (const z of zones){
+    if (left >= z.w){ plan.push(z.n + " " + z.w + " سم"); left -= z.w; }
+  }
+  if (plan.length) calc.push("التوزيع: " + plan.join(" + ") + (left > 0 ? " + " + fmt(left) + " سم زيادة" : ""));
+  if (net < R.kitchenMinRun){
+    warn.push("أقل طول مطبخ كامل " + R.kitchenMinRun + " سم (تلاجة 70 + حوض 60 + بوتاجاز 60 + تحضير 60). عندك " + fmt(net) + " سم، فهنشيل اللي ميدخلش أو نعمل مطبخ أصغر — قولنا على واتساب.");
+  }
+  const needAisle = shape === "u" ? 120 : R.kitchenAisle;
+  const needWidth = shape === "u" ? R.kitchenBase + needAisle + R.kitchenBase : R.kitchenBase + needAisle;
+  if (W >= needWidth){
+    calc.push("عرض المطبخ " + fmt(W) + " سم − الوحدات = " + fmt(W - (shape === "u" ? 2*R.kitchenBase : R.kitchenBase)) + " سم للممر (المطلوب " + needAisle + " سم)");
+  } else if (W > 0){
+    warn.push("عرض المطبخ " + fmt(W) + " سم؛ الممر محتاج " + needWidth + " سم في الشكل ده (وحدات " + R.kitchenBase + (shape==="u" ? " على الناحيتين" : "") + " + ممر " + needAisle + ").");
+  }
+  calc.push("سيب مسافة بين الحوض والبوتاجاز والتلاجة بين 120 و270 سم، عشان الحركة تبقى سهلة");
+  return { pieces, calc, warn };
+}
+
+function office(v){
+  const L = num(v.L), W = num(v.W);
+  const pieces = [], calc = [], warn = [];
+  const deskW = L >= 170 ? R.deskBig : R.deskSmall;
+  pieces.push({ n:"المكتب", s:deskW + " × " + R.deskDepth + " سم", w:"على الحائط الطويل" });
+  calc.push("الحائط الطويل " + fmt(L) + " − المكتب " + deskW + " = " + fmt(L-deskW) + " سم");
+  const need = R.deskDepth + R.aisle;
+  if (W >= need){
+    calc.push("عرض الأوضة " + fmt(W) + " − المكتب " + R.deskDepth + " = " + fmt(W-R.deskDepth) + " سم للكرسي والممر (المطلوب " + R.aisle + " سم)");
+  } else if (W > 0){
+    warn.push("عرض الأوضة " + fmt(W) + " سم؛ المكتب والكرسي محتاجين " + need + " سم على الأقل.");
+  }
+  if (L >= deskW + 120 + 30) pieces.push({ n:"المكتبة", s:"عرض 120 × عمق 40 سم", w:"على الحائط الجانبي" });
+  return { pieces, calc, warn };
+}
+
+function storage(v){
+  const wall = num(v.WALL), W = num(v.W);
+  const pieces = [], calc = [], warn = [];
+  const width = Math.max(0, wall - 10);
+  const doorsN = Math.max(1, Math.round(width / 60));
+  pieces.push({ n:"الدولاب", s:"عرض " + width + " × عمق " + R.wardrobeDepth + " سم", w:doors(doorsN) + "، وارتفاعه 240 سم أو لحد السقف" });
+  calc.push("طول الحائط " + fmt(wall) + " − 10 سم فراغ = " + fmt(width) + " سم، وكل ضلفة 60 سم");
+  if (W < R.wardrobeFront){
+    warn.push("قدام الدولاب " + fmt(W) + " سم؛ محتاج " + R.wardrobeFront + " سم على الأقل عشان تفتح وتقف.");
+  } else {
+    calc.push("قدام الدولاب " + fmt(W) + " سم (المطلوب " + R.wardrobeFront + " سم)");
+  }
+  if (wall >= 300) pieces.push({ n:"وحدة رفوف", s:"عرض 90 × عمق 40 سم", w:"جانب الدولاب لو الحائط واسع" });
+  return { pieces, calc, warn };
+}
+
+function other(v){
+  const L = num(v.L), W = num(v.W);
+  const pieces = [], calc = [], warn = [];
+  pieces.push({ n:"ممر المشي", s:R.aisle + " سم", w:"أقل مسافة تمشي فيها" });
+  pieces.push({ n:"عمق الدولاب", s:R.wardrobeDepth + " سم", w:"+ " + R.wardrobeFront + " سم قدامه" });
+  pieces.push({ n:"وحدة المطبخ", s:R.kitchenBase + " سم سفلية", w:"و" + R.kitchenWall + " سم علوية" });
+  if (L && W) calc.push("المقاس اللي كتبته: " + fmt(L) + " × " + fmt(W) + " سم — قولنا على واتساب عايز إيه بالظبط ونحسبهالك.");
+  return { pieces, calc, warn };
+}
+
+const FIELDS = {
+  bed: [ {k:"L", label:"طول الأوضة (سم)", hint:"الحائط اللي هتحط عليه السرير"},
+         {k:"W", label:"عرض الأوضة (سم)", hint:"الحائط التاني"} ],
+  kids: [ {k:"L", label:"طول الأوضة (سم)", hint:"الحائط اللي هتحط عليه السرير"},
+          {k:"W", label:"عرض الأوضة (سم)", hint:"الحائط التاني"} ],
+  corner: [ {k:"WALL", label:"طول الحائط اللي هتحط فيه (سم)", hint:"الحائط اللي هتسند عليه الركنة"},
+            {k:"W", label:"عرض الأوضة (سم)", hint:"من الركنة للحائط اللي قدامها"} ],
+  salon: [ {k:"WALL", label:"طول الحائط اللي هتحط فيه (سم)", hint:"الحائط اللي هتسند عليه الكنبة"},
+           {k:"W", label:"عرض الأوضة (سم)", hint:"من الكنبة للحائط اللي قدامها"} ],
+  dining: [ {k:"L", label:"طول الأوضة (سم)", hint:""}, {k:"W", label:"عرض الأوضة (سم)", hint:""} ],
+  kitchen: [ {k:"SHAPE", label:"شكل المطبخ", select:[["line","خط واحد"],["l","حرف L"],["u","حرف U"]]},
+             {k:"WALL1", label:"طول الحائط الأول (سم)", hint:"الحائط اللي فيه الحوض والبوتاجاز"},
+             {k:"WALL2", label:"طول الحائط التاني (سم)", hint:"للحرف L و U بس", only:["l","u"]},
+             {k:"WALL3", label:"طول الحائط التالت (سم)", hint:"للحرف U بس", only:["u"]},
+             {k:"W", label:"عرض المطبخ (سم)", hint:"المسافة بين الوحدات والحائط اللي قدامها"} ],
+  office: [ {k:"L", label:"طول الأوضة (سم)", hint:""}, {k:"W", label:"عرض الأوضة (سم)", hint:""} ],
+  storage: [ {k:"WALL", label:"طول الحائط (سم)", hint:"الحائط اللي هتحط عليه الدولاب"},
+             {k:"W", label:"المسافة قدام الدولاب (سم)", hint:""} ],
+  other: [ {k:"L", label:"طول المكان (سم)", hint:""}, {k:"W", label:"عرض المكان (سم)", hint:""} ]
+};
+
+function typeLabel(id){ const t = TYPES.find(x => x.id === id); return t ? t.label : ""; }
+
+function renderFields(){
+  const box = document.getElementById("fields");
+  box.innerHTML = "";
+  (FIELDS[picked] || []).forEach(f => {
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    wrap.dataset.key = f.k;
+    const id = "f_" + f.k;
+    let input;
+    if (f.select){
+      input = document.createElement("select");
+      f.select.forEach(([val, txt]) => { const o = document.createElement("option"); o.value = val; o.textContent = txt; input.appendChild(o); });
+    } else {
+      input = document.createElement("input");
+      input.type = "tel"; input.inputMode = "numeric"; input.autocomplete = "off";
+      input.placeholder = "مثال: 400";
+    }
+    input.id = id;
+    const lb = document.createElement("label"); lb.setAttribute("for", id); lb.textContent = f.label;
+    wrap.appendChild(lb); wrap.appendChild(input);
+    if (f.hint){ const s = document.createElement("small"); s.textContent = f.hint; wrap.appendChild(s); }
+    box.appendChild(wrap);
+  });
+  syncKitchen();
+}
+
+function syncKitchen(){
+  if (picked !== "kitchen") return;
+  const shape = (document.getElementById("f_SHAPE") || {}).value || "line";
+  document.querySelectorAll("#fields .field").forEach(w => {
+    const k = w.dataset.key;
+    if (k === "WALL2" || k === "WALL3"){
+      const show = (k === "WALL2" && (shape === "l" || shape === "u")) || (k === "WALL3" && shape === "u");
+      w.classList.toggle("hidden", !show);
+    }
+  });
+}
+
+function compute(){
+  const v = {};
+  (FIELDS[picked] || []).forEach(f => {
+    const el = document.getElementById("f_" + f.k);
+    v[f.k] = el ? el.value : "";
+  });
+  let out;
+  if (picked === "bed") out = bedroom(v, false);
+  else if (picked === "kids") out = bedroom(v, true);
+  else if (picked === "corner") out = corner(v);
+  else if (picked === "salon") out = salon(v);
+  else if (picked === "dining") out = dining(v);
+  else if (picked === "kitchen") out = kitchen(v);
+  else if (picked === "office") out = office(v);
+  else if (picked === "storage") out = storage(v);
+  else out = other(v);
+  out.v = v;
+  return out;
+}
+
+function dimsText(v){
+  const parts = [];
+  if (v.L) parts.push("الطول " + fmt(num(v.L)) + " سم");
+  if (v.W) parts.push("العرض " + fmt(num(v.W)) + " سم");
+  if (v.WALL) parts.push("الحائط " + fmt(num(v.WALL)) + " سم");
+  if (v.WALL1) parts.push("الحائط الأول " + fmt(num(v.WALL1)) + " سم");
+  if (v.WALL2 && (v.SHAPE === "l" || v.SHAPE === "u")) parts.push("الحائط التاني " + fmt(num(v.WALL2)) + " سم");
+  if (v.WALL3 && v.SHAPE === "u") parts.push("الحائط التالت " + fmt(num(v.WALL3)) + " سم");
+  return parts.join("، ");
+}
+
+function show(){
+  const out = compute();
+  const label = typeLabel(picked);
+  document.getElementById("rTitle").textContent = "المقاسات المناسبة لـ" + label;
+  document.getElementById("rDims").textContent = "المقاسات اللي كتبتها: " + (dimsText(out.v) || "—");
+
+  const pw = document.getElementById("rPieces");
+  pw.innerHTML = "";
+  out.pieces.forEach(p => {
+    const d = document.createElement("div"); d.className = "piece";
+    d.innerHTML = '<span class="nm">' + p.n + '</span><span class="dt"><b>' + p.s + '</b><span>' + (p.w || "") + '</span></span>';
+    pw.appendChild(d);
+  });
+
+  const cw = document.getElementById("rCalc");
+  cw.innerHTML = out.calc.length ? '<div class="calc">' + out.calc.map(t => "<p>" + t + "</p>").join("") + "</div>" : "";
+
+  const ww = document.getElementById("rWarn");
+  ww.innerHTML = out.warn.length ? '<div class="warns">' + out.warn.map(t => "<p>" + t + "</p>").join("") + "</div>" : "";
+
+  const msg = "السلام عليكم، عايز أعمل " + label + " على مقاس المكان.\n"
+    + "مقاسات الحوائط: " + (dimsText(out.v) || "—") + ".\n"
+    + "المقاسات المناسبة اللي طلعتلي من أداة المقاسات: " + out.pieces.map(p => p.n + " " + p.s).join(" / ") + ".\n"
+    + "ممكن نتكلم في التفاصيل والسعر؟";
+  document.getElementById("rWa").href = "https://wa.me/" + R.whatsapp + "?text=" + encodeURIComponent(msg);
+
+  const cat = R.cats[picked];
+  const cl = document.getElementById("rCat");
+  if (cat){ cl.href = "/category/" + cat; cl.textContent = "شوف موديلات " + label; cl.classList.remove("hidden"); }
+  else { cl.classList.add("hidden"); }
+
+  document.getElementById("rNote").textContent = "كل المقاسات بالسنتيمتر. لو الأرقام مش مظبوطة، صحّحها وأعد الحساب.";
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("result").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+function pickType(id){
+  picked = id;
+  document.querySelectorAll(".tbtn").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false"));
+  document.getElementById("result").classList.add("hidden");
+  renderFields();
+  document.getElementById("step2").classList.remove("hidden");
+  document.getElementById("step2").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+function build(){
+  const box = document.getElementById("types");
+  box.innerHTML = "";
+  TYPES.forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tbtn"; b.dataset.id = t.id; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span>' + t.label + '</span><small>' + t.hint + '</small>';
+    b.addEventListener("click", () => pickType(t.id));
+    box.appendChild(b);
+  });
+  document.getElementById("intro").textContent = R.intro;
+  document.getElementById("factory").textContent = R.factoryLine;
+  document.getElementById("go").addEventListener("click", show);
+  document.getElementById("fields").addEventListener("change", (e) => { if (e.target && e.target.id === "f_SHAPE") syncKitchen(); });
+}
+
+function hex2rgb(h){ h=String(h||"").trim(); if(h.charAt(0)==="#") h=h.slice(1); if(h.length===3) h=h.split("").map(function(c){return c+c}).join(""); const n=parseInt(h,16); if(isNaN(n)) return null; return [(n>>16)&255,(n>>8)&255,n&255]; }
+function rgbaOf(h,a){ const c=hex2rgb(h); return c ? "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")" : h; }
+function mixCol(a,b,t){ const x=hex2rgb(a), y=hex2rgb(b); if(!x||!y) return a; return "rgb("+x.map(function(v,i){return Math.round(v*t+y[i]*(1-t))}).join(",")+")"; }
+function applyTheme(t){
+  if(!t) return;
+  const st=document.documentElement.style;
+  const bg=t.bg||"#0d0d0f", card=t.card||"#1c1c1e", ink=t.ink||"#ececee", gold=t.gold||"#d4b87f";
+  st.setProperty("--bg",bg); st.setProperty("--card",card); st.setProperty("--ink",ink); st.setProperty("--gold",gold);
+  if(t.goldBright) st.setProperty("--goldb",t.goldBright);
+  if(t.foot) st.setProperty("--foot",t.foot);
+  st.setProperty("--ink2",mixCol(ink,bg,0.62));
+  st.setProperty("--line",rgbaOf(ink,0.14));
+  st.setProperty("--card2",mixCol(ink,card,0.04));
+  st.setProperty("--input",mixCol(card,bg,0.55));
+  st.setProperty("--goldsoft",rgbaOf(gold,0.10));
+  st.setProperty("--goldline",rgbaOf(gold,0.28));
+}
+function boot(){
+  if (R.enabled === false){
+    document.getElementById("h1").textContent = "أداة المقاسات متوقفة مؤقتاً";
+    document.getElementById("intro").textContent = "كلّمنا على واتساب ونقولك المقاسات المناسبة.";
+    document.getElementById("types").innerHTML = '<a class="btn btn-wa" href="https://wa.me/' + R.whatsapp + '">كلّمنا على واتساب</a>';
+    document.querySelectorAll("#step2").forEach(e => e.classList.add("hidden"));
+    return;
+  }
+  build();
+}
+
+Promise.all([
+  fetch("rules.json", { cache:"no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+  fetch("/theme.json", { cache:"no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+])
+  .then(([j, th]) => { applyTheme(th); if (j) R = Object.assign({}, D, j); if (typeof R.bedWidths === "string") R.bedWidths = R.bedWidths.split(/[^0-9]+/).filter(Boolean).map(Number); if (typeof R.kidsBedWidths === "string") R.kidsBedWidths = R.kidsBedWidths.split(/[^0-9]+/).filter(Boolean).map(Number); })
+  .catch(() => {})
+  .then(boot);
+</script>
+</body>
+</html>

@@ -617,3 +617,83 @@ content:
             - value: '#f5d34a'
               label: ذهبي فاتح (#f5d34a)
         description: 'اختاري اللون بالاسم بدل الكود. خلفية آخر الصفحة. الافتراضي كحلي غامق (#10131f)'
+
+  # أداة المقاسات: الأرقام اللي بتظهر للعميل في صفحة /size/
+  # كل رقم هنا بالسنتيمتر، ولو غيّرتيه بيتغيّر في الأداة على طول بعد النشرة الجديدة.
+  - name: sizes
+    label: أداة المقاسات
+    type: file
+    path: docs/size/rules.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: enabled
+        label: الأداة شغالة
+        type: boolean
+        default: true
+        description: 'لو قفلتيها، الصفحة بتقول للعميل يكلّمك على واتساب'
+      - name: whatsapp
+        label: رقم واتساب الطلبات
+        type: string
+        description: 'بالصيغة الدولية من غير +، مثال: 201099146879'
+      - name: intro
+        label: الكلام اللي تحت العنوان
+        type: text
+      - name: factoryLine
+        label: جملة «المصنع ينفّذ على مقاسك»
+        type: text
+      - name: aisle
+        label: أقل ممر للمشي (سم)
+        type: number
+      - name: sideAisle
+        label: الممر جانب السرير (سم)
+        type: number
+      - name: bedLength
+        label: طول السرير (سم)
+        type: number
+      - name: bedWidths
+        label: مقاسات عرض السراير (بينهم فاصلة)
+        type: string
+        description: 'مثال: 120,160,180,200'
+      - name: nightstand
+        label: عرض الكومودينو (سم)
+        type: number
+      - name: wardrobeDepth
+        label: عمق الدولاب (سم)
+        type: number
+      - name: wardrobeWidth
+        label: عرض الدولاب الافتراضي (سم)
+        type: number
+        description: 'الدولاب الافتراضي 170 سم (3 ضلف). لو المساحة مش هتكفي، الأداة بتنزّل المقاس وتقول للعميل إن المصنع ينفّذ على المقاس'
+      - name: wardrobeFront
+        label: المسافة قدام الدولاب (سم)
+        type: number
+      - name: kitchenBase
+        label: عمق وحدة المطبخ السفلية (سم)
+        type: number
+      - name: kitchenWall
+        label: عمق وحدة المطبخ العلوية (سم)
+        type: number
+      - name: kitchenAisle
+        label: ممر المطبخ (سم)
+        type: number
+      - name: kitchenMinRun
+        label: أقل طول مطبخ كامل (سم)
+        type: number
+      - name: diningPull
+        label: مسافة سحب الكرسي من السفرة (سم)
+        type: number
+      - name: sofaThree
+        label: عرض الكنبة الثلاثية (سم)
+        type: number
+      - name: sofaTwo
+        label: عرض الكنبة الثنائية (سم)
+        type: number
+      - name: sofaChair
+        label: عرض الكرسي (سم)
+        type: number
+      - name: sofaDepth
+        label: عمق الكنبة (سم)
+        type: number
