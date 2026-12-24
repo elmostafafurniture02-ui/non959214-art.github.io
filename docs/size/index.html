@@ -251,6 +251,26 @@ function bedroom(v, kids){
       warn.push("مفيش مساحة لدولاب في الأوضة دي: محتاج 60 سم على حائط فاضي + 60 سم قدامه. الحل: سرير أصغر، أو الدولاب على حائط تاني بره الأوضة.");
     }
   }
+  /* مكان الدولاب والباب والشباك اللي اختارتها */
+  const WW = v.WW || "auto", dWall = v.DOOR || "none", nWall = v.WIN || "none";
+  if (WW === "door"){ warn.push("الدولاب على حيطة الباب مش عملي: الباب محتاج مساحة يفتح، فالأفضل حيطة تانية — حسبناه على أنسب حيطة فاضية."); }
+  else if (WW === "window"){ warn.push("الدولاب على حيطة الشباك بيقطع النور — حسبناه على أنسب حيطة فاضية."); }
+  else if (WW === "long" || WW === "short"){
+    if (WW === "long"){
+      if (availLong >= 60){ wW = Math.min(want, Math.floor(availLong/60)*60); where = "على الحائط الطويل جانب السرير"; }
+      else { wW = 0; where = ""; warn.push("الحائط الطويل مش فاضي للدولاب: المتاح " + fmt(availLong) + " سم بس (محتاج 60 سم على الأقل)."); }
+    } else {
+      if (availShort >= 60 && footClear >= R.tightAisle){ wW = Math.min(want, Math.floor(availShort/60)*60); where = "على الحائط القصير المقابل للسرير"; }
+      else { wW = 0; where = ""; warn.push("الحائط القصير مش كفاية للدولاب: عرض الحائط " + fmt(availShort) + " سم والمسافة قدامه " + fmt(footClear) + " سم (المطلوب " + R.tightAisle + " سم)."); }
+    }
+  }
+  if (wW && dWall !== "none"){
+    const onLong = where.indexOf("الطويل") > -1;
+    if ((dWall === "long" && onLong) || (dWall === "short" && !onLong)) warn.push("الدولاب على نفس حيطة الباب — سيب 80–90 سم لفتح الباب، أو حرّك الدولاب.");
+    if (nWall !== "none" && ((nWall === "long" && onLong) || (nWall === "short" && !onLong))) warn.push("الدولاب على نفس حيطة الشباك — هيقلل النور شوية.");
+  }
+  if (dWall !== "none" && nWall !== "none" && dWall === nWall) calc.push("الباب والشباك على نفس الحيطة، فالدولاب الأفضل على الحيطة التانية.");
+
   if (wW){
     pieces.push({ n:"الدولاب", s:"عرض " + wW + " × عمق " + R.wardrobeDepth + " سم (" + doors(Math.round(wW/60)) + ")", w:where });
     if (where.indexOf("الطويل") > -1 && availLong - wW >= R.dresser) pieces.push({ n:"التسريحة", s:"عرض " + R.dresser + " × عمق 45 سم", w:"جانب الدولاب على نفس الحائط" });
@@ -455,9 +475,15 @@ function other(v){
 
 const FIELDS = {
   bed: [ {k:"L", label:"طول الأوضة (سم)", hint:"الحائط اللي هتحط عليه السرير"},
-         {k:"W", label:"عرض الأوضة (سم)", hint:"الحائط التاني"} ],
+         {k:"W", label:"عرض الأوضة (سم)", hint:"الحائط التاني"},
+             {k:"WW", label:"مكان الدولاب", select:[["auto","اختار لوحدك (الأفضل)"],["long","الحائط الطويل"],["short","الحائط القصير"],["door","الحيطة اللي فيها الباب"],["window","الحيطة اللي فيها الشباك"]]},
+             {k:"DOOR", label:"مكان الباب", select:[["none","مش متأكد / مفيش"],["long","الحائط الطويل"],["short","الحائط القصير"]]},
+             {k:"WIN", label:"مكان الشباك", select:[["none","مش متأكد / مفيش"],["long","الحائط الطويل"],["short","الحائط القصير"]]} ],
   kids: [ {k:"L", label:"طول الأوضة (سم)", hint:"الحائط اللي هتحط عليه السرير"},
-          {k:"W", label:"عرض الأوضة (سم)", hint:"الحائط التاني"} ],
+          {k:"W", label:"عرض الأوضة (سم)", hint:"الحائط التاني"},
+             {k:"WW", label:"مكان الدولاب", select:[["auto","اختار لوحدك (الأفضل)"],["long","الحائط الطويل"],["short","الحائط القصير"],["door","الحيطة اللي فيها الباب"],["window","الحيطة اللي فيها الشباك"]]},
+             {k:"DOOR", label:"مكان الباب", select:[["none","مش متأكد / مفيش"],["long","الحائط الطويل"],["short","الحائط القصير"]]},
+             {k:"WIN", label:"مكان الشباك", select:[["none","مش متأكد / مفيش"],["long","الحائط الطويل"],["short","الحائط القصير"]]} ],
   corner: [ {k:"WALL", label:"طول الحائط اللي هتحط فيه (سم)", hint:"الحائط اللي هتسند عليه الركنة"},
             {k:"W", label:"عرض الأوضة (سم)", hint:"من الركنة للحائط اللي قدامها"} ],
   salon: [ {k:"WALL", label:"طول الحائط اللي هتحط فيه (سم)", hint:"الحائط اللي هتسند عليه الكنبة"},
