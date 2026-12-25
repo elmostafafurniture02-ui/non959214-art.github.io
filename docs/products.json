@@ -31533,6 +31533,50 @@
       "priceLabel": "",
       "priceShort": "",
       "priceNote": ""
+    },
+    {
+      "name": "مطبخ بوحدات وخشب فاتح وسطح عمل خشب MOS1948",
+      "id": "mos-1948",
+      "categoryId": "720",
+      "image": "/photos/kitchen/mos-1948.jpg",
+      "photos": [
+        "/photos/kitchen/mos-1948.jpg"
+      ],
+      "short": "مطبخ بوحدات علوية وسفلية، سطح عمل من الخشب الفاتح، وخط إضاءة مخفي في السقف.",
+      "pdpShort": "مطبخ بوحدات وخشب فاتح وسطح عمل خشب",
+      "long": "مطبخ بوحدات علوية وسفلية بمقابض معدنية، وسطح عمل وظهر من الخشب الفاتح، وخط إضاءة مخفي في السقف، وأدراج سفلية. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+      "colors": [],
+      "specs": [],
+      "clip": "/photos/clips/mos-1948.mp4",
+      "preview": "/photos/clips/mos-1948.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
+    },
+    {
+      "name": "مطبخ بوحدات لامعة وإضاءة سقف مخفية MOS1949",
+      "id": "mos-1949",
+      "categoryId": "720",
+      "image": "/photos/kitchen/mos-1949.jpg",
+      "photos": [
+        "/photos/kitchen/mos-1949.jpg"
+      ],
+      "short": "مطبخ بوحدات لامعة، إضاءة سقف مخفية، فرن مبني، وسطح عمل رخام.",
+      "pdpShort": "مطبخ بوحدات لامعة وإضاءة سقف مخفية",
+      "long": "مطبخ بوحدات علوية وسفلية لامعة، وإضاءة سقف مخفية، وفرن مبني في الوحدات العلوية، وسطح عمل رخام، وشفاط. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+      "colors": [],
+      "specs": [],
+      "clip": "/photos/clips/mos-1949.mp4",
+      "preview": "/photos/clips/mos-1949.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
     }
   ]
 }
