@@ -31577,6 +31577,50 @@
       "priceLabel": "",
       "priceShort": "",
       "priceNote": ""
+    },
+    {
+      "name": "دولاب بأبواب مقوّسة ومكتب خشب تحت الشباك MOS1950",
+      "id": "mos-1950",
+      "categoryId": "723",
+      "image": "/photos/kids/mos-1950.jpg",
+      "photos": [
+        "/photos/kids/mos-1950.jpg"
+      ],
+      "short": "دولاب بأبواب مقوّسة ومقابض دائرية، رفوف مفتوحة جانبية، ومكتب خشب بأدراج تحت الشباك.",
+      "pdpShort": "دولاب بأبواب مقوّسة ومكتب خشب تحت الشباك",
+      "long": "دولاب بأبواب مقوّسة ومقابض دائرية، ورفوف مفتوحة جانبية، ومكتب خشب بأدراج وأرفف تحت الشباك. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+      "colors": [],
+      "specs": [],
+      "clip": "/photos/clips/mos-1950.mp4",
+      "preview": "/photos/clips/mos-1950.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
+    },
+    {
+      "name": "مطبخ بوحدات لامعة ومقابض معدنية MOS1951",
+      "id": "mos-1951",
+      "categoryId": "720",
+      "image": "/photos/kitchen/mos-1951.jpg",
+      "photos": [
+        "/photos/kitchen/mos-1951.jpg"
+      ],
+      "short": "مطبخ بوحدات لامعة ومقابض معدنية، حوض، شفاط، فرن مبني، وسطح عمل رخام.",
+      "pdpShort": "مطبخ بوحدات لامعة ومقابض معدنية",
+      "long": "مطبخ بوحدات علوية وسفلية لامعة بمقابض معدنية، وحوض، وشفاط، وفرن وميكروويف مبنيين، وسطح عمل وظهر رخام. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+      "colors": [],
+      "specs": [],
+      "clip": "/photos/clips/mos-1951.mp4",
+      "preview": "/photos/clips/mos-1951.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
     }
   ]
 }
