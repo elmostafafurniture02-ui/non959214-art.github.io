@@ -31579,28 +31579,6 @@
       "priceNote": ""
     },
     {
-      "name": "دولاب بأبواب مقوّسة ومكتب خشب تحت الشباك MOS1950",
-      "id": "mos-1950",
-      "categoryId": "723",
-      "image": "/photos/kids/mos-1950.jpg",
-      "photos": [
-        "/photos/kids/mos-1950.jpg"
-      ],
-      "short": "دولاب بأبواب مقوّسة ومقابض دائرية، رفوف مفتوحة جانبية، ومكتب خشب بأدراج تحت الشباك.",
-      "pdpShort": "دولاب بأبواب مقوّسة ومكتب خشب تحت الشباك",
-      "long": "دولاب بأبواب مقوّسة ومقابض دائرية، ورفوف مفتوحة جانبية، ومكتب خشب بأدراج وأرفف تحت الشباك. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
-      "colors": [],
-      "specs": [],
-      "clip": "/photos/clips/mos-1950.mp4",
-      "preview": "/photos/clips/mos-1950.mp4",
-      "videoItem": true,
-      "fit": "cover",
-      "badge": "فيديو",
-      "priceLabel": "",
-      "priceShort": "",
-      "priceNote": ""
-    },
-    {
       "name": "مطبخ بوحدات لامعة ومقابض معدنية MOS1951",
       "id": "mos-1951",
       "categoryId": "720",
@@ -31703,6 +31681,50 @@
       "specs": [],
       "clip": "/photos/clips/mos-1955.mp4",
       "preview": "/photos/clips/mos-1955.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
+    },
+    {
+      "name": "غرفة نوم أطفال بسريرين ودولاب ورفوف MOS1956",
+      "id": "mos-1956",
+      "categoryId": "723",
+      "image": "/photos/kids/mos-1956.jpg",
+      "photos": [
+        "/photos/kids/mos-1956.jpg"
+      ],
+      "short": "غرفة نوم أطفال بسريرين بحواجز أمان، ودولاب برفوف، وكومودينو بدرج.",
+      "pdpShort": "غرفة نوم أطفال بسريرين ودولاب",
+      "long": "غرفة نوم أطفال بسريرين بحواجز أمان، ودولاب برفوف، وكومودينو بدرج، ورفوف تخزين. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+      "colors": [],
+      "specs": [],
+      "clip": "/photos/clips/mos-1956.mp4",
+      "preview": "/photos/clips/mos-1956.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
+    },
+    {
+      "name": "ركنة منجّدة بسرير MOS1957",
+      "id": "mos-1957",
+      "categoryId": "724",
+      "image": "/photos/corner/mos-1957.jpg",
+      "photos": [
+        "/photos/corner/mos-1957.jpg"
+      ],
+      "short": "ركنة منجّدة بسرير للنوم، مساحة جلوس واسعة وتصميم مبطن.",
+      "pdpShort": "ركنة منجّدة بسرير",
+      "long": "ركنة منجّدة بسرير للنوم، بتصميم مبطن ومساحة جلوس واسعة. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+      "colors": [],
+      "specs": [],
+      "clip": "/photos/clips/mos-1957.mp4",
+      "preview": "/photos/clips/mos-1957.mp4",
       "videoItem": true,
       "fit": "cover",
       "badge": "فيديو",
