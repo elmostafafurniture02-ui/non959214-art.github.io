@@ -43,11 +43,35 @@ content:
             type: string
             required: true
             description: 'الاسم اللي هيظهر للعميل، عن الموبيليا اللي في الصورة بس'
+          # categories-select:start — بيتولّد من docs/categories.json بـ scripts/sync-categories.mjs، متعدلوش بإيد
           - name: categoryId
-            label: كود القسم
-            type: string
+            label: القسم
+            type: select
             required: true
-            description: 'اكتب كود القسم زي ما هو في صفحة «الأقسام» بالظبط، مثال: 725'
+            options:
+              values:
+                - value: '720'
+                  label: 'مطبخ'
+                - value: '721'
+                  label: 'سفره'
+                - value: '722'
+                  label: 'نوم'
+                - value: '730'
+                  label: 'صالون'
+                - value: '723'
+                  label: 'نوم اطفال'
+                - value: '724'
+                  label: 'ركنه'
+                - value: '725'
+                  label: 'انتريه'
+                - value: '727'
+                  label: 'وحدات تخزين'
+                - value: '728'
+                  label: 'مكتب'
+                - value: '729'
+                  label: 'ديكورات خشبية'
+            description: 'اختاري اسم القسم من القايمة. الكود اللي الموقع بيفهمه بيتحفظ لوحده.'
+          # categories-select:end
           - name: image
             label: صورة الموديل (اللي على الكارت)
             type: image
@@ -96,11 +120,35 @@ content:
               regex: '^mos-\d+$'
               message: 'لازم يبقى بالشكل ده بالظبط: mos-1047 — حروف mos- صغيرة وبعدها أرقام'
             description: 'الكود بيظهر في لينك الموديل ولازم يكون مختلف عن كل الموديلات'
+          # categories-select:start — بيتولّد من docs/categories.json بـ scripts/sync-categories.mjs، متعدلوش بإيد
           - name: categoryId
-            label: كود القسم
-            type: string
+            label: القسم
+            type: select
             required: true
-            description: 'اكتب كود القسم زي ما هو في صفحة «الأقسام» بالظبط، مثال: 725'
+            options:
+              values:
+                - value: '720'
+                  label: 'مطبخ'
+                - value: '721'
+                  label: 'سفره'
+                - value: '722'
+                  label: 'نوم'
+                - value: '730'
+                  label: 'صالون'
+                - value: '723'
+                  label: 'نوم اطفال'
+                - value: '724'
+                  label: 'ركنه'
+                - value: '725'
+                  label: 'انتريه'
+                - value: '727'
+                  label: 'وحدات تخزين'
+                - value: '728'
+                  label: 'مكتب'
+                - value: '729'
+                  label: 'ديكورات خشبية'
+            description: 'اختاري اسم القسم من القايمة. الكود اللي الموقع بيفهمه بيتحفظ لوحده.'
+          # categories-select:end
           - name: image
             label: صورة الموديل (اللي على الكارت)
             type: image
