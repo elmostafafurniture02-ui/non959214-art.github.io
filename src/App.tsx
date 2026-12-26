@@ -2621,7 +2621,7 @@ async function buildHouseCard(playerName: string, picks: GamePicks): Promise<str
 
 function GamePage() {
     const [stage, setStage] = useState<'name' | 'pick' | 'result'>('name');
-    const [playerName, setPlayerName] = useState('');
+    const [playerName, setPlayerName] = useState(() => readPlayerName());
     const [step, setStep] = useState(0);
     const [picks, setPicks] = useState<GamePicks>({});
     const [popped, setPopped] = useState<number[]>([]);
@@ -2904,7 +2904,7 @@ function GamePage() {
                         className="store-game-form"
                         onSubmit={(e) => {
                             e.preventDefault();
-                            if (cleanName.length >= 2) setStage('pick');
+                            if (cleanName.length >= 2) { savePlayerName(cleanName); setStage('pick'); }
                         }}
                     >
                         <label className="store-game-lbl" htmlFor="player-name">اسمك</label>
@@ -3290,7 +3290,7 @@ function RoadTruck({ u }: { u: number }) {
 function RoadGame({ onClose }: { onClose: () => void }) {
     const [stage, setStage] = useState<'name' | 'play' | 'win' | 'lose'>('name');
     const [round, setRound] = useState(0);
-    const [name, setName] = useState('');
+    const [name, setName] = useState(() => readPlayerName());
     const [reason, setReason] = useState<'hit' | 'time'>('hit');
     const [popped, setPopped] = useState<number[]>([]);
     const [copied, setCopied] = useState(false);
@@ -3454,7 +3454,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                             className="store-game-form"
                             onSubmit={(e) => {
                                 e.preventDefault();
-                                if (cleanName.length >= 2) { setRound((r) => r + 1); setStage('play'); }
+                                if (cleanName.length >= 2) { savePlayerName(cleanName); setRound((r) => r + 1); setStage('play'); }
                             }}
                         >
                             <label className="store-game-lbl" htmlFor="road-name">اسمك</label>
@@ -3672,6 +3672,67 @@ function ExperiencesEntry() {
     );
 }
 
+/* ---------- اسم اللاعب ---------- */
+// أول ما حد يفتح بوابة التجارب بنسأله اسمه الأول مرة واحدة، ونحفظه على جهازه
+// عشان نناديه بيه جوه الألعاب («مبروك يا …») وفي زيارته الجاية.
+const NAME_KEY = 'store-player-name';
+
+function readPlayerName(): string {
+    try { return (window.localStorage.getItem(NAME_KEY) || '').trim(); } catch { return ''; }
+}
+
+function savePlayerName(raw: string): string {
+    const clean = raw.replace(/\s+/g, ' ').trim().slice(0, 24);
+    if (clean) {
+        try { window.localStorage.setItem(NAME_KEY, clean); } catch { /* ignore */ }
+    }
+    return clean;
+}
+
+function usePlayerName() {
+    const [name, setName] = useState<string>(() => readPlayerName());
+    const save = (raw: string) => {
+        const clean = savePlayerName(raw);
+        if (clean) setName(clean);
+    };
+    return { name, save };
+}
+
+function NameSheet({ initial = '', onSave }: { initial?: string; onSave: (n: string) => void }) {
+    const [v, setV] = useState(initial);
+    const input = useRef<HTMLInputElement | null>(null);
+    useEffect(() => {
+        const t = window.setTimeout(() => input.current?.focus(), 220);
+        return () => window.clearTimeout(t);
+    }, []);
+    const submit = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (v.trim()) onSave(v);
+    };
+    return (
+        <div className="name-gate" role="dialog" aria-modal="true" aria-labelledby="name-gate-title">
+            <form className="name-card" onSubmit={submit}>
+                <span className="name-badge" aria-hidden="true"><ExpIcon name="sparkle" size={20} /></span>
+                <h2 className="name-title" id="name-gate-title">اسمك إيه؟</h2>
+                <p className="name-sub">اكتب اسمك الأول عشان نناديك بيه جوه الألعاب.</p>
+                <input
+                    ref={input}
+                    className="name-input"
+                    value={v}
+                    onChange={(e) => setV(e.target.value)}
+                    placeholder="اسمك الأول"
+                    maxLength={24}
+                    autoComplete="given-name"
+                    enterKeyHint="go"
+                    aria-label="اسمك الأول"
+                />
+                <button type="submit" className="store-btn store-btn-gold name-btn" disabled={!v.trim()}>يلا نلعب</button>
+                <p className="name-note">هنفتكر الاسم في زيارتك الجاية على نفس الموبايل.</p>
+            </form>
+        </div>
+    );
+}
+
 function ExperiencesPage() {
     usePageMeta({
         title: `تجارب المتجر | ${SITE_NAME}`,
@@ -3680,11 +3741,17 @@ function ExperiencesPage() {
     });
     const featured = EXPERIENCES.find((e) => e.key === 'differences')!;
     const rest = EXPERIENCES.filter((e) => e.key !== featured.key);
+    const { name, save } = usePlayerName();
+    const [editName, setEditName] = useState(false);
     return (
         <Shell>
+            {(!name || editName) && <NameSheet initial={name} onSave={(n) => { save(n); setEditName(false); }} />}
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><span>تجارب المتجر</span></nav>
             <h1 className="store-title">تجارب المتجر</h1>
             <p className="store-lead">أفكار تخليك تشوف أثاثك قبل ما تطلبه. بنفتحهم واحد ورا التاني.</p>
+            {name && !editName && (
+                <p className="exp-hello">أهلاً يا {name}<button type="button" className="exp-hello-edit" onClick={() => setEditName(true)}>تغيير الاسم</button></p>
+            )}
             <Link to={featured.to!} className="store-expcard store-expcard-featured">
                 <img className="store-expcard-img" src={DIFF_COVER} alt="" />
                 <span className="store-expcard-body">
@@ -3744,6 +3811,7 @@ function DifferencesPage() {
         description: 'صورتين من المتجر بينهم خمس اختلافات. دوس على المكان اللي شايفه مختلف، ولما تلاقيهم كلهم تنتقل للمرحلة اللي بعدها.',
         image: DIFF_COVER,
     });
+    const { name, save } = usePlayerName();
     const [levels, setLevels] = useState<DiffLevel[] | null>(null);
     const [idx, setIdx] = useState(() => {
         try {
@@ -3811,6 +3879,7 @@ function DifferencesPage() {
 
     return (
         <Shell>
+            {!name && <NameSheet onSave={save} />}
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>الاختلافات الخمسة</span></nav>
             <div className="diff-head">
                 <h1 className="store-title">الاختلافات الخمسة</h1>
@@ -3843,7 +3912,7 @@ function DifferencesPage() {
                         {won && (
                             <div className="diff-win">
                                 <span className="diff-win-emoji" aria-hidden="true">😄</span>
-                                <span className="diff-win-txt">مبروك</span>
+                                <span className="diff-win-txt">مبروك{name ? ` يا ${name}` : ''}</span>
                                 <span className="diff-win-sub">لاقيت الخمسة كلهم</span>
                                 <button type="button" className="store-btn store-btn-gold" onClick={() => goLevel(idx + 1)}>المرحلة اللي بعدها</button>
                             </div>
