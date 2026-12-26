@@ -3629,7 +3629,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
 type StoreExperience = { key: string; title: string; sub: string; to?: string; icon: 'split' | 'sparkle' | 'palette' | 'tour' | 'grid' };
 
 const EXPERIENCES: StoreExperience[] = [
-    { key: 'before-after', title: 'قبل وبعد', sub: 'الغرفة فاضية… دوس تشوفها بعد التركيب', to: '/experiences/before-after', icon: 'split' },
+    { key: 'differences', title: 'الاختلافات الخمسة', sub: 'لاقي ٥ اختلافات بين الصورتين وانتقل للمرحلة اللي بعدها', to: '/experiences/differences', icon: 'split' },
     { key: 'dream-room', title: 'اكتشف غرفة أحلامك', sub: 'اختار ستايلك ونطلع لك الغرفة اللي تشبهك', icon: 'sparkle' },
     { key: 'taste', title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette' },
     { key: 'showroom', title: 'جولة داخل المعرض', sub: 'لف في المعرض من موبايلك كأنك واقف جوّه', icon: 'tour' },
@@ -3664,7 +3664,7 @@ function ExperiencesEntry() {
                 <span className="store-exp-body">
                     <span className="store-exp-eyebrow">تجارب المتجر</span>
                     <span className="store-exp-title">جرّب المتجر قبل ما تشتري</span>
-                    <span className="store-exp-sub">قبل وبعد، اكتشف غرفة أحلامك، صمم ذوقك، جولة في المعرض، ونسّق بنفسك</span>
+                    <span className="store-exp-sub">الاختلافات الخمسة، اكتشف غرفة أحلامك، صمم ذوقك، جولة في المعرض، ونسّق بنفسك</span>
                 </span>
                 <span className="store-exp-go" aria-hidden="true">←</span>
             </Link>
@@ -3675,10 +3675,10 @@ function ExperiencesEntry() {
 function ExperiencesPage() {
     usePageMeta({
         title: `تجارب المتجر | ${SITE_NAME}`,
-        description: 'جرّب المتجر قبل ما تشتري: قبل وبعد، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
-        image: BA_PAIR.after,
+        description: 'جرّب المتجر قبل ما تشتري: الاختلافات الخمسة، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
+        image: DIFF_COVER,
     });
-    const featured = EXPERIENCES.find((e) => e.key === 'before-after')!;
+    const featured = EXPERIENCES.find((e) => e.key === 'differences')!;
     const rest = EXPERIENCES.filter((e) => e.key !== featured.key);
     return (
         <Shell>
@@ -3686,7 +3686,7 @@ function ExperiencesPage() {
             <h1 className="store-title">تجارب المتجر</h1>
             <p className="store-lead">أفكار تخليك تشوف أثاثك قبل ما تطلبه. بنفتحهم واحد ورا التاني.</p>
             <Link to={featured.to!} className="store-expcard store-expcard-featured">
-                <img className="store-expcard-img" src={BA_PAIR.after} alt="" />
+                <img className="store-expcard-img" src={DIFF_COVER} alt="" />
                 <span className="store-expcard-body">
                     <span className="store-expcard-title">{featured.title}</span>
                     <span className="store-expcard-sub">{featured.sub}</span>
@@ -3730,85 +3730,132 @@ function ExperiencesPage() {
     );
 }
 
-// غرفة المطبخ: الصورة الفاضية اللي بعتتها أم هيما، والصورة بعد التركيب على تصميم
-// موديل MOS1948 (أبيض لامع + سطح خشب). أي غرفة جديدة تتضاف هنا بنفس الشكل.
-const BA_PAIR = {
-    before: '/photos/before-after/before-kitchen.jpg',
-    after: '/photos/before-after/after-kitchen.jpg',
-    code: 'MOS1948',
-    productId: 'mos-1948',
-};
+/* ---------- الاختلافات الخمسة ---------- */
+// لعبة الاختلافات: صور حقيقية من المتجر، كل مرحلة صورتين بينهم ٥ اختلافات.
+// البيانات بتتولد بالسكربت scripts/gen-differences.py في /differences.json.
+const DIFF_COVER = '/photos/diff/cover.jpg';
 
-function BeforeAfterWidget() {
-    const [p, setP] = useState(0);
-    const [anim, setAnim] = useState(false);
-    const [drag, setDrag] = useState(false);
-    const [shineKey, setShineKey] = useState(0);
-    const frame = useRef<HTMLDivElement | null>(null);
-    const revealed = p > 0.99;
+type DiffPoint = { x: number; y: number; r: number };
+type DiffLevel = { id: string; cat: string; a: string; b: string; points: DiffPoint[] };
 
-    const fromX = (clientX: number) => {
-        const el = frame.current;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        const ratio = (clientX - r.left) / Math.max(1, r.width);
-        setP(Math.min(1, Math.max(0, 1 - ratio)));
-    };
-    const reveal = () => { setAnim(true); setShineKey((n) => n + 1); setP(1); };
-    const reset = () => { setAnim(true); setShineKey((n) => n + 1); setP(0); };
-
-    return (
-        <div className={`ba${anim ? ' ba-anim' : ''}${drag ? ' ba-dragging' : ''}${revealed ? ' ba-done' : ''}`} style={{ ['--p' as any]: p }}>
-            <div
-                ref={frame}
-                className="ba-frame"
-                role="group"
-                aria-label="مقارنة قبل وبعد"
-                onPointerDown={(e) => { setAnim(false); setDrag(true); e.currentTarget.setPointerCapture(e.pointerId); fromX(e.clientX); }}
-                onPointerMove={(e) => { if (drag) fromX(e.clientX); }}
-                onPointerUp={() => { setDrag(false); setAnim(true); }}
-                onPointerCancel={() => { setDrag(false); setAnim(true); }}
-            >
-                <img className="ba-img" src={BA_PAIR.before} alt="المكان فاضي قبل التركيب" draggable={false} />
-                <div className="ba-after">
-                    <img className="ba-img ba-after-img" src={BA_PAIR.after} alt="نفس المكان بعد تركيب المطبخ" draggable={false} />
-                </div>
-                <span className="ba-edge" aria-hidden="true" style={{ opacity: p > 0.004 && p < 0.996 ? 1 : 0 }} />
-                <span className="ba-shine" key={shineKey} aria-hidden="true" />
-                <span className="ba-chip ba-chip-before">قبل</span>
-                <span className="ba-chip ba-chip-after">بعد</span>
-            </div>
-            <div className="ba-actions">
-                {revealed
-                    ? <button type="button" className="store-btn store-btn-ghost ba-cta" onClick={reset}>رجّع الصورة الفاضية</button>
-                    : <button type="button" className="store-btn store-btn-gold ba-cta" onClick={reveal}><ExpIcon name="sparkle" size={18} /> اكتشف التحول</button>}
-                <p className="ba-hint">اسحب بإيدك على الصورة تقدر تقارن بنفسك</p>
-            </div>
-        </div>
-    );
-}
-
-function BeforeAfterPage() {
+function DifferencesPage() {
     usePageMeta({
-        title: `قبل وبعد | ${SITE_NAME}`,
-        description: 'شوف الغرفة فاضية، ودوس «اكتشف التحول» تشوفها بعد التركيب. مطبخ أبيض لامع بتصميم من موبيليات المصطفى.',
-        image: BA_PAIR.after,
+        title: `الاختلافات الخمسة | ${SITE_NAME}`,
+        description: 'صورتين من المتجر بينهم خمس اختلافات. دوس على المكان اللي شايفه مختلف، ولما تلاقيهم كلهم تنتقل للمرحلة اللي بعدها.',
+        image: DIFF_COVER,
     });
-    const waHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`السلام عليكم، شفت «قبل وبعد» في المتجر وعايز أعرف تفاصيل المطبخ ${BA_PAIR.code}`)}`;
+    const [levels, setLevels] = useState<DiffLevel[] | null>(null);
+    const [idx, setIdx] = useState(() => {
+        try {
+            const v = Number(window.localStorage.getItem('diff-level') || '0');
+            return Number.isFinite(v) && v > 0 ? v : 0;
+        } catch { return 0; }
+    });
+    const [found, setFound] = useState<number[]>([]);
+    const [miss, setMiss] = useState<{ x: number; y: number; k: number; id: number } | null>(null);
+    const [won, setWon] = useState(false);
+    const missTimer = useRef<number | null>(null);
+    const nextTimer = useRef<number | null>(null);
+
+    useEffect(() => {
+        let alive = true;
+        fetch('/differences.json')
+            .then((r) => r.json())
+            .then((j) => { if (alive) setLevels(Array.isArray(j.levels) ? j.levels : []); })
+            .catch(() => { if (alive) setLevels([]); });
+        return () => {
+            alive = false;
+            if (missTimer.current) window.clearTimeout(missTimer.current);
+            if (nextTimer.current) window.clearTimeout(nextTimer.current);
+        };
+    }, []);
+
+    const level = levels && levels.length ? levels[Math.min(idx, levels.length - 1)] : null;
+    const total = levels ? levels.length : 0;
+
+    const goLevel = (next: number) => {
+        if (!levels || !levels.length) return;
+        if (missTimer.current) window.clearTimeout(missTimer.current);
+        if (nextTimer.current) window.clearTimeout(nextTimer.current);
+        const n = ((next % levels.length) + levels.length) % levels.length;
+        setIdx(n);
+        setFound([]);
+        setWon(false);
+        setMiss(null);
+        try { window.localStorage.setItem('diff-level', String(n)); } catch { /* ignore */ }
+    };
+
+    const tap = (k: number) => (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!level || won) return;
+        const box = e.currentTarget.getBoundingClientRect();
+        if (!box.width) return;
+        const x = (e.clientX - box.left) / box.width;
+        const y = (e.clientY - box.top) / box.height;
+        const ratio = box.height / box.width;
+        const hit = level.points.findIndex((pt, i) => !found.includes(i) && Math.hypot(pt.x - x, (pt.y - y) * ratio) <= pt.r);
+        if (hit >= 0) {
+            const next = [...found, hit];
+            setFound(next);
+            if (missTimer.current) window.clearTimeout(missTimer.current);
+            setMiss(null);
+            if (next.length >= level.points.length) {
+                setWon(true);
+                nextTimer.current = window.setTimeout(() => goLevel(idx + 1), 2600);
+            }
+        } else {
+            setMiss({ x, y, k, id: Date.now() });
+            if (missTimer.current) window.clearTimeout(missTimer.current);
+            missTimer.current = window.setTimeout(() => setMiss(null), 700);
+        }
+    };
+
     return (
         <Shell>
-            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>قبل وبعد</span></nav>
-            <div className="ba-head">
-                <h1 className="store-title">قبل وبعد</h1>
-                <p className="store-lead">نفس المساحة قبل التركيب وبعده. دوس «اكتشف التحول» وشوف الفرق.</p>
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>الاختلافات الخمسة</span></nav>
+            <div className="diff-head">
+                <h1 className="store-title">الاختلافات الخمسة</h1>
+                <p className="store-lead">صورتين من المتجر بينهم ٥ اختلافات. دوس على المكان اللي شايفه مختلف، ولما تلاقيهم كلهم تروح للمرحلة اللي بعدها.</p>
             </div>
-            <BeforeAfterWidget />
-            <div className="ba-meta">
-                <p className="ba-code">المطبخ على تصميم <Link to={`/product/${BA_PAIR.productId}`}>{BA_PAIR.code}</Link></p>
-                <p className="ba-note">ده تصور للشكل النهائي. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.</p>
-                <a className="store-btn store-btn-gold" href={waHref} target="_blank" rel="noopener noreferrer">عايز مطبخ زي ده؟ كلمنا على واتساب</a>
-                <Link className="store-all" to="/experiences">شوف باقي التجارب ←</Link>
-            </div>
+            {!levels && <p className="store-lead diff-loading">بنجهّز المراحل…</p>}
+            {levels && !levels.length && <p className="store-lead diff-loading">اللعبة بتجهّز، جرّب تحديث الصفحة بعد شوية.</p>}
+            {level && (
+                <>
+                    <div className="diff-bar">
+                        <span className="diff-chip">مرحلة {arabicNum(idx + 1)} من {arabicNum(total)}</span>
+                        <span className="diff-chip diff-chip-found">لاقيت {arabicNum(found.length)} من {arabicNum(level.points.length)}</span>
+                        <span className="diff-dots" aria-hidden="true">
+                            {level.points.map((_, i) => <span key={i} className={`diff-dot${found.includes(i) ? ' on' : ''}`} />)}
+                        </span>
+                    </div>
+                    <div className={`diff-board${won ? ' diff-board-won' : ''}`}>
+                        {[level.a, level.b].map((src, k) => (
+                            <div key={k} className="diff-frame" onClick={tap(k)} role="img" aria-label={k === 0 ? 'الصورة الأصلية' : 'نفس الصورة وفيها خمس اختلافات'}>
+                                <img className="diff-img" src={src} alt={k === 0 ? 'الصورة الأصلية' : 'نفس الصورة وفيها خمس اختلافات'} draggable={false} />
+                                <span className="diff-tag">{k === 0 ? 'الصورة الأصلية' : 'فيه ٥ اختلافات'}</span>
+                                {level.points.map((pt, i) => found.includes(i) ? (
+                                    <span key={i} className="diff-ring" style={{ left: `${pt.x * 100}%`, top: `${pt.y * 100}%`, width: `${pt.r * 200}%` }} aria-hidden="true" />
+                                ) : null)}
+                                {miss && miss.k === k && (
+                                    <span key={miss.id} className="diff-miss" style={{ left: `${miss.x * 100}%`, top: `${miss.y * 100}%` }} aria-hidden="true">✕</span>
+                                )}
+                            </div>
+                        ))}
+                        {won && (
+                            <div className="diff-win">
+                                <span className="diff-win-emoji" aria-hidden="true">😄</span>
+                                <span className="diff-win-txt">مبروك</span>
+                                <span className="diff-win-sub">لاقيت الخمسة كلهم</span>
+                                <button type="button" className="store-btn store-btn-gold" onClick={() => goLevel(idx + 1)}>المرحلة اللي بعدها</button>
+                            </div>
+                        )}
+                    </div>
+                    <div className="diff-actions">
+                        <button type="button" className="store-btn store-btn-ghost" onClick={() => goLevel(idx - 1)}>المرحلة اللي فاتت</button>
+                        <button type="button" className="store-btn store-btn-ghost" onClick={() => goLevel(idx + 1)}>مرحلة تانية</button>
+                        <Link className="store-all" to="/experiences">شوف باقي التجارب ←</Link>
+                    </div>
+                </>
+            )}
         </Shell>
     );
 }
@@ -4003,7 +4050,7 @@ export function App() {
                 <Route path="/game" element={<GamePage />} />
                 <Route path="/quiz" element={<GamePage />} />
                 <Route path="/experiences" element={<ExperiencesPage />} />
-                <Route path="/experiences/before-after" element={<BeforeAfterPage />} />
+                <Route path="/experiences/differences" element={<DifferencesPage />} />
                 <Route path="/experiences/taste" element={<TastePage />} />
                 {/* أداة المقاسات صفحة ثابتة برّه الواجهة: أي وصول داخلي لـ /size بنحوّله عليها */}
                 <Route path="/size" element={<SizeToolRedirect />} />

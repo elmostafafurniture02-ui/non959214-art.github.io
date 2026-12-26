@@ -31,11 +31,11 @@ const expPage = (url, title, desc, image) => idx
     .replace('</head>', `<meta property="og:image" content="${ORIGIN}${image}" />\n</head>`);
 const expPages = [
     ['experiences', '/experiences', 'تجارب المتجر | موبيليات المصطفى',
-        'جرّب المتجر قبل ما تشتري: قبل وبعد، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
-        '/photos/before-after/after-kitchen.jpg'],
-    ['experiences/before-after', '/experiences/before-after', 'قبل وبعد | موبيليات المصطفى',
-        'شوف الغرفة فاضية، ودوس «اكتشف التحول» تشوفها بعد التركيب. مطبخ أبيض لامع بتصميم من موبيليات المصطفى.',
-        '/photos/before-after/after-kitchen.jpg'],
+        'جرّب المتجر قبل ما تشتري: الاختلافات الخمسة، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
+        '/photos/diff/cover.jpg'],
+    ['experiences/differences', '/experiences/differences', 'الاختلافات الخمسة | موبيليات المصطفى',
+        'صورتين من المتجر بينهم خمس اختلافات. دوس على الاختلاف، ولما تلاقيهم كلهم تنتقل للمرحلة اللي بعدها.',
+        '/photos/diff/cover.jpg'],
     ['experiences/taste', '/experiences/taste', 'صمم ذوقك | موبيليات المصطفى',
         'اختار نوع الغرفة ولون الحيطة ولون الأثاث، وشوف تصميمات مقترحة من المتجر على ذوقك.',
         '/photos/hero-living-room.jpg'],
