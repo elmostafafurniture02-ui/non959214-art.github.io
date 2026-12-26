@@ -1694,7 +1694,7 @@ function Home() {
                 {/* اللمبة دي بقت بوابة واحدة لكل الترفيه والتجارب: الألعاب وقبل وبعد والخمس أفكار */}
                 <Link to="/experiences" className="store-lamp store-lamp-hero" aria-label="تجارب المتجر وألعابه">
                     <span className="store-lamp-cord" aria-hidden="true" />
-                    <span className="store-lamp-bulb"><span className="store-lamp-txt">جرّب</span></span>
+                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
                 </Link>
                 <div className="store-hero-top">
                     <p className="store-hero-trust">
@@ -3659,7 +3659,7 @@ function ExperiencesEntry() {
             <Link to="/experiences" className="store-exp-entry" aria-label="تجارب المتجر">
                 <span className="store-exp-lamp" aria-hidden="true">
                     <span className="store-lamp-cord" />
-                    <span className="store-lamp-bulb"><span className="store-lamp-txt">جرّب</span></span>
+                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
                 </span>
                 <span className="store-exp-body">
                     <span className="store-exp-eyebrow">تجارب المتجر</span>
