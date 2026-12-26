@@ -18,6 +18,30 @@ fs.writeFileSync('docs/game/index.html', gameHtml);
 fs.mkdirSync('docs/quiz', { recursive: true });
 fs.writeFileSync('docs/quiz/index.html', gameHtml);
 
+// صفحات «تجارب المتجر» و«قبل وبعد»: نفس الصفحة بعنوان ووصف مخصصين لمشاركة الواتساب والفيسبوك.
+const ORIGIN = 'https://elmostafa-furniture.pages.dev';
+const expPage = (url, title, desc, image) => idx
+    .toString('utf8')
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${desc}" />`)
+    .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}" />`)
+    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${desc}" />`)
+    .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${ORIGIN}${url}" />`)
+    .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${ORIGIN}${url}" />`)
+    .replace('</head>', `<meta property="og:image" content="${ORIGIN}${image}" />\n</head>`);
+const expPages = [
+    ['experiences', '/experiences', 'تجارب المتجر | موبيليات المصطفى',
+        'جرّب المتجر قبل ما تشتري: قبل وبعد، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
+        '/photos/before-after/after-kitchen.jpg'],
+    ['experiences/before-after', '/experiences/before-after', 'قبل وبعد | موبيليات المصطفى',
+        'شوف الغرفة فاضية، ودوس «اكتشف التحول» تشوفها بعد التركيب. مطبخ أبيض لامع بتصميم من موبيليات المصطفى.',
+        '/photos/before-after/after-kitchen.jpg'],
+];
+for (const [dir, url, title, desc, image] of expPages) {
+    fs.mkdirSync(`docs/${dir}`, { recursive: true });
+    fs.writeFileSync(`docs/${dir}/index.html`, expPage(url, title, desc, image));
+}
+
 fs.writeFileSync('docs/200.html', idx);   // Surge: fallback للروابط العميقة
 fs.copyFileSync('scripts/404.html', 'docs/404.html');   // صفحة 404 حقيقية بترجع status 404
 // صفحات بتتبني بالجافاسكريبت بس (ملهاش ملف ثابت): بنحط ليها نسخة من index.html

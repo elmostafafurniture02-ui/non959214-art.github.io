@@ -1691,9 +1691,10 @@ function Home() {
                 <DayLight />
                 <div className="store-hero-veil" />
                 <WinterSnow />
-                <Link to="/game" className="store-lamp store-lamp-hero" aria-label="العب معانا">
+                {/* اللمبة دي بقت بوابة واحدة لكل الترفيه والتجارب: الألعاب وقبل وبعد والخمس أفكار */}
+                <Link to="/experiences" className="store-lamp store-lamp-hero" aria-label="تجارب المتجر وألعابه">
                     <span className="store-lamp-cord" aria-hidden="true" />
-                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
+                    <span className="store-lamp-bulb"><span className="store-lamp-txt">جرّب</span></span>
                 </Link>
                 <div className="store-hero-top">
                     <p className="store-hero-trust">
@@ -1726,6 +1727,8 @@ function Home() {
                     <span className="store-codeband-go" aria-hidden="true">←</span>
                 </a>
             </section>
+
+            <ExperiencesEntry />
 
             <section className="store-sec">
                 <div className="store-sec-head">
@@ -3620,6 +3623,191 @@ function RoadGame({ onClose }: { onClose: () => void }) {
     );
 }
 
+/* ---------- تجارب المتجر ---------- */
+// الخمس أفكار اللي طلبتها أم هيما في مكان واحد. «قبل وبعد» شغالة، والباقي بيبان
+// «قريبًا» لحد ما نعملهم واحد ورا التاني.
+type StoreExperience = { key: string; title: string; sub: string; to?: string; icon: 'split' | 'sparkle' | 'palette' | 'tour' | 'grid' };
+
+const EXPERIENCES: StoreExperience[] = [
+    { key: 'before-after', title: 'قبل وبعد', sub: 'الغرفة فاضية… دوس تشوفها بعد التركيب', to: '/experiences/before-after', icon: 'split' },
+    { key: 'dream-room', title: 'اكتشف غرفة أحلامك', sub: 'اختار ستايلك ونطلع لك الغرفة اللي تشبهك', icon: 'sparkle' },
+    { key: 'taste', title: 'صمم ذوقك', sub: 'ألوان وخشب وتفاصيل، وتشوف الشكل قبل التنفيذ', icon: 'palette' },
+    { key: 'showroom', title: 'جولة داخل المعرض', sub: 'لف في المعرض من موبايلك كأنك واقف جوّه', icon: 'tour' },
+    { key: 'mix', title: 'اختار ونَسّق', sub: 'ركّب قطع من المتجر مع بعض في غرفة واحدة', icon: 'grid' },
+];
+
+const EXP_PATHS: Record<StoreExperience['icon'], string> = {
+    split: 'M3.5 4.5h7v15h-7zM13.5 4.5h7v15h-7z',
+    sparkle: 'M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM18.5 16.6l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z',
+    palette: 'M12 3.5a8.5 8.5 0 1 0 0 17h1.4a1.9 1.9 0 0 0 0-3.8h-.9a1.9 1.9 0 0 1 0-3.8h3.9a3.6 3.6 0 0 0 3.6-3.6c0-3.2-3.6-5.8-8-5.8z',
+    tour: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM10 8.6l6 3.4-6 3.4z',
+    grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',
+};
+
+function ExpIcon({ name, size = 22 }: { name: StoreExperience['icon']; size?: number }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d={EXP_PATHS[name]} />
+        </svg>
+    );
+}
+
+// مدخل واحد في الرئيسية بنفس ستايل لمبة «العب» المعلّقة.
+function ExperiencesEntry() {
+    return (
+        <section className="store-sec store-exp-sec">
+            <Link to="/experiences" className="store-exp-entry" aria-label="تجارب المتجر">
+                <span className="store-exp-lamp" aria-hidden="true">
+                    <span className="store-lamp-cord" />
+                    <span className="store-lamp-bulb"><span className="store-lamp-txt">جرّب</span></span>
+                </span>
+                <span className="store-exp-body">
+                    <span className="store-exp-eyebrow">تجارب المتجر</span>
+                    <span className="store-exp-title">جرّب المتجر قبل ما تشتري</span>
+                    <span className="store-exp-sub">قبل وبعد، اكتشف غرفة أحلامك، صمم ذوقك، جولة في المعرض، ونسّق بنفسك</span>
+                </span>
+                <span className="store-exp-go" aria-hidden="true">←</span>
+            </Link>
+        </section>
+    );
+}
+
+function ExperiencesPage() {
+    usePageMeta({
+        title: `تجارب المتجر | ${SITE_NAME}`,
+        description: 'جرّب المتجر قبل ما تشتري: قبل وبعد، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
+        image: BA_PAIR.after,
+    });
+    const featured = EXPERIENCES.find((e) => e.to)!;
+    const rest = EXPERIENCES.filter((e) => !e.to);
+    return (
+        <Shell>
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><span>تجارب المتجر</span></nav>
+            <h1 className="store-title">تجارب المتجر</h1>
+            <p className="store-lead">أفكار تخليك تشوف أثاثك قبل ما تطلبه. بنفتحهم واحد ورا التاني.</p>
+            <Link to={featured.to!} className="store-expcard store-expcard-featured">
+                <img className="store-expcard-img" src={BA_PAIR.after} alt="" />
+                <span className="store-expcard-body">
+                    <span className="store-expcard-title">{featured.title}</span>
+                    <span className="store-expcard-sub">{featured.sub}</span>
+                    <span className="store-expcard-tag">ابدأ</span>
+                </span>
+            </Link>
+            <h2 className="store-sec-title store-exp-h2">الألعاب</h2>
+            <p className="store-sec-sub store-exp-h2sub">العبتين اللي في المتجر، من نفس المكان.</p>
+            <div className="store-exp-grid">
+                <Link to="/game" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
+                    <span className="store-expcard-title">ذوقك إيه؟</span>
+                    <span className="store-expcard-sub">اختار ركنه وغرفة نوم وسفره ومطبخ، والكاميرا تدخل بيتك</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
+                <Link to="/?game=road" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
+                    <span className="store-expcard-title">وصّل الأثاث لبيتك</span>
+                    <span className="store-expcard-sub">سوق عربية الأثاث من المعرض لبيتك في ١٠ ثواني</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
+            </div>
+            <h2 className="store-sec-title store-exp-h2">تجارب جاية</h2>
+            <p className="store-sec-sub store-exp-h2sub">بنفتحهم واحد ورا التاني.</p>
+            <div className="store-exp-grid">
+                {rest.map((exp) => (
+                    <div key={exp.key} className="store-expcard store-expcard-wait">
+                        <span className="store-expcard-icon"><ExpIcon name={exp.icon} size={24} /></span>
+                        <span className="store-expcard-title">{exp.title}</span>
+                        <span className="store-expcard-sub">{exp.sub}</span>
+                        <span className="store-expcard-tag store-expcard-soon">قريبًا</span>
+                    </div>
+                ))}
+            </div>
+        </Shell>
+    );
+}
+
+// غرفة المطبخ: الصورة الفاضية اللي بعتتها أم هيما، والصورة بعد التركيب على تصميم
+// موديل MOS1948 (أبيض لامع + سطح خشب). أي غرفة جديدة تتضاف هنا بنفس الشكل.
+const BA_PAIR = {
+    before: '/photos/before-after/before-kitchen.jpg',
+    after: '/photos/before-after/after-kitchen.jpg',
+    code: 'MOS1948',
+    productId: 'mos-1948',
+};
+
+function BeforeAfterWidget() {
+    const [p, setP] = useState(0);
+    const [anim, setAnim] = useState(false);
+    const [drag, setDrag] = useState(false);
+    const [shineKey, setShineKey] = useState(0);
+    const frame = useRef<HTMLDivElement | null>(null);
+    const revealed = p > 0.99;
+
+    const fromX = (clientX: number) => {
+        const el = frame.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const ratio = (clientX - r.left) / Math.max(1, r.width);
+        setP(Math.min(1, Math.max(0, 1 - ratio)));
+    };
+    const reveal = () => { setAnim(true); setShineKey((n) => n + 1); setP(1); };
+    const reset = () => { setAnim(true); setShineKey((n) => n + 1); setP(0); };
+
+    return (
+        <div className={`ba${anim ? ' ba-anim' : ''}${drag ? ' ba-dragging' : ''}${revealed ? ' ba-done' : ''}`} style={{ ['--p' as any]: p }}>
+            <div
+                ref={frame}
+                className="ba-frame"
+                role="group"
+                aria-label="مقارنة قبل وبعد"
+                onPointerDown={(e) => { setAnim(false); setDrag(true); e.currentTarget.setPointerCapture(e.pointerId); fromX(e.clientX); }}
+                onPointerMove={(e) => { if (drag) fromX(e.clientX); }}
+                onPointerUp={() => { setDrag(false); setAnim(true); }}
+                onPointerCancel={() => { setDrag(false); setAnim(true); }}
+            >
+                <img className="ba-img" src={BA_PAIR.before} alt="المكان فاضي قبل التركيب" draggable={false} />
+                <div className="ba-after">
+                    <img className="ba-img ba-after-img" src={BA_PAIR.after} alt="نفس المكان بعد تركيب المطبخ" draggable={false} />
+                </div>
+                <span className="ba-edge" aria-hidden="true" style={{ opacity: p > 0.004 && p < 0.996 ? 1 : 0 }} />
+                <span className="ba-shine" key={shineKey} aria-hidden="true" />
+                <span className="ba-chip ba-chip-before">قبل</span>
+                <span className="ba-chip ba-chip-after">بعد</span>
+            </div>
+            <div className="ba-actions">
+                {revealed
+                    ? <button type="button" className="store-btn store-btn-ghost ba-cta" onClick={reset}>رجّع الصورة الفاضية</button>
+                    : <button type="button" className="store-btn store-btn-gold ba-cta" onClick={reveal}><ExpIcon name="sparkle" size={18} /> اكتشف التحول</button>}
+                <p className="ba-hint">اسحب بإيدك على الصورة تقدر تقارن بنفسك</p>
+            </div>
+        </div>
+    );
+}
+
+function BeforeAfterPage() {
+    usePageMeta({
+        title: `قبل وبعد | ${SITE_NAME}`,
+        description: 'شوف الغرفة فاضية، ودوس «اكتشف التحول» تشوفها بعد التركيب. مطبخ أبيض لامع بتصميم من موبيليات المصطفى.',
+        image: BA_PAIR.after,
+    });
+    const waHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`السلام عليكم، شفت «قبل وبعد» في المتجر وعايز أعرف تفاصيل المطبخ ${BA_PAIR.code}`)}`;
+    return (
+        <Shell>
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>قبل وبعد</span></nav>
+            <div className="ba-head">
+                <h1 className="store-title">قبل وبعد</h1>
+                <p className="store-lead">نفس المساحة قبل التركيب وبعده. دوس «اكتشف التحول» وشوف الفرق.</p>
+            </div>
+            <BeforeAfterWidget />
+            <div className="ba-meta">
+                <p className="ba-code">المطبخ على تصميم <Link to={`/product/${BA_PAIR.productId}`}>{BA_PAIR.code}</Link></p>
+                <p className="ba-note">ده تصور للشكل النهائي. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.</p>
+                <a className="store-btn store-btn-gold" href={waHref} target="_blank" rel="noopener noreferrer">عايز مطبخ زي ده؟ كلمنا على واتساب</a>
+                <Link className="store-all" to="/experiences">شوف باقي التجارب ←</Link>
+            </div>
+        </Shell>
+    );
+}
+
 /* ---------- app ---------- */
 
 // التنقّل جوّه الموقع بيفضل واقف عند نفس مكان السكرول، فلما تدوس على صورة موديل بتفتح الصفحة
@@ -3659,6 +3847,8 @@ export function App() {
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/game" element={<GamePage />} />
                 <Route path="/quiz" element={<GamePage />} />
+                <Route path="/experiences" element={<ExperiencesPage />} />
+                <Route path="/experiences/before-after" element={<BeforeAfterPage />} />
                 {/* أداة المقاسات صفحة ثابتة برّه الواجهة: أي وصول داخلي لـ /size بنحوّله عليها */}
                 <Route path="/size" element={<SizeToolRedirect />} />
                 <Route path="/size/*" element={<SizeToolRedirect />} />
