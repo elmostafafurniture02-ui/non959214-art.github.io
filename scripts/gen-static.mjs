@@ -110,6 +110,7 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
         // تجارب المتجر (صفحات React ليها ملفات ثابتة في postbuild)
         `${ORIGIN}/experiences/`,
         `${ORIGIN}/experiences/before-after/`,
+        `${ORIGIN}/experiences/taste/`,
         ...cats.map((id) => `${ORIGIN}/category/${id}/`),
         ...products.map((p) => `${ORIGIN}/product/${p.id}/`),
     ];

@@ -36,6 +36,9 @@ const expPages = [
     ['experiences/before-after', '/experiences/before-after', 'قبل وبعد | موبيليات المصطفى',
         'شوف الغرفة فاضية، ودوس «اكتشف التحول» تشوفها بعد التركيب. مطبخ أبيض لامع بتصميم من موبيليات المصطفى.',
         '/photos/before-after/after-kitchen.jpg'],
+    ['experiences/taste', '/experiences/taste', 'صمم ذوقك | موبيليات المصطفى',
+        'اختار نوع الغرفة ولون الحيطة ولون الأثاث، وشوف تصميمات مقترحة من المتجر على ذوقك.',
+        '/photos/hero-living-room.jpg'],
 ];
 for (const [dir, url, title, desc, image] of expPages) {
     fs.mkdirSync(`docs/${dir}`, { recursive: true });

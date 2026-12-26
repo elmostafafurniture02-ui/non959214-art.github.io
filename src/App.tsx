@@ -3631,7 +3631,7 @@ type StoreExperience = { key: string; title: string; sub: string; to?: string; i
 const EXPERIENCES: StoreExperience[] = [
     { key: 'before-after', title: 'قبل وبعد', sub: 'الغرفة فاضية… دوس تشوفها بعد التركيب', to: '/experiences/before-after', icon: 'split' },
     { key: 'dream-room', title: 'اكتشف غرفة أحلامك', sub: 'اختار ستايلك ونطلع لك الغرفة اللي تشبهك', icon: 'sparkle' },
-    { key: 'taste', title: 'صمم ذوقك', sub: 'ألوان وخشب وتفاصيل، وتشوف الشكل قبل التنفيذ', icon: 'palette' },
+    { key: 'taste', title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette' },
     { key: 'showroom', title: 'جولة داخل المعرض', sub: 'لف في المعرض من موبايلك كأنك واقف جوّه', icon: 'tour' },
     { key: 'mix', title: 'اختار ونَسّق', sub: 'ركّب قطع من المتجر مع بعض في غرفة واحدة', icon: 'grid' },
 ];
@@ -3678,8 +3678,8 @@ function ExperiencesPage() {
         description: 'جرّب المتجر قبل ما تشتري: قبل وبعد، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
         image: BA_PAIR.after,
     });
-    const featured = EXPERIENCES.find((e) => e.to)!;
-    const rest = EXPERIENCES.filter((e) => !e.to);
+    const featured = EXPERIENCES.find((e) => e.key === 'before-after')!;
+    const rest = EXPERIENCES.filter((e) => e.key !== featured.key);
     return (
         <Shell>
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><span>تجارب المتجر</span></nav>
@@ -3709,17 +3709,22 @@ function ExperiencesPage() {
                     <span className="store-expcard-tag">العب</span>
                 </Link>
             </div>
-            <h2 className="store-sec-title store-exp-h2">تجارب جاية</h2>
-            <p className="store-sec-sub store-exp-h2sub">بنفتحهم واحد ورا التاني.</p>
+            <h2 className="store-sec-title store-exp-h2">تجارب تانية</h2>
+            <p className="store-sec-sub store-exp-h2sub">اللي جاهز بيفتح، واللي لسه بيبان «قريبًا».</p>
             <div className="store-exp-grid">
-                {rest.map((exp) => (
-                    <div key={exp.key} className="store-expcard store-expcard-wait">
-                        <span className="store-expcard-icon"><ExpIcon name={exp.icon} size={24} /></span>
-                        <span className="store-expcard-title">{exp.title}</span>
-                        <span className="store-expcard-sub">{exp.sub}</span>
-                        <span className="store-expcard-tag store-expcard-soon">قريبًا</span>
-                    </div>
-                ))}
+                {rest.map((exp) => {
+                    const inner = (
+                        <>
+                            <span className="store-expcard-icon"><ExpIcon name={exp.icon} size={24} /></span>
+                            <span className="store-expcard-title">{exp.title}</span>
+                            <span className="store-expcard-sub">{exp.sub}</span>
+                            <span className={exp.to ? 'store-expcard-tag' : 'store-expcard-tag store-expcard-soon'}>{exp.to ? 'ابدأ' : 'قريبًا'}</span>
+                        </>
+                    );
+                    return exp.to
+                        ? <Link key={exp.key} to={exp.to} className="store-expcard store-expcard-live">{inner}</Link>
+                        : <div key={exp.key} className="store-expcard store-expcard-wait">{inner}</div>;
+                })}
             </div>
         </Shell>
     );
@@ -3808,6 +3813,156 @@ function BeforeAfterPage() {
     );
 }
 
+/* ---------- صمم ذوقك ---------- */
+// العميل بيختار الغرفة ولون الحيطة ولون الأثاث، والتصميمات المقترحة بتتغير على طول
+// من منتجات المتجر نفسها (بالاسم واللون)، ومفيش أي حاجة مخترعة.
+const TASTE_ROOMS = [
+    { id: '722', name: 'غرفة نوم', img: '/photos/bedroom/b02.jpg' },
+    { id: '730', name: 'صالون', img: '/photos/salon/a57.jpg' },
+    { id: '724', name: 'ركنة', img: '/photos/corner/r01.jpg' },
+    { id: '721', name: 'سفرة', img: '/photos/dining/d03.jpg' },
+    { id: '720', name: 'مطبخ', img: '/photos/kitchen/k03.jpg' },
+    { id: '723', name: 'نوم أطفال', img: '/photos/kids/n01.jpg' },
+    { id: '728', name: 'مكتب', img: '/photos/desk/m01.jpg' },
+    { id: '725', name: 'انتريه', img: '/photos/salon/a03.jpg' },
+];
+const TASTE_WALLS = [
+    { name: 'أبيض', hex: '#f2efe9' },
+    { name: 'بيج', hex: '#e3d8c6' },
+    { name: 'رمادي فاتح', hex: '#d3d3cf' },
+    { name: 'رمادي', hex: '#9b9b98' },
+    { name: 'أخضر زيتي', hex: '#6d7d68' },
+    { name: 'أزرق هادي', hex: '#8ea3b6' },
+    { name: 'ترابي', hex: '#c8a684' },
+    { name: 'وردي فاتح', hex: '#e6cdcd' },
+];
+const TASTE_FURN = [
+    { name: 'أبيض', hex: '#f4f3f0', words: ['أبيض', 'ابيض'] },
+    { name: 'كريمي', hex: '#ece2cf', words: ['كريمي', 'أوف وايت'] },
+    { name: 'بيج', hex: '#cbb79a', words: ['بيج'] },
+    { name: 'خشب فاتح', hex: '#bb8f61', words: ['خشب', 'فاتح'] },
+    { name: 'بني', hex: '#6d4b30', words: ['بني', 'غامق'] },
+    { name: 'رمادي', hex: '#8b8b8b', words: ['رمادي'] },
+    { name: 'أسود', hex: '#1d1d1f', words: ['أسود', 'اسود'] },
+    { name: 'أخضر', hex: '#4e6b56', words: ['أخضر', 'اخضر'] },
+];
+
+const codeOf = (p: any) => {
+    const m = String(p && p.name ? p.name : '').match(/MOS\s*\d+[A-Z]?/i);
+    return m ? m[0].replace(/\s+/g, '') : String(p && p.id ? p.id : '').toUpperCase();
+};
+
+function TastePage() {
+    usePageMeta({
+        title: `صمم ذوقك | ${SITE_NAME}`,
+        description: 'اختار نوع الغرفة ولون الحيطة ولون الأثاث، وشوف تصميمات مقترحة من المتجر على ذوقك.',
+        image: phHero,
+    });
+    const [room, setRoom] = useState('722');
+    const [wall, setWall] = useState(1);
+    const [furn, setFurn] = useState(3);
+
+    const picks = useMemo(() => {
+        const words = TASTE_FURN[furn].words;
+        const pool = products.filter((p) => p.categoryId === room);
+        const score = (p: any) => {
+            const hay = `${p.name || ''} ${p.short || ''}`;
+            let sc = 0;
+            for (const w of words) if (hay.includes(w)) sc += 2;
+            for (const c of (p.colors || [])) {
+                const nm = typeof c === 'string' ? c : (c && c.name) || '';
+                if (nm && words.some((w) => nm.includes(w))) sc += 1;
+            }
+            return sc;
+        };
+        const num = (p: any) => Number(String(p.id).replace(/\D/g, ''));
+        return [...pool].sort((a, b) => score(b) - score(a) || num(b) - num(a)).slice(0, 6);
+    }, [room, furn]);
+
+    const roomName = TASTE_ROOMS.find((r) => r.id === room)!.name;
+    const wallC = TASTE_WALLS[wall];
+    const furnC = TASTE_FURN[furn];
+    const hero = picks[0];
+    const waHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`السلام عليكم، صممت ذوقي في المتجر: ${roomName}، حيطة ${wallC.name}، أثاث ${furnC.name}. عايز أعرف التفاصيل`)}`;
+
+    return (
+        <Shell>
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>صمم ذوقك</span></nav>
+            <div className="taste-head">
+                <h1 className="store-title">صمم ذوقك</h1>
+                <p className="store-lead">اختار الغرفة، ولون الحيطة، ولون الأثاث… والتصميمات بتتغير معاك على طول.</p>
+            </div>
+
+            <section className="taste-step">
+                <p className="taste-step-n">١ · نوع الغرفة</p>
+                <div className="taste-rooms">
+                    {TASTE_ROOMS.map((r) => (
+                        <button key={r.id} type="button" className={`taste-room${room === r.id ? ' is-on' : ''}`} onClick={() => setRoom(r.id)} aria-pressed={room === r.id}>
+                            <img src={r.img} alt="" />
+                            <span>{r.name}</span>
+                        </button>
+                    ))}
+                </div>
+            </section>
+
+            <section className="taste-step">
+                <p className="taste-step-n">٢ · لون الحيطة</p>
+                <div className="taste-swatches">
+                    {TASTE_WALLS.map((w, i) => (
+                        <button key={w.name} type="button" className={`taste-swatch${wall === i ? ' is-on' : ''}`} onClick={() => setWall(i)} aria-pressed={wall === i}>
+                            <span className="taste-swatch-dot" style={{ background: w.hex }} />
+                            <span className="taste-swatch-nm">{w.name}</span>
+                        </button>
+                    ))}
+                </div>
+            </section>
+
+            <section className="taste-step">
+                <p className="taste-step-n">٣ · لون الأثاث</p>
+                <div className="taste-swatches">
+                    {TASTE_FURN.map((f, i) => (
+                        <button key={f.name} type="button" className={`taste-swatch${furn === i ? ' is-on' : ''}`} onClick={() => setFurn(i)} aria-pressed={furn === i}>
+                            <span className="taste-swatch-dot" style={{ background: f.hex }} />
+                            <span className="taste-swatch-nm">{f.name}</span>
+                        </button>
+                    ))}
+                </div>
+            </section>
+
+            {hero && (
+                <section className="taste-result">
+                    <div className="taste-preview" style={{ background: wallC.hex }}>
+                        <span className="taste-floor" aria-hidden="true" />
+                        <div className="taste-frame"><img src={hero.image} alt={hero.name} /></div>
+                        <div className="taste-tags">
+                            <span>{roomName}</span>
+                            <span><i className="taste-dot" style={{ background: wallC.hex }} aria-hidden="true" />حيطة {wallC.name}</span>
+                            <span><i className="taste-dot" style={{ background: furnC.hex }} aria-hidden="true" />أثاث {furnC.name}</span>
+                        </div>
+                    </div>
+                    <p className="taste-note">ده شكل القطعة على لون الحيطة اللي اخترته. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.</p>
+                    <div className="taste-actions">
+                        <Link to={`/product/${hero.id}`} className="store-btn store-btn-gold">شوف الموديل {codeOf(hero)}</Link>
+                        <a className="store-btn store-btn-ghost" href={waHref} target="_blank" rel="noopener noreferrer">عايز التصميم ده؟ كلمنا</a>
+                    </div>
+                </section>
+            )}
+
+            <h2 className="store-sec-title store-exp-h2">تصميمات مقترحة</h2>
+            <p className="store-sec-sub store-exp-h2sub">من {roomName} وبألوان قريبة من اختيارك — غيّر لون الأثاث فوق وبتتغير.</p>
+            <div className="taste-grid">
+                {picks.map((p) => (
+                    <Link key={p.id} to={`/product/${p.id}`} className="taste-card">
+                        <img src={p.image} alt={p.name} />
+                        <span className="taste-card-nm">{p.name}</span>
+                    </Link>
+                ))}
+            </div>
+            {!picks.length && <p className="taste-note">مفيش موديلات في القسم ده لسه.</p>}
+        </Shell>
+    );
+}
+
 /* ---------- app ---------- */
 
 // التنقّل جوّه الموقع بيفضل واقف عند نفس مكان السكرول، فلما تدوس على صورة موديل بتفتح الصفحة
@@ -3849,6 +4004,7 @@ export function App() {
                 <Route path="/quiz" element={<GamePage />} />
                 <Route path="/experiences" element={<ExperiencesPage />} />
                 <Route path="/experiences/before-after" element={<BeforeAfterPage />} />
+                <Route path="/experiences/taste" element={<TastePage />} />
                 {/* أداة المقاسات صفحة ثابتة برّه الواجهة: أي وصول داخلي لـ /size بنحوّله عليها */}
                 <Route path="/size" element={<SizeToolRedirect />} />
                 <Route path="/size/*" element={<SizeToolRedirect />} />

@@ -1796,3 +1796,62 @@ body { background: #0d0d0f; }
     .store-exp-lamp { animation: none; }
     .ba-after, .ba-edge, .ba-after-img, .ba-anim .ba-shine { transition: none; animation: none; }
 }
+
+/* ---------- صمم ذوقك ---------- */
+.taste-head { text-align: center; }
+.taste-step { margin-top: 18px; }
+.taste-step-n { margin-bottom: 8px; color: var(--gold); font-size: 12.5px; font-weight: 800; }
+.taste-rooms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.taste-room {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 4px 8px;
+    border-radius: 14px; border: 1px solid var(--line); background: var(--card-2);
+    color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+.taste-room img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.taste-room.is-on { border-color: var(--gold); background: rgba(212, 184, 127, 0.14); }
+.taste-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.taste-swatch {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 8px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card-2);
+    color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.taste-swatch-dot { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); flex: 0 0 auto; }
+.taste-swatch.is-on { border-color: var(--gold); background: rgba(212, 184, 127, 0.16); }
+.taste-swatch.is-on .taste-swatch-dot { box-shadow: 0 0 0 2px rgba(212, 184, 127, 0.75); }
+
+.taste-result { margin-top: 20px; }
+.taste-preview {
+    position: relative; border-radius: 20px; padding: 18px 18px 50px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14); transition: background 0.35s ease;
+}
+.taste-floor {
+    position: absolute; inset-inline: 0; bottom: 0; height: 46px;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 52px),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.24));
+}
+.taste-frame { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.taste-frame img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.taste-tags { position: absolute; inset-inline: 14px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 1; }
+.taste-tags span {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: rgba(13, 13, 15, 0.62); border: 1px solid rgba(255, 255, 255, 0.18); color: #fff;
+    backdrop-filter: blur(6px);
+}
+.taste-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.55); flex: 0 0 auto; }
+.taste-note { margin-top: 10px; color: var(--ink-2); font-size: 12px; line-height: 1.8; text-align: center; }
+.taste-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.taste-actions .store-btn { flex: 1 1 160px; max-width: 270px; min-height: 46px; }
+.taste-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.taste-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.taste-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.taste-card-nm { display: block; padding: 8px 9px 10px; font-size: 11.5px; line-height: 1.5; }
+@media (min-width: 720px) {
+    .taste-rooms { grid-template-columns: repeat(8, 1fr); }
+    .taste-grid { grid-template-columns: repeat(3, 1fr); }
+    .taste-preview { max-width: 620px; margin: 0 auto; }
+}
+@media (max-width: 380px) {
+    .taste-rooms { grid-template-columns: repeat(2, 1fr); }
+}
