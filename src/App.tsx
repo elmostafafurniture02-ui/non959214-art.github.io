@@ -473,6 +473,8 @@ const IconClose = ({ size }: { size?: number }) => svg(<><path d="M6 6l12 12" />
 const IconPin = ({ size }: { size?: number }) => svg(<><path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21z" /><circle cx="12" cy="10.5" r="2.3" /></>, size);
 const IconClock = ({ size }: { size?: number }) => svg(<><circle cx="12" cy="12" r="8" /><path d="M12 8v4.2l2.6 1.6" /></>, size);
 const IconBolt = ({ size }: { size?: number }) => svg(<path d="M13.5 3 5.5 13.2h5l-1 7.8 8-10.2h-5z" />, size);
+// شهادة الضمان: درع وعليه علامة صح
+const IconShield = ({ size = 18 }: { size?: number }) => svg(<><path d="M12 3.4 5.6 6v5.5c0 4.2 2.7 7.2 6.4 8.8 3.7-1.6 6.4-4.6 6.4-8.8V6z" /><path d="m9 12 2.1 2.1 4-4.2" /></>, size);
 const IconBag = ({ size }: { size?: number }) => svg(<><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6.2a3 3 0 0 1 6 0V8" /></>, size);
 const IconGame = ({ size }: { size?: number }) => svg(<><path d="M7 8.5h10a4.5 4.5 0 0 1 4.4 5.4l-.6 3a3 3 0 0 1-5.2 1.4l-1-1.1a2 2 0 0 0-3 0l-1 1.1a3 3 0 0 1-5.2-1.4l-.6-3A4.5 4.5 0 0 1 7 8.5z" /><path d="M9 12v2.4M7.8 13.2h2.4" /><circle cx="15.6" cy="12.6" r="0.9" /><circle cx="17.6" cy="14.4" r="0.9" /></>, size);
 const IconDownload = ({ size }: { size?: number }) => svg(<><path d="M12 4v10.4" /><path d="m8.2 10.8 3.8 3.8 3.8-3.8" /><path d="M5.5 19.5h13" /></>, size);
@@ -2151,6 +2153,12 @@ function ProductPage({ product }: { product: Product }) {
                     </button>
                     <a className="store-wa store-wa-wide" href={store.whatsappLink} target="_blank" rel="noopener noreferrer">
                         <IconWhatsApp size={18} /> اسأل على واتساب
+                    </a>
+                    {/* شهادة الضمان: بتفتح الـPDF من على الموقع نفسه، تحت بيانات المنتج وجنب زرار الواتساب */}
+                    <a className="pdp-warranty" href="/warranty.pdf" target="_blank" rel="noopener noreferrer">
+                        <IconShield size={17} />
+                        <span>الضمان</span>
+                        <span className="pdp-warranty-note">شهادة ضمان ١٠ سنين على كل قطعة</span>
                     </a>
                     {notice && <p className="pdp-notice">{notice} — <Link to="/cart">افتح السلة</Link></p>}
                 </section>

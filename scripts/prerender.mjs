@@ -193,7 +193,8 @@ export function productBody(p, ctx) {
             (cat ? `<p class="pdp-short">القسم: <a href="/category/${esc(cat.id)}/">${esc(cat.name)}</a></p>` : '') +
             `<section class="pdp-order" id="order"><p class="pdp-order-tag">اطلب الموديل</p><h2 class="pdp-order-name">${esc(name)}</h2>` +
             `<a class="pdp-buy" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">اطلب الآن</a>` +
-            `<a class="store-wa store-wa-wide" href="${esc(ctx.whatsappLink)}" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a></section>` +
+            `<a class="store-wa store-wa-wide" href="${esc(ctx.whatsappLink)}" target="_blank" rel="noopener noreferrer">اسأل على واتساب</a>` +
+            `<a class="pdp-warranty" href="/warranty.pdf" target="_blank" rel="noopener noreferrer">الضمان — شهادة ضمان ١٠ سنين على كل قطعة</a></section>` +
             gallery +
             catsBlock(ctx) +
             `</div>`,
