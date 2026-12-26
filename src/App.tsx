@@ -3632,7 +3632,7 @@ const EXPERIENCES: StoreExperience[] = [
     { key: 'differences', title: 'الاختلافات الخمسة', sub: 'لاقي ٥ اختلافات بين الصورتين وانتقل للمرحلة اللي بعدها', to: '/experiences/differences', icon: 'split' },
     { key: 'dream-room', title: 'اكتشف غرفة أحلامك', sub: 'اختار ستايلك ونطلع لك الغرفة اللي تشبهك', icon: 'sparkle' },
     { key: 'taste', title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette' },
-    { key: 'showroom', title: 'جولة داخل المعرض', sub: 'لف في المعرض من موبايلك كأنك واقف جوّه', icon: 'tour' },
+    { key: 'showroom', title: 'جولة داخل المعرض', sub: 'لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك', to: '/experiences/tour', icon: 'tour' },
     { key: 'mix', title: 'اختار ونَسّق', sub: 'ركّب قطع من المتجر مع بعض في غرفة واحدة', icon: 'grid' },
 ];
 
@@ -3929,6 +3929,188 @@ function DifferencesPage() {
     );
 }
 
+/* ---------- جولة داخل المعرض ---------- */
+// العميل بيمشي قسم قسم زي المحل الحقيقي، بيدوس «عجبتني» على اللي يعجبه،
+// وفي الآخر بتطلعله لستة بالقطع بالكود وزرار واحد يبعتها على واتساب المتجر.
+const TOUR_KEY = 'store-tour-liked';
+const TOUR_PER = 8;
+
+type TourSection = { id: string; name: string; items: Product[] };
+
+function tourCleanName(p: Product): string {
+    return String(p.name || '').replace(/MOS\s*\d+[A-Z]?/i, '').replace(/\s+/g, ' ').trim() || p.name;
+}
+
+function readTourLiked(): string[] {
+    try {
+        const v = JSON.parse(window.localStorage.getItem(TOUR_KEY) || '[]');
+        return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+    } catch { return []; }
+}
+
+function TourPage() {
+    const sections = useMemo<TourSection[]>(() => orderedCategories
+        .map((c) => ({
+            id: String(c.id),
+            name: c.name,
+            items: products
+                .filter((p) => String(p.categoryId) === String(c.id) && !!p.image)
+                .slice()
+                .sort((a, b) => Number(String(b.id).replace(/\D/g, '')) - Number(String(a.id).replace(/\D/g, '')))
+                .slice(0, TOUR_PER),
+        }))
+        .filter((s) => s.items.length > 0), []);
+
+    const byId = useMemo(() => {
+        const map = new Map<string, Product>();
+        products.forEach((p) => map.set(p.id, p));
+        return map;
+    }, []);
+
+    const [stage, setStage] = useState<'intro' | 'walk' | 'between' | 'done'>('intro');
+    const [sec, setSec] = useState(0);
+    const [idx, setIdx] = useState(0);
+    const [liked, setLiked] = useState<string[]>(() => readTourLiked());
+
+    const total = sections.reduce((n, s) => n + s.items.length, 0);
+    const section = sections[sec];
+    const item = section ? section.items[idx] : undefined;
+    const seen = sections.slice(0, sec).reduce((n, s) => n + s.items.length, 0) + idx + 1;
+    const likedProducts = liked.map((id) => byId.get(id)).filter(Boolean) as Product[];
+
+    usePageMeta({
+        title: `جولة داخل المعرض | ${SITE_NAME}`,
+        description: 'امشي في المعرض قسم قسم زي المحل، دوس «عجبتني» على اللي يعجبك، وابعت لستة اللي عجبك بالكود على واتساب المتجر.',
+        image: (sections[0] && sections[0].items[0] && sections[0].items[0].image) || '/photos/hero-living-room.jpg',
+    });
+
+    const toggle = (id: string) => {
+        setLiked((prev) => {
+            const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+            try { window.localStorage.setItem(TOUR_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+            return next;
+        });
+    };
+
+    const nextItem = () => {
+        if (!section) return;
+        if (idx + 1 < section.items.length) { setIdx(idx + 1); return; }
+        if (sec + 1 < sections.length) { setStage('between'); return; }
+        setStage('done');
+    };
+
+    const nextSection = () => {
+        if (sec + 1 >= sections.length) { setStage('done'); return; }
+        setSec(sec + 1);
+        setIdx(0);
+        setStage('walk');
+    };
+
+    const restart = () => { setSec(0); setIdx(0); setStage('walk'); };
+
+    const waText = likedProducts.length
+        ? 'السلام عليكم، عملت جولة في المعرض وعجبني:\n'
+            + likedProducts.map((p) => `• ${tourCleanName(p)} — ${codeOf(p)}`).join('\n')
+            + '\nممكن أعرف التفاصيل؟'
+        : '';
+    const waHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(waText)}`;
+
+    return (
+        <Shell>
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>جولة داخل المعرض</span></nav>
+
+            {stage === 'intro' && (
+                <section className="tour-intro">
+                    <h1 className="store-title">جولة داخل المعرض</h1>
+                    <p className="store-lead">هنتحرك قسم قسم زي ما إنت ماشي في المحل. أي قطعة تعجبك دوس «عجبتني»، وفي آخر الجولة هنطلّعلك لستة بكل اللي عجبك بالكود، وتبعتها لنا على واتساب بزرار واحد.</p>
+                    <ul className="tour-steps">
+                        <li><span className="tour-num">{arabicNum(1)}</span> بنمشي قسم قسم: {sections.map((s) => s.name).slice(0, 5).join(' · ')} وكمان.</li>
+                        <li><span className="tour-num">{arabicNum(2)}</span> كل قطعة تعجبك، دوس «عجبتني» وهنحفظها لك.</li>
+                        <li><span className="tour-num">{arabicNum(3)}</span> في الآخر لستة بالكود، وزرار يبعتها على واتساب. تقدر تخلص في أي وقت.</li>
+                    </ul>
+                    <button type="button" className="store-btn store-btn-gold tour-start" onClick={() => { setSec(0); setIdx(0); setStage('walk'); }}>يلا نبدأ الجولة</button>
+                    <p className="tour-meta">{arabicNum(sections.length)} أقسام · {arabicNum(total)} موديل</p>
+                </section>
+            )}
+
+            {stage === 'walk' && section && item && (
+                <section className="tour-walk">
+                    <div className="tour-top">
+                        <span className="tour-sec">قسم {section.name} · {arabicNum(idx + 1)} من {arabicNum(section.items.length)}</span>
+                        <button type="button" className="tour-finish" onClick={() => setStage('done')}>خلصت الجولة</button>
+                    </div>
+                    <div className="tour-progress" aria-hidden="true"><span style={{ width: `${Math.round((seen / Math.max(1, total)) * 100)}%` }} /></div>
+                    <div className="tour-card">
+                        <img className="tour-img" src={item.image} alt={tourCleanName(item)} draggable={false} />
+                        <div className="tour-body">
+                            <span className="tour-code">{codeOf(item)}</span>
+                            <h2 className="tour-name">{tourCleanName(item)}</h2>
+                            {item.short && <p className="tour-short">{item.short}</p>}
+                        </div>
+                    </div>
+                    <div className="tour-actions">
+                        <button
+                            type="button"
+                            className={liked.includes(item.id) ? 'tour-like tour-like-on' : 'tour-like'}
+                            onClick={() => toggle(item.id)}
+                            aria-pressed={liked.includes(item.id)}
+                        >
+                            <span aria-hidden="true">{liked.includes(item.id) ? '♥' : '♡'}</span> عجبتني
+                        </button>
+                        <button type="button" className="store-btn store-btn-gold tour-next" onClick={nextItem}>اللي بعده ←</button>
+                    </div>
+                    <div className="tour-under">
+                        {idx > 0 && <button type="button" className="tour-back" onClick={() => setIdx(idx - 1)}>↩ اللي فات</button>}
+                        <span className="tour-liked-count">عجبك {arabicNum(liked.length)} قطعة</span>
+                    </div>
+                </section>
+            )}
+
+            {stage === 'between' && section && (
+                <section className="tour-between">
+                    <p className="store-eyebrow">خلصت قسم {section.name}</p>
+                    <h2 className="tour-between-h">يلا ندخل {sections[sec + 1] ? sections[sec + 1].name : 'آخر قسم'}</h2>
+                    <p className="store-lead">عجبك لحد دلوقتي {arabicNum(liked.length)} قطعة. تقدر تكمّل، أو تشوف اللستة وتخلص.</p>
+                    <button type="button" className="store-btn store-btn-gold tour-start" onClick={nextSection}>كمّل للقسم اللي بعده</button>
+                    <button type="button" className="tour-linkbtn" onClick={() => setStage('done')}>شوف اللستة اللي عجبتني</button>
+                </section>
+            )}
+
+            {stage === 'done' && (
+                <section className="tour-done">
+                    <h1 className="store-title">خلصت الجولة</h1>
+                    {likedProducts.length > 0 ? (
+                        <>
+                            <p className="store-lead">القطع اللي عجبتك: {arabicNum(likedProducts.length)}</p>
+                            <ul className="tour-list">
+                                {likedProducts.map((p) => (
+                                    <li key={p.id} className="tour-row">
+                                        <img className="tour-row-img" src={p.image} alt="" />
+                                        <div className="tour-row-body">
+                                            <span className="tour-row-name">{tourCleanName(p)}</span>
+                                            <span className="tour-code">{codeOf(p)}</span>
+                                        </div>
+                                        <button type="button" className="tour-remove" onClick={() => toggle(p.id)} aria-label="شيل من اللستة">✕</button>
+                                    </li>
+                                ))}
+                            </ul>
+                            <a className="store-btn store-btn-gold tour-wa" href={waHref} target="_blank" rel="noopener noreferrer">ابعت اللستة على واتساب</a>
+                            <p className="tour-note">اللستة بتتفتح في واتساب جاهزة، وانت بس بتدوس إرسال.</p>
+                        </>
+                    ) : (
+                        <p className="store-lead">لسه محبتش حاجة. ارجع كمّل الجولة وشوف اللي يعجبك.</p>
+                    )}
+                    <div className="tour-done-actions">
+                        <button type="button" className="store-btn store-btn-ghost" onClick={() => setStage('walk')}>كمّل الجولة</button>
+                        <button type="button" className="store-btn store-btn-ghost" onClick={restart}>جولة من الأول</button>
+                        <Link className="store-all" to="/experiences">شوف باقي التجارب ←</Link>
+                    </div>
+                </section>
+            )}
+        </Shell>
+    );
+}
+
 /* ---------- صمم ذوقك ---------- */
 // العميل بيختار الغرفة ولون الحيطة ولون الأثاث، والتصميمات المقترحة بتتغير على طول
 // من منتجات المتجر نفسها (بالاسم واللون)، ومفيش أي حاجة مخترعة.
@@ -4120,6 +4302,7 @@ export function App() {
                 <Route path="/quiz" element={<GamePage />} />
                 <Route path="/experiences" element={<ExperiencesPage />} />
                 <Route path="/experiences/differences" element={<DifferencesPage />} />
+                <Route path="/experiences/tour" element={<TourPage />} />
                 <Route path="/experiences/taste" element={<TastePage />} />
                 {/* أداة المقاسات صفحة ثابتة برّه الواجهة: أي وصول داخلي لـ /size بنحوّله عليها */}
                 <Route path="/size" element={<SizeToolRedirect />} />
