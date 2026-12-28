@@ -4799,7 +4799,14 @@ const TASTE_PAINTS = [
     { name: 'لاكيه طبيعي', key: 'لاكيه', sheen: 0.18, desc: 'لمسة طبيعية بعروق الخشب باينة' },
 ];
 
-const TASTE_WALLS4 = [TASTE_WALLS[0], TASTE_WALLS[1], TASTE_WALLS[2], TASTE_WALLS[4]];
+const TASTE_WALL_PICK = [
+    { name: 'أبيض', hex: '#f2efe9' },
+    { name: 'بيج', hex: '#e3d8c6' },
+    { name: 'كافيه', hex: '#b79b7d' },
+    { name: 'بني', hex: '#7a5a42' },
+    { name: 'رمادي', hex: '#9b9b98' },
+    { name: 'زيتي', hex: '#6d7d68' },
+];
 
 const TASTE_ROOMS4 = [
     { id: '722', name: 'نوم' },
@@ -4858,7 +4865,7 @@ function TastePage() {
 
     const woodC = TASTE_WOODS[wood];
     const paintC = TASTE_PAINTS[paint];
-    const wallC = TASTE_WALLS4[wall];
+    const wallC = TASTE_WALL_PICK[wall];
     const roomC = TASTE_ROOMS4[room];
     const uphC = TASTE_UPHOLSTERY[uph];
     const isUph = roomC.id === '722' || roomC.id === '723';
@@ -4916,7 +4923,7 @@ function TastePage() {
             <section className="taste-step">
                 <p className="taste-step-n">٣ · لون الغرفة</p>
                 <div className="taste-swatches">
-                    {TASTE_WALLS4.map((w, i) => (
+                    {TASTE_WALL_PICK.map((w, i) => (
                         <button key={w.name} type="button" className={`taste-swatch${wall === i ? ' is-on' : ''}`} onClick={() => setWall(i)} aria-pressed={wall === i}>
                             <span className="taste-swatch-dot" style={{ background: w.hex }} />
                             <span className="taste-swatch-nm">{w.name}</span>
