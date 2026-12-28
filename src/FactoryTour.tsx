@@ -3,10 +3,12 @@ import { useMemo, useRef, useState } from 'react';
 // جولة في المصنع: ٨ محطات، كل محطة معرض صور كامل، قبل/بعد بالسحب، واختبار معلومات.
 type Station = { n: string; title: string; line: string; photos: string[] };
 
-const PER_STATION = 10;
+// عدد صور كل محطة (بيتحدث مع كل دفعة صور جديدة)
+const COUNTS: Record<string, number> = { '01': 6, '02': 5, '03': 6 };
 
 function photosFor(n: string): string[] {
-    return Array.from({ length: PER_STATION }, (_, i) => `/photos/factory/${n}-${i + 1}.jpg`);
+    const count = COUNTS[n] ?? 0;
+    return Array.from({ length: count }, (_, i) => `/photos/factory/${n}-${i + 1}.jpg`);
 }
 
 const STATIONS: Station[] = [
