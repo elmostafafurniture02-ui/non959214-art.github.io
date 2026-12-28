@@ -3927,13 +3927,11 @@ function ExperiencesPage() {
                     <span className="store-expcard-sub">اسحب الكنبة والترابيزة والسجادة في غرفة بمنظور، وخد نقاط على التنسيق</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
-                <Link to={featured.to!} className="store-expcard store-expcard-featured">
-                    <img className="store-expcard-img" src={DIFF_COVER} alt="" />
-                    <span className="store-expcard-body">
-                        <span className="store-expcard-title">{featured.title}</span>
-                        <span className="store-expcard-sub">{featured.sub}</span>
-                        <span className="store-expcard-tag">ابدأ</span>
-                    </span>
+                <Link to={featured.to!} className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
+                    <span className="store-expcard-title">{featured.title}</span>
+                    <span className="store-expcard-sub">{featured.sub}</span>
+                    <span className="store-expcard-tag">ابدأ</span>
                 </Link>
                 <Link to="/?game=road" className="store-expcard store-expcard-live">
                     <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
