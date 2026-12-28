@@ -1307,9 +1307,6 @@ body { background: #0d0d0f; }
 
 /* ---------- لمبة «العب» المعلّقة في الرئيسية ---------- */
 /* اللمبة معلّقة جوّه صورة الهيرو من أول الصفحة، فمفيش شريط أسود فاضي فوق البانر */
-.store-lamp-hero { top: 0; left: 8px; z-index: 3; }
-/* سطر الثقة والنبذة بيتزحزحوا شوية عشان اللمبة تعلق جنبهم مش فوقهم */
-.store-hero .store-hero-top { inset-inline-end: 94px; }
 .store-lamp {
     position: absolute; top: 0; left: 14px; display: flex; flex-direction: column; align-items: center;
     transform-origin: 50% 0; animation: lampSwing 3.8s ease-in-out infinite;

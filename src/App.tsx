@@ -1691,11 +1691,6 @@ function Home() {
                 <DayLight />
                 <div className="store-hero-veil" />
                 <WinterSnow />
-                {/* اللمبة دي بقت بوابة واحدة لكل الترفيه والتجارب: الألعاب وقبل وبعد والخمس أفكار */}
-                <Link to="/experiences" className="store-lamp store-lamp-hero" aria-label="تجارب المتجر وألعابه">
-                    <span className="store-lamp-cord" aria-hidden="true" />
-                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
-                </Link>
                 <div className="store-hero-top">
                     <p className="store-hero-trust">
                         <span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span>
