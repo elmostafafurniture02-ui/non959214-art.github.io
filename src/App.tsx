@@ -4785,45 +4785,103 @@ const codeOf = (p: any) => {
     return m ? m[0].replace(/\s+/g, '') : String(p && p.id ? p.id : '').toUpperCase();
 };
 
+const TASTE_WOODS = [
+    { name: 'زان', hex: '#c9a06a', words: ['زان'], require: [] as string[], desc: 'زان طبيعي — الأصلب والأشهر في الموبيليا' },
+    { name: 'جوز', hex: '#6b4526', words: ['جوز'], require: [] as string[], desc: 'جوز داكن فخم، حلو مع الدهبي والكريمي' },
+    { name: 'بلوط', hex: '#b58a52', words: ['بلوط'], require: [] as string[], desc: 'بلوط فاتح بعروق واضحة، مودرن وهادي' },
+    { name: 'فاتح', hex: '#d3b489', words: ['فاتح'], require: ['خشب'], desc: 'خشب فاتح — بيفتح الغرفة ويوسّعها' },
+];
+
+const TASTE_PAINTS = [
+    { name: 'لاكيه لامع', key: 'لامع', sheen: 0.42, desc: 'لمعة عالية وسهل التنضيف' },
+    { name: 'لاكيه مطفي', key: 'مطفي', sheen: 0.1, desc: 'مطفي هادي وشيك' },
+    { name: 'دوكو', key: 'دوكو', sheen: 0.26, desc: 'دوكو أملس بلون واحد' },
+    { name: 'لاكيه طبيعي', key: 'لاكيه', sheen: 0.18, desc: 'لمسة طبيعية بعروق الخشب باينة' },
+];
+
+const TASTE_WALLS4 = [TASTE_WALLS[0], TASTE_WALLS[1], TASTE_WALLS[2], TASTE_WALLS[4]];
+
+const TASTE_ROOMS4 = [
+    { id: '722', name: 'نوم' },
+    { id: '723', name: 'أطفال' },
+    { id: '725', name: 'انتريه' },
+    { id: '724', name: 'ركنة' },
+    { id: '730', name: 'صالون' },
+    { id: '721', name: 'سفرة' },
+];
+
+const TASTE_UPHOLSTERY = [
+    { name: 'بدون تنجيد', words: [] as string[], desc: 'خشب صافي من غير قماش' },
+    { name: 'ظهور منجّدة', words: ['منجد', 'منجّد'], desc: 'ظهر السرير منجّد قماش' },
+    { name: 'تنجيد كامل', words: ['تنجيد', 'مخمل', 'قماش'], desc: 'تنجيد في الظهر والحيطان' },
+    { name: 'تنجيد جلد', words: ['جلد'], desc: 'جلد طبيعي أو صناعي' },
+];
+
+type TasteWood = typeof TASTE_WOODS[number];
+type TastePaint = typeof TASTE_PAINTS[number];
+
+// الاختيار بيرتّب النتايج: الموديل اللي بيطابق الخشب/الدهان/التنجيد بيطلع الأول،
+// ولو الغرفة مفيهاش المطابقة دي بنعرض أقرب موديلات من نفس الغرفة بدل ما الصفحة تفضل فاضية.
+function tasteScore2(p: any, wood: TasteWood, paint: TastePaint, uph: typeof TASTE_UPHOLSTERY[number]) {
+    const name = String(p.name || '');
+    const text = `${name} ${String(p.short || '')} ${String(p.long || '')}`;
+    let sc = 1;
+    const woodOk = wood.require.every((w) => text.includes(w)) && wood.words.some((w) => text.includes(w));
+    if (woodOk) sc += 8;
+    if (name.includes(wood.name)) sc += 3;
+    if (text.includes(paint.key)) sc += 4;
+    if (uph.words.length && uph.words.some((w) => text.includes(w))) sc += 6;
+    return sc;
+}
+
+// مطابقة الموديل المعروض للمواصفات: بنقول للعميل بالظبط لو فيه فرق.
+function tasteMatch(p: any, wood: TasteWood, paint: TastePaint, uph: typeof TASTE_UPHOLSTERY[number], isUph: boolean) {
+    const name = String(p.name || '');
+    const text = `${name} ${String(p.short || '')} ${String(p.long || '')}`;
+    const woodOk = wood.require.every((w) => text.includes(w)) && wood.words.some((w) => text.includes(w));
+    const paintOk = text.includes(paint.key);
+    const uphOk = !isUph || !uph.words.length ? true : uph.words.some((w) => text.includes(w));
+    return { wood: woodOk, paint: paintOk, uph: uphOk };
+}
+
 function TastePage() {
     usePageMeta({
         title: `صمم ذوقك | ${SITE_NAME}`,
-        description: 'اختار نوع الغرفة ولون الحيطة ولون الأثاث، وشوف تصميمات مقترحة من المتجر على ذوقك.',
+        description: 'اختار نوع الخشب ولون الغرفة ونوع الدهان، وشوف تصميمات مقترحة من المتجر على ذوقك.',
         image: phHero,
     });
-    const [room, setRoom] = useState('722');
+    const [wood, setWood] = useState(0);
     const [wall, setWall] = useState(1);
-    const [furn, setFurn] = useState(3);
+    const [paint, setPaint] = useState(0);
+    const [room, setRoom] = useState(0);
+    const [uph, setUph] = useState(0);
 
-    const roomPool = useMemo(() => products.filter((p) => String(p.categoryId) === String(room)), [room]);
-
-    // الألوان اللي في القسم ده صور حقيقية ليها بس
-    const furnOptions = useMemo(() => TASTE_FURN
-        .map((f, i) => ({ f, i, count: roomPool.filter((p) => tasteScore(p, f) > 0).length }))
-        .filter((o) => o.count > 0), [roomPool]);
-
-    // لو القسم ما فيهوش اللون المختار، ننقل لأقرب لون متوفر فيه
-    useEffect(() => {
-        if (!furnOptions.length) return;
-        if (!furnOptions.some((o) => o.i === furn)) setFurn(furnOptions[0].i);
-    }, [furnOptions, furn]);
+    const woodC = TASTE_WOODS[wood];
+    const paintC = TASTE_PAINTS[paint];
+    const wallC = TASTE_WALLS4[wall];
+    const roomC = TASTE_ROOMS4[room];
+    const uphC = TASTE_UPHOLSTERY[uph];
+    const isUph = roomC.id === '722' || roomC.id === '723';
 
     const picks = useMemo(() => {
-        const f = TASTE_FURN[furn];
         const num = (p: any) => Number(String(p.id).replace(/\D/g, ''));
-        return roomPool
-            .map((p) => ({ p, sc: tasteScore(p, f) }))
-            .filter((x) => x.sc > 0)
+        const pool = products.filter((p) => String(p.categoryId) === roomC.id);
+        return pool
+            .map((p) => ({ p, sc: tasteScore2(p, woodC, paintC, isUph ? uphC : TASTE_UPHOLSTERY[0]) }))
             .sort((a, b) => b.sc - a.sc || num(b.p) - num(a.p))
-            .slice(0, 6)
+            .slice(0, 9)
             .map((x) => x.p);
-    }, [roomPool, furn]);
+    }, [woodC, paintC, roomC.id, isUph, uphC]);
 
-    const roomName = TASTE_ROOMS.find((r) => r.id === room)!.name;
-    const wallC = TASTE_WALLS[wall];
-    const furnC = TASTE_FURN[furn];
     const hero = picks[0];
-    const waHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`السلام عليكم، صممت ذوقي في المتجر: ${roomName}، حيطة ${wallC.name}، أثاث ${furnC.name}. عايز أعرف التفاصيل`)}`;
+    const heroMatch = hero ? tasteMatch(hero, woodC, paintC, uphC, isUph) : null;
+    const gaps: string[] = heroMatch ? [
+        !heroMatch.wood ? `مش مكتوب إنه خشب ${woodC.name}` : '',
+        !heroMatch.paint ? `نوع الدهان (${paintC.name}) مش موضّح` : '',
+        !heroMatch.uph ? `${uphC.name} مش موضّح` : '',
+    ].filter(Boolean) : [];
+    const uphPart = isUph && uphC.words.length ? `، ${uphC.name}` : '';
+    const waHref = `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`السلام عليكم، صممت ذوقي في المتجر: ${roomC.name} خشب ${woodC.name}، حيطة ${wallC.name}، دهان ${paintC.name}${uphPart}. عايز أعرف التفاصيل`)}`;
 
     return (
         <Shell>
@@ -4831,25 +4889,34 @@ function TastePage() {
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>صمم ذوقك</span></nav>
             <div className="taste-head">
                 <h1 className="store-title">صمم ذوقك</h1>
-                <p className="store-lead">اختار الغرفة، ولون الحيطة، ولون الأثاث… والتصميمات بتتغير معاك على طول.</p>
+                <p className="store-lead">اختار نوع الخشب، ولون الغرفة، ونوع الدهان… والتصميمات بتتغير معاك على طول.</p>
             </div>
 
             <section className="taste-step">
                 <p className="taste-step-n">١ · نوع الغرفة</p>
-                <div className="taste-rooms">
-                    {TASTE_ROOMS.map((r) => (
-                        <button key={r.id} type="button" className={`taste-room${room === r.id ? ' is-on' : ''}`} onClick={() => setRoom(r.id)} aria-pressed={room === r.id}>
-                            <img src={r.img} alt="" />
-                            <span>{r.name}</span>
+                <div className="taste-rooms4">
+                    {TASTE_ROOMS4.map((r, i) => (
+                        <button key={r.id} type="button" className={`taste-room4${room === i ? ' is-on' : ''}`} onClick={() => setRoom(i)} aria-pressed={room === i}>{r.name}</button>
+                    ))}
+                </div>
+            </section>
+            <section className="taste-step">
+                <p className="taste-step-n">٢ · نوع الخشب</p>
+                <div className="taste-woods">
+                    {TASTE_WOODS.map((w, i) => (
+                        <button key={w.name} type="button" className={`taste-wood${wood === i ? ' is-on' : ''}`} onClick={() => setWood(i)} aria-pressed={wood === i}>
+                            <span className="taste-wood-chip" style={{ background: `linear-gradient(140deg, ${w.hex}, rgba(0,0,0,0.35))` }} aria-hidden="true" />
+                            <span className="taste-wood-nm">خشب {w.name}</span>
+                            <span className="taste-wood-ds">{w.desc}</span>
                         </button>
                     ))}
                 </div>
             </section>
 
             <section className="taste-step">
-                <p className="taste-step-n">٢ · لون الحيطة</p>
+                <p className="taste-step-n">٣ · لون الغرفة</p>
                 <div className="taste-swatches">
-                    {TASTE_WALLS.map((w, i) => (
+                    {TASTE_WALLS4.map((w, i) => (
                         <button key={w.name} type="button" className={`taste-swatch${wall === i ? ' is-on' : ''}`} onClick={() => setWall(i)} aria-pressed={wall === i}>
                             <span className="taste-swatch-dot" style={{ background: w.hex }} />
                             <span className="taste-swatch-nm">{w.name}</span>
@@ -4859,29 +4926,57 @@ function TastePage() {
             </section>
 
             <section className="taste-step">
-                <p className="taste-step-n">٣ · لون الأثاث</p>
-                <div className="taste-swatches">
-                    {furnOptions.map(({ f, i }) => (
-                        <button key={f.name} type="button" className={`taste-swatch${furn === i ? ' is-on' : ''}`} onClick={() => setFurn(i)} aria-pressed={furn === i}>
-                            <span className="taste-swatch-dot" style={{ background: f.hex }} />
-                            <span className="taste-swatch-nm">{f.name}</span>
+                <p className="taste-step-n">٤ · نوع الدهان</p>
+                <div className="taste-paints">
+                    {TASTE_PAINTS.map((p, i) => (
+                        <button key={p.name} type="button" className={`taste-paint${paint === i ? ' is-on' : ''}`} onClick={() => setPaint(i)} aria-pressed={paint === i}>
+                            <span className="taste-paint-chip" style={{ background: `linear-gradient(140deg, ${woodC.hex}, rgba(0,0,0,${0.5 - p.sheen}))`, boxShadow: `inset 0 0 ${Math.round(p.sheen * 40)}px rgba(255,255,255,${p.sheen})` }} aria-hidden="true" />
+                            <span className="taste-paint-nm">{p.name}</span>
+                            <span className="taste-paint-ds">{p.desc}</span>
                         </button>
                     ))}
                 </div>
             </section>
 
+
+            {isUph && (
+                <section className="taste-step">
+                    <p className="taste-step-n">٥ · التنجيد</p>
+                    <div className="taste-paints">
+                        {TASTE_UPHOLSTERY.map((u, i) => (
+                            <button key={u.name} type="button" className={`taste-paint${uph === i ? ' is-on' : ''}`} onClick={() => setUph(i)} aria-pressed={uph === i}>
+                                <span className="taste-uph-nm">{u.name}</span>
+                                <span className="taste-paint-ds">{u.desc}</span>
+                            </button>
+                        ))}
+                    </div>
+                </section>
+            )}
+
             {hero && (
                 <section className="taste-result">
                     <div className="taste-preview" style={{ background: wallC.hex }}>
                         <span className="taste-floor" aria-hidden="true" />
-                        <div className="taste-frame"><img src={hero.image} alt={hero.name} /></div>
+                        <div className="taste-frame">
+                            <img src={hero.image} alt={hero.name} />
+                            <span className="taste-sheen" style={{ opacity: paintC.sheen }} aria-hidden="true" />
+                        </div>
                         <div className="taste-tags">
-                            <span>{roomName}</span>
+                            <span><i className="taste-dot" style={{ background: woodC.hex }} aria-hidden="true" />خشب {woodC.name}</span>
                             <span><i className="taste-dot" style={{ background: wallC.hex }} aria-hidden="true" />حيطة {wallC.name}</span>
-                            <span><i className="taste-dot" style={{ background: furnC.hex }} aria-hidden="true" />أثاث {furnC.name}</span>
+                            <span><i className="taste-dot" style={{ background: woodC.hex }} aria-hidden="true" />{paintC.name}</span>
+                            {isUph && uphC.words.length > 0 && <span>{uphC.name}</span>}
                         </div>
                     </div>
-                    <p className="taste-note">ده شكل القطعة على لون الحيطة اللي اخترته. المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.</p>
+                    {heroMatch && gaps.length === 0 && (
+                        <p className="taste-exact">الموديل ده مطابق لاختيارك: {roomC.name} + خشب {woodC.name} + {paintC.name}{isUph && uphC.words.length ? ` + ${uphC.name}` : ''}.</p>
+                    )}
+                    {gaps.length > 0 && (
+                        <p className="taste-diff">
+                            أقرب موديل متاح في {roomC.name}، بس مش مطابق ١٠٠٪: {gaps.join('، و')}. كلمنا ونعمله لك بنفس المواصفات.
+                        </p>
+                    )}
+                    <p className="taste-note">المقاسات والتفاصيل والسعر بنأكدهم لك من الواتس.</p>
                     <div className="taste-actions">
                         <Link to={`/product/${hero.id}`} className="store-btn store-btn-gold">شوف الموديل {codeOf(hero)}</Link>
                         <a className="store-btn store-btn-ghost" href={waHref} target="_blank" rel="noopener noreferrer">عايز التصميم ده؟ كلمنا</a>
@@ -4890,7 +4985,7 @@ function TastePage() {
             )}
 
             <h2 className="store-sec-title store-exp-h2">تصميمات مقترحة</h2>
-            <p className="store-sec-sub store-exp-h2sub">من {roomName} وبألوان قريبة من اختيارك — غيّر لون الأثاث فوق وبتتغير.</p>
+            <p className="store-sec-sub store-exp-h2sub">من {roomC.name} — الأقرب لخشب {woodC.name} ودهان {paintC.name}{isUph && uphC.words.length ? ` و${uphC.name}` : ''}.</p>
             <div className="taste-grid">
                 {picks.map((p) => (
                     <Link key={p.id} to={`/product/${p.id}`} className="taste-card">
@@ -4899,7 +4994,7 @@ function TastePage() {
                     </Link>
                 ))}
             </div>
-            {!picks.length && <p className="taste-note">مفيش موديلات في القسم ده لسه.</p>}
+            {!picks.length && <p className="taste-note">مفيش موديلات في الغرفة دي لسه.</p>}
         </Shell>
     );
 }
