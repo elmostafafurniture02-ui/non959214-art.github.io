@@ -3900,54 +3900,63 @@ function ExperiencesPage() {
             <p className="store-sec-sub store-exp-h2sub">دوس على أي واحدة وابدأ.</p>
             <div className="store-exp-list">
                 <Link to="/game" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(1)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
                     <span className="store-expcard-title">ذوقك إيه؟</span>
                     <span className="store-expcard-sub">اختار ركنه وغرفة نوم وسفره ومطبخ، والكاميرا تدخل بيتك</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
                 <Link to="/experiences/differences5" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(2)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
                     <span className="store-expcard-title">الاختلافات الخمسة</span>
                     <span className="store-expcard-sub">صورتين لنفس الغرفة، وخمس حاجات مخبية في واحدة منهم بس</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
                 <Link to="/experiences/maze" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(3)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
                     <span className="store-expcard-title">لعبة المتاهة</span>
                     <span className="store-expcard-sub">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
                 <Link to="/experiences/room3d" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(4)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
                     <span className="store-expcard-title">صمّم غرفتك 3D</span>
                     <span className="store-expcard-sub">اسحب الكنبة والترابيزة والسجادة في غرفة بمنظور، وخد نقاط على التنسيق</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
                 <Link to="/experiences/guessroom" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(5)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
                     <span className="store-expcard-title">خمّن الغرفة دي</span>
                     <span className="store-expcard-sub">صورة غرفة مغششة وتلات اختيارات: اختار الصح واعرف شكلك صح ولا غلط</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
                 <Link to={featured.to!} className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(6)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
                     <span className="store-expcard-title">{featured.title}</span>
                     <span className="store-expcard-sub">{featured.sub}</span>
                     <span className="store-expcard-tag">ابدأ</span>
                 </Link>
                 <Link to="/?game=road" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(7)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
                     <span className="store-expcard-title">وصّل الأثاث لبيتك</span>
                     <span className="store-expcard-sub">سوق عربية الأثاث من المعرض لبيتك في ١٠ ثواني</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
                 <Link to="/experiences/taste" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(8)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="palette" size={24} /></span>
                     <span className="store-expcard-title">صمم ذوقك</span>
                     <span className="store-expcard-sub">اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
                 <Link to="/experiences/tour" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-num">{arabicNum(9)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
                     <span className="store-expcard-title">جولة داخل المعرض</span>
                     <span className="store-expcard-sub">لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك</span>
