@@ -1696,6 +1696,7 @@ body { background: #0d0d0f; }
 .store-exp-sub { color: var(--ink-2); font-size: 12px; line-height: 1.6; }
 .store-exp-go { margin-inline-start: auto; color: var(--gold); font-size: 20px; line-height: 1; flex: 0 0 auto; }
 
+.store-exp-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .store-expcard { position: relative; border-radius: 18px; }
 .store-expcard-featured {
     display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center;

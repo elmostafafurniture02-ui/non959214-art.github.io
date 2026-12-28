@@ -3640,7 +3640,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
 type StoreExperience = { key: string; title: string; sub: string; to?: string; icon: 'split' | 'sparkle' | 'palette' | 'tour' | 'grid' };
 
 const EXPERIENCES: StoreExperience[] = [
-    { key: 'differences', title: 'الاختلافات الخمسة', sub: 'لاقي ٥ اختلافات بين الصورتين وانتقل للمرحلة اللي بعدها', to: '/experiences/differences', icon: 'split' },
+    { key: 'differences', title: 'الاختلافات الخمسة', sub: 'في كل صورة خمس لوجوهات مخبية من لوجو المتجر. دوس على اللوجو لما تلاقيه', to: '/experiences/differences', icon: 'split' },
     { key: 'dream-room', title: 'اكتشف غرفة أحلامك', sub: 'اختار ستايلك ونطلع لك الغرفة اللي تشبهك', icon: 'sparkle' },
     { key: 'taste', title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette' },
     { key: 'showroom', title: 'جولة داخل المعرض', sub: 'لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك', to: '/experiences/tour', icon: 'tour' },
@@ -3751,7 +3751,8 @@ function ExperiencesPage() {
         image: DIFF_COVER,
     });
     const featured = EXPERIENCES.find((e) => e.key === 'differences')!;
-    const rest = EXPERIENCES.filter((e) => e.key !== featured.key);
+    // الجاهز فوق، واللي لسه بنجهّزه تحت في نفس العمود
+    const soon = EXPERIENCES.filter((e) => !e.to);
     const { name, save } = usePlayerName();
     const [editName, setEditName] = useState(false);
     return (
@@ -3763,17 +3764,17 @@ function ExperiencesPage() {
             {name && !editName && (
                 <p className="exp-hello">أهلاً يا {name}<button type="button" className="exp-hello-edit" onClick={() => setEditName(true)}>تغيير الاسم</button></p>
             )}
-            <Link to={featured.to!} className="store-expcard store-expcard-featured">
-                <img className="store-expcard-img" src={DIFF_COVER} alt="" />
-                <span className="store-expcard-body">
-                    <span className="store-expcard-title">{featured.title}</span>
-                    <span className="store-expcard-sub">{featured.sub}</span>
-                    <span className="store-expcard-tag">ابدأ</span>
-                </span>
-            </Link>
-            <h2 className="store-sec-title store-exp-h2">الألعاب</h2>
-            <p className="store-sec-sub store-exp-h2sub">الألعاب اللي في المتجر، من نفس المكان.</p>
-            <div className="store-exp-grid">
+            <h2 className="store-sec-title store-exp-h2">جاهز للعب</h2>
+            <p className="store-sec-sub store-exp-h2sub">دوس على أي واحدة وابدأ.</p>
+            <div className="store-exp-list">
+                <Link to={featured.to!} className="store-expcard store-expcard-featured">
+                    <img className="store-expcard-img" src={DIFF_COVER} alt="" />
+                    <span className="store-expcard-body">
+                        <span className="store-expcard-title">{featured.title}</span>
+                        <span className="store-expcard-sub">{featured.sub}</span>
+                        <span className="store-expcard-tag">ابدأ</span>
+                    </span>
+                </Link>
                 <Link to="/game" className="store-expcard store-expcard-live">
                     <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
                     <span className="store-expcard-title">ذوقك إيه؟</span>
@@ -3792,23 +3793,30 @@ function ExperiencesPage() {
                     <span className="store-expcard-sub">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
+                <Link to="/experiences/taste" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="palette" size={24} /></span>
+                    <span className="store-expcard-title">صمم ذوقك</span>
+                    <span className="store-expcard-sub">اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
+                <Link to="/experiences/tour" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
+                    <span className="store-expcard-title">جولة داخل المعرض</span>
+                    <span className="store-expcard-sub">لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
             </div>
-            <h2 className="store-sec-title store-exp-h2">تجارب تانية</h2>
-            <p className="store-sec-sub store-exp-h2sub">اللي جاهز بيفتح، واللي لسه بيبان «قريبًا».</p>
-            <div className="store-exp-grid">
-                {rest.map((exp) => {
-                    const inner = (
-                        <>
-                            <span className="store-expcard-icon"><ExpIcon name={exp.icon} size={24} /></span>
-                            <span className="store-expcard-title">{exp.title}</span>
-                            <span className="store-expcard-sub">{exp.sub}</span>
-                            <span className={exp.to ? 'store-expcard-tag' : 'store-expcard-tag store-expcard-soon'}>{exp.to ? 'ابدأ' : 'قريبًا'}</span>
-                        </>
-                    );
-                    return exp.to
-                        ? <Link key={exp.key} to={exp.to} className="store-expcard store-expcard-live">{inner}</Link>
-                        : <div key={exp.key} className="store-expcard store-expcard-wait">{inner}</div>;
-                })}
+            <h2 className="store-sec-title store-exp-h2">لسه بنجهّزها</h2>
+            <p className="store-sec-sub store-exp-h2sub">دي لسه تحت التنفيذ، وهنفتحها أول ما تخلص.</p>
+            <div className="store-exp-list">
+                {soon.map((exp) => (
+                    <div key={exp.key} className="store-expcard store-expcard-wait">
+                        <span className="store-expcard-icon"><ExpIcon name={exp.icon} size={24} /></span>
+                        <span className="store-expcard-title">{exp.title}</span>
+                        <span className="store-expcard-sub">{exp.sub}</span>
+                        <span className="store-expcard-tag store-expcard-soon">قريبًا</span>
+                    </div>
+                ))}
             </div>
         </Shell>
     );
@@ -4546,16 +4554,37 @@ const TASTE_WALLS = [
     { name: 'ترابي', hex: '#c8a684' },
     { name: 'وردي فاتح', hex: '#e6cdcd' },
 ];
+// كل لون ليه شرط مطابقة واضح: «all» لازم كلها تكون موجودة، و«any» واحدة منها على الأقل.
+// «خشب فاتح» مثلًا لازم الاسم يقول خشب وفاتح مع بعض، عشان ما نعرضش خشب غامق على إنه فاتح.
 const TASTE_FURN = [
-    { name: 'أبيض', hex: '#f4f3f0', words: ['أبيض', 'ابيض'] },
-    { name: 'كريمي', hex: '#ece2cf', words: ['كريمي', 'أوف وايت'] },
-    { name: 'بيج', hex: '#cbb79a', words: ['بيج'] },
-    { name: 'خشب فاتح', hex: '#bb8f61', words: ['خشب', 'فاتح'] },
-    { name: 'بني', hex: '#6d4b30', words: ['بني', 'غامق'] },
-    { name: 'رمادي', hex: '#8b8b8b', words: ['رمادي'] },
-    { name: 'أسود', hex: '#1d1d1f', words: ['أسود', 'اسود'] },
-    { name: 'أخضر', hex: '#4e6b56', words: ['أخضر', 'اخضر'] },
+    { name: 'أبيض', hex: '#f4f3f0', any: ['أبيض', 'ابيض'] },
+    { name: 'كريمي', hex: '#ece2cf', any: ['كريمي', 'أوف وايت', 'اوف وايت'] },
+    { name: 'بيج', hex: '#cbb79a', any: ['بيج'] },
+    { name: 'خشب فاتح', hex: '#bb8f61', all: ['خشب'], any: ['فاتح'] },
+    { name: 'بني', hex: '#6d4b30', any: ['بني', 'غامق'] },
+    { name: 'رمادي', hex: '#8b8b8b', any: ['رمادي'] },
+    { name: 'أسود', hex: '#1d1d1f', any: ['أسود', 'اسود'] },
+    { name: 'أخضر', hex: '#4e6b56', any: ['أخضر', 'اخضر'] },
 ];
+
+type TasteFurn = typeof TASTE_FURN[number];
+
+// درجة مطابقة الموديل للون: صفر معناها مفيش صورة في المتجر باللون ده، وساعتها
+// اللون نفسه ما بيتعرضش للقسم ده، فمستحيل تطلع صورة بلون مختلف عن اللي اتاختار.
+function tasteScore(p: any, f: TasteFurn) {
+    const name = String(p.name || '');
+    const short = String(p.short || '');
+    // كلمة اللون لازم تكون في اسم الموديل نفسه. ألوان المنتج في الكتالوج ساعات
+    // بتبقى لون تفصيلة صغيرة (وسادة أو حافة)، فلو اعتمدنا عليها بتطلع صورة بلون تاني.
+    for (const w of (f as any).all || []) if (!name.includes(w) && !short.includes(w)) return 0;
+    const any = ((f as any).any as string[] | undefined) || [];
+    const nameHits = any.filter((w) => name.includes(w)).length;
+    if (!nameHits) return 0;
+    const shortHits = any.filter((w) => short.includes(w)).length;
+    let sc = nameHits * 5 + shortHits * 2;
+    if (name.includes(f.name)) sc += 3;
+    return sc;
+}
 
 const codeOf = (p: any) => {
     const m = String(p && p.name ? p.name : '').match(/MOS\s*\d+[A-Z]?/i);
@@ -4572,22 +4601,29 @@ function TastePage() {
     const [wall, setWall] = useState(1);
     const [furn, setFurn] = useState(3);
 
+    const roomPool = useMemo(() => products.filter((p) => String(p.categoryId) === String(room)), [room]);
+
+    // الألوان اللي في القسم ده صور حقيقية ليها بس
+    const furnOptions = useMemo(() => TASTE_FURN
+        .map((f, i) => ({ f, i, count: roomPool.filter((p) => tasteScore(p, f) > 0).length }))
+        .filter((o) => o.count > 0), [roomPool]);
+
+    // لو القسم ما فيهوش اللون المختار، ننقل لأقرب لون متوفر فيه
+    useEffect(() => {
+        if (!furnOptions.length) return;
+        if (!furnOptions.some((o) => o.i === furn)) setFurn(furnOptions[0].i);
+    }, [furnOptions, furn]);
+
     const picks = useMemo(() => {
-        const words = TASTE_FURN[furn].words;
-        const pool = products.filter((p) => p.categoryId === room);
-        const score = (p: any) => {
-            const hay = `${p.name || ''} ${p.short || ''}`;
-            let sc = 0;
-            for (const w of words) if (hay.includes(w)) sc += 2;
-            for (const c of (p.colors || [])) {
-                const nm = typeof c === 'string' ? c : (c && c.name) || '';
-                if (nm && words.some((w) => nm.includes(w))) sc += 1;
-            }
-            return sc;
-        };
+        const f = TASTE_FURN[furn];
         const num = (p: any) => Number(String(p.id).replace(/\D/g, ''));
-        return [...pool].sort((a, b) => score(b) - score(a) || num(b) - num(a)).slice(0, 6);
-    }, [room, furn]);
+        return roomPool
+            .map((p) => ({ p, sc: tasteScore(p, f) }))
+            .filter((x) => x.sc > 0)
+            .sort((a, b) => b.sc - a.sc || num(b.p) - num(a.p))
+            .slice(0, 6)
+            .map((x) => x.p);
+    }, [roomPool, furn]);
 
     const roomName = TASTE_ROOMS.find((r) => r.id === room)!.name;
     const wallC = TASTE_WALLS[wall];
@@ -4630,7 +4666,7 @@ function TastePage() {
             <section className="taste-step">
                 <p className="taste-step-n">٣ · لون الأثاث</p>
                 <div className="taste-swatches">
-                    {TASTE_FURN.map((f, i) => (
+                    {furnOptions.map(({ f, i }) => (
                         <button key={f.name} type="button" className={`taste-swatch${furn === i ? ' is-on' : ''}`} onClick={() => setFurn(i)} aria-pressed={furn === i}>
                             <span className="taste-swatch-dot" style={{ background: f.hex }} />
                             <span className="taste-swatch-nm">{f.name}</span>
