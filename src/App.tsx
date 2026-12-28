@@ -3672,7 +3672,7 @@ function ExperiencesEntry() {
                 <span className="store-exp-body">
                     <span className="store-exp-eyebrow">تجارب المتجر</span>
                     <span className="store-exp-title">جرّب المتجر قبل ما تشتري</span>
-                    <span className="store-exp-sub">ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة في المعرض، ونسّق بنفسك</span>
+                    <span className="store-exp-sub">ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة في المصنع، ونسّق بنفسك</span>
                 </span>
                 <span className="store-exp-go" aria-hidden="true">←</span>
             </Link>
@@ -3879,7 +3879,7 @@ function FiveThingsPage() {
 function ExperiencesPage() {
     usePageMeta({
         title: `تجارب المتجر | ${SITE_NAME}`,
-        description: 'جرّب المتجر قبل ما تشتري: ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
+        description: 'جرّب المتجر قبل ما تشتري: ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المصنع، واختار ونَسّق.',
         image: DIFF_COVER,
     });
     const featured = EXPERIENCES.find((e) => e.key === 'differences')!;
@@ -3956,11 +3956,11 @@ function ExperiencesPage() {
                     <span className="store-expcard-sub">اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
-                <Link to="/experiences/tour" className="store-expcard store-expcard-live">
+                <Link to="/experiences/factory" className="store-expcard store-expcard-live">
                     <span className="store-expcard-num">{arabicNum(9)}</span>
                     <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
-                    <span className="store-expcard-title">جولة داخل المعرض</span>
-                    <span className="store-expcard-sub">لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك</span>
+                    <span className="store-expcard-title">جولة داخل المصنع</span>
+                    <span className="store-expcard-sub">امشي على محطات المصنع من مخزن الأخشاب لحد المعرض، وشوف صور كل مرحلة</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
             </div>
