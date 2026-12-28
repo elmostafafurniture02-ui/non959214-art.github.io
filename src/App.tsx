@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { sunArc, testInstant, previewInstant } from './sun';
+import { STORE_LOGO } from './storeLogoData';
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -3814,17 +3815,18 @@ function ExperiencesPage() {
 }
 
 /* ---------- الاختلافات الخمسة ---------- */
-// لعبة الاختلافات: صور حقيقية من المتجر، كل مرحلة صورتين بينهم ٥ اختلافات.
-// البيانات بتتولد بالسكربت scripts/gen-differences.py في /differences.json.
+// الصورة نفسها نضيفة. الاختلافات بقت خمس لوجوهات من لوجو المتجر، محطوطة على
+// الصورة بأحجام وأماكن مختلفة. أول خمس مراحل كبيرة وواضحة، وبعد كده بتصغر
+// وبتتخبّى أكتر. البيانات بتتولد بالسكربت scripts/gen-diff-spots.py.
 const DIFF_COVER = '/photos/diff/cover.jpg';
 
-type DiffPoint = { x: number; y: number; r: number };
-type DiffLevel = { id: string; cat: string; a: string; b: string; points: DiffPoint[] };
+type DiffSpot = { x: number; y: number; s: number };
+type DiffLevel = { id: string; cat: string; img: string; spots: DiffSpot[] };
 
 function DifferencesPage() {
     usePageMeta({
         title: `الاختلافات الخمسة | ${SITE_NAME}`,
-        description: 'صورتين من المتجر بينهم خمس اختلافات. دوس على المكان اللي شايفه مختلف، ولما تلاقيهم كلهم تنتقل للمرحلة اللي بعدها.',
+        description: 'في كل صورة خمس لوجوهات مخبية من لوجو المتجر. دوس على اللوجو لما تلاقيه، ولما تلاقي الخمسة تنتقل للمرحلة اللي بعدها.',
         image: DIFF_COVER,
     });
     const { name, save } = usePlayerName();
@@ -3836,7 +3838,7 @@ function DifferencesPage() {
         } catch { return 0; }
     });
     const [found, setFound] = useState<number[]>([]);
-    const [miss, setMiss] = useState<{ x: number; y: number; k: number; id: number } | null>(null);
+    const [miss, setMiss] = useState<{ x: number; y: number; id: number } | null>(null);
     const [won, setWon] = useState(false);
     const missTimer = useRef<number | null>(null);
     const nextTimer = useRef<number | null>(null);
@@ -3869,25 +3871,25 @@ function DifferencesPage() {
         try { window.localStorage.setItem('diff-level', String(n)); } catch { /* ignore */ }
     };
 
-    const tap = (k: number) => (e: React.MouseEvent<HTMLDivElement>) => {
+    const tap = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!level || won) return;
         const box = e.currentTarget.getBoundingClientRect();
         if (!box.width) return;
         const x = (e.clientX - box.left) / box.width;
         const y = (e.clientY - box.top) / box.height;
         const ratio = box.height / box.width;
-        const hit = level.points.findIndex((pt, i) => !found.includes(i) && Math.hypot(pt.x - x, (pt.y - y) * ratio) <= pt.r);
+        const hit = level.spots.findIndex((sp, i) => !found.includes(i) && Math.hypot(sp.x - x, (sp.y - y) * ratio) <= sp.s * 0.78);
         if (hit >= 0) {
             const next = [...found, hit];
             setFound(next);
             if (missTimer.current) window.clearTimeout(missTimer.current);
             setMiss(null);
-            if (next.length >= level.points.length) {
+            if (next.length >= level.spots.length) {
                 setWon(true);
                 nextTimer.current = window.setTimeout(() => goLevel(idx + 1), 2600);
             }
         } else {
-            setMiss({ x, y, k, id: Date.now() });
+            setMiss({ x, y, id: Date.now() });
             if (missTimer.current) window.clearTimeout(missTimer.current);
             missTimer.current = window.setTimeout(() => setMiss(null), 700);
         }
@@ -3899,7 +3901,7 @@ function DifferencesPage() {
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>الاختلافات الخمسة</span></nav>
             <div className="diff-head">
                 <h1 className="store-title">الاختلافات الخمسة</h1>
-                <p className="store-lead">صورتين من المتجر بينهم ٥ اختلافات. دوس على المكان اللي شايفه مختلف، ولما تلاقيهم كلهم تروح للمرحلة اللي بعدها.</p>
+                <p className="store-lead">في كل صورة خمس لوجوهات من لوجو المتجر مخبية في أماكن مختلفة. دوس على اللوجو لما تلاقيه، ولما تلاقي الخمسة تروح للمرحلة اللي بعدها.</p>
             </div>
             {!levels && <p className="store-lead diff-loading">بنجهّز المراحل…</p>}
             {levels && !levels.length && <p className="store-lead diff-loading">اللعبة بتجهّز، جرّب تحديث الصفحة بعد شوية.</p>}
@@ -3907,32 +3909,39 @@ function DifferencesPage() {
                 <>
                     <div className="diff-bar">
                         <span className="diff-chip">مرحلة {arabicNum(idx + 1)} من {arabicNum(total)}</span>
-                        <span className="diff-chip diff-chip-found">لاقيت {arabicNum(found.length)} من {arabicNum(level.points.length)}</span>
+                        <span className="diff-chip diff-chip-found">لاقيت {arabicNum(found.length)} من {arabicNum(level.spots.length)}</span>
                         <span className="diff-dots" aria-hidden="true">
-                            {level.points.map((_, i) => <span key={i} className={`diff-dot${found.includes(i) ? ' on' : ''}`} />)}
+                            {level.spots.map((_, i) => <span key={i} className={`diff-dot${found.includes(i) ? ' on' : ''}`} />)}
                         </span>
                     </div>
                     <div className={`diff-board${won ? ' diff-board-won' : ''}`}>
-                        {[level.a, level.b].map((src, k) => (
-                            <div key={k} className="diff-frame" onClick={tap(k)} role="img" aria-label={k === 0 ? 'الصورة الأصلية' : 'نفس الصورة وفيها خمس اختلافات'}>
-                                <img className="diff-img" src={src} alt={k === 0 ? 'الصورة الأصلية' : 'نفس الصورة وفيها خمس اختلافات'} draggable={false} />
-                                <span className="diff-tag">{k === 0 ? 'الصورة الأصلية' : 'فيه ٥ اختلافات'}</span>
-                                {level.points.map((pt, i) => found.includes(i) ? (
-                                    <span key={i} className="diff-ring" style={{ left: `${pt.x * 100}%`, top: `${pt.y * 100}%`, width: `${pt.r * 200}%` }} aria-hidden="true" />
-                                ) : null)}
-                                {miss && miss.k === k && (
-                                    <span key={miss.id} className="diff-miss" style={{ left: `${miss.x * 100}%`, top: `${miss.y * 100}%` }} aria-hidden="true">✕</span>
-                                )}
-                            </div>
-                        ))}
-                        {won && (
-                            <div className="diff-win">
-                                <span className="diff-win-emoji" aria-hidden="true">😄</span>
-                                <span className="diff-win-txt">مبروك{name ? ` يا ${name}` : ''}</span>
-                                <span className="diff-win-sub">لاقيت الخمسة كلهم</span>
-                                <button type="button" className="store-btn store-btn-gold" onClick={() => goLevel(idx + 1)}>المرحلة اللي بعدها</button>
-                            </div>
-                        )}
+                        <div className="diff-frame" onClick={tap} role="img" aria-label="صورة من المتجر عليها خمس لوجوهات مخبية">
+                            <img className="diff-img" src={level.img} alt="صورة من المتجر عليها خمس لوجوهات مخبية" draggable={false} />
+                            {level.spots.map((sp, i) => (found.includes(i) ? (
+                                <span key={`r${i}`} className="diff-ring" style={{ left: `${sp.x * 100}%`, top: `${sp.y * 100}%`, width: `${sp.s * 200}%` }} aria-hidden="true" />
+                            ) : (
+                                <img
+                                    key={`l${i}`}
+                                    className="diff-logo"
+                                    src={STORE_LOGO}
+                                    alt=""
+                                    aria-hidden="true"
+                                    draggable={false}
+                                    style={{ left: `${sp.x * 100}%`, top: `${sp.y * 100}%`, width: `${sp.s * 100}%` }}
+                                />
+                            )))}
+                            {miss && (
+                                <span key={miss.id} className="diff-miss" style={{ left: `${miss.x * 100}%`, top: `${miss.y * 100}%` }} aria-hidden="true">✕</span>
+                            )}
+                            {won && (
+                                <div className="diff-win">
+                                    <span className="diff-win-emoji" aria-hidden="true">😄</span>
+                                    <span className="diff-win-txt">مبروك{name ? ` يا ${name}` : ''}</span>
+                                    <span className="diff-win-sub">لاقيت الخمسة كلهم</span>
+                                    <button type="button" className="store-btn store-btn-gold" onClick={() => goLevel(idx + 1)}>المرحلة اللي بعدها</button>
+                                </div>
+                            )}
+                        </div>
                     </div>
                     <div className="diff-actions">
                         <button type="button" className="store-btn store-btn-ghost" onClick={() => goLevel(idx - 1)}>المرحلة اللي فاتت</button>

@@ -1767,6 +1767,11 @@ body { background: #0d0d0f; }
     box-shadow: 0 0 0 2px rgba(12, 12, 15, 0.45), 0 0 14px rgba(245, 211, 74, 0.55);
     animation: diff-pop 0.28s ease-out;
 }
+.diff-logo {
+    position: absolute; transform: translate(-50%, -50%); z-index: 2; pointer-events: none;
+    user-select: none; -webkit-user-select: none; opacity: 0.94;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+}
 .diff-miss {
     position: absolute; transform: translate(-50%, -50%); z-index: 2; pointer-events: none;
     color: #ff6b6b; font-size: 24px; font-weight: 900; line-height: 1; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
