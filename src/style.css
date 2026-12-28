@@ -2040,3 +2040,83 @@ body { background: #0d0d0f; }
 @media (prefers-reduced-motion: reduce) {
     .maze-toast, .maze-win-emoji, .maze-done-emoji { animation: none; }
 }
+
+.r3-wrap { max-width: 520px; margin: 0 auto; }
+.r3-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 6px; }
+.r3-lv { font-size: 13px; font-weight: 800; color: var(--gold); }
+.r3-pts { font-size: 13px; font-weight: 800; color: var(--gold-bright); }
+.r3-brief { margin: 0 0 10px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+.r3-stage {
+    position: relative; width: 100%; aspect-ratio: 5 / 4; overflow: hidden;
+    border-radius: 18px; border: 1px solid rgba(212, 184, 127, 0.28);
+    background: radial-gradient(120% 90% at 50% 0%, #2a2723 0%, #161514 60%, #0e0d0c 100%);
+    perspective: 900px; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.r3-floor {
+    position: absolute; left: -12%; right: -12%; top: 26%; bottom: -30%;
+    transform: rotateX(62deg); transform-origin: 50% 0;
+    background: linear-gradient(180deg, #4a3d2e, #2d251c);
+    box-shadow: inset 0 24px 40px rgba(0, 0, 0, 0.5);
+}
+.r3-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(212, 184, 127, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 184, 127, 0.14) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+.r3-wall { position: absolute; top: 0; background: linear-gradient(180deg, #3a352f, #262320); }
+.r3-wall.back { left: 0; right: 0; height: 30%; border-bottom: 1px solid rgba(212, 184, 127, 0.18); }
+.r3-wall.side { left: 0; width: 16%; height: 30%; background: linear-gradient(120deg, #332e29, #201d1a); }
+.r3-piece { position: absolute; transform: translate(-50%, -100%); cursor: grab; }
+.r3-piece:active { cursor: grabbing; }
+.r3-shadow {
+    position: absolute; left: 6%; right: 6%; bottom: -4px; height: 10px; border-radius: 50%;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 70%);
+}
+.r3-sofa { position: relative; height: 58px; border-radius: 10px 10px 6px 6px; box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.28); }
+.r3-sofa-back { position: absolute; left: 2%; right: 2%; top: -18px; height: 22px; border-radius: 8px 8px 0 0; background: rgba(255, 255, 255, 0.12); }
+.r3-sofa-arm { position: absolute; top: -6px; width: 8%; height: 46px; border-radius: 6px; background: rgba(0, 0, 0, 0.18); }
+.r3-sofa-arm.l { left: -2%; } .r3-sofa-arm.r { right: -2%; }
+.r3-table { position: relative; height: 26px; }
+.r3-table-top { position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.25); }
+.r3-table-leg { position: absolute; bottom: -16px; width: 8%; height: 16px; background: #4b3220; border-radius: 2px; }
+.r3-table-leg.l { left: 10%; } .r3-table-leg.r { right: 10%; }
+.r3-lamp { position: relative; height: 74px; }
+.r3-lamp-shade { position: absolute; left: 10%; right: 10%; top: 0; height: 26px; border-radius: 8px 8px 4px 4px; box-shadow: 0 0 16px rgba(245, 211, 74, 0.35); }
+.r3-lamp-pole { position: absolute; left: 47%; top: 26px; width: 6%; height: 38px; background: #6b5a3e; }
+.r3-lamp-foot { position: absolute; left: 22%; right: 22%; bottom: 0; height: 8px; border-radius: 50%; background: #6b5a3e; }
+.r3-plant { position: relative; height: 60px; }
+.r3-plant-leaves { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 50% 50% 40% 40%; background: radial-gradient(60% 60% at 50% 40%, #5f9553, #2f5c31); }
+.r3-plant-pot { position: absolute; left: 26%; right: 26%; bottom: 0; height: 22px; border-radius: 4px 4px 8px 8px; background: linear-gradient(180deg, #a97b52, #7a5433); }
+.r3-chair { position: relative; height: 42px; border-radius: 8px 8px 6px 6px; }
+.r3-chair-back { position: absolute; left: 8%; right: 8%; top: -24px; height: 26px; border-radius: 8px 8px 0 0; background: rgba(255, 255, 255, 0.12); }
+.r3-shelf { position: relative; height: 70px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-evenly; padding: 4px; }
+.r3-shelf span { display: block; height: 4px; background: rgba(0, 0, 0, 0.28); border-radius: 2px; }
+.r3-rug { width: 100%; height: 100%; border-radius: 10px; transform: rotateX(62deg); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.18) inset; }
+.r3-tray { display: flex; gap: 6px; overflow-x: auto; padding: 10px 2px 4px; -webkit-overflow-scrolling: touch; }
+.r3-tray-btn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(212, 184, 127, 0.32);
+    background: rgba(255, 255, 255, 0.04); color: var(--ink); font-size: 12px; font-weight: 700; font-family: inherit;
+}
+.r3-mini { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.r3-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 6px; }
+.r3-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width 0.25s ease; }
+.r3-score-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin: 8px 0 2px; font-size: 12px; color: var(--ink-2); }
+.r3-hint { font-size: 11px; opacity: 0.8; }
+.r3-actions { display: flex; gap: 8px; margin-top: 12px; }
+.r3-actions .store-btn { flex: 1; min-height: 44px; }
+.r3-win {
+    margin-top: 14px; padding: 16px; border-radius: 18px; text-align: center;
+    border: 1px solid rgba(212, 184, 127, 0.34); background: rgba(255, 255, 255, 0.04);
+}
+.r3-win-emoji { font-size: 40px; display: block; }
+.r3-win-title { display: block; font-size: 20px; font-weight: 900; color: var(--gold-bright); margin-top: 4px; }
+.r3-win-score { display: block; font-size: 13px; color: var(--ink-2); margin: 4px 0 10px; }
+.r3-parts { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
+.r3-parts li { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); }
+.r3-parts b { color: var(--gold); }
+.r3-sugg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 12px; }
+.r3-sugg a { display: block; text-decoration: none; color: inherit; }
+.r3-sugg img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+.r3-sugg span { display: block; font-size: 10px; margin-top: 4px; color: var(--ink-2); line-height: 1.5; }
+.r3-sugg-h { display: block; font-size: 12px; font-weight: 800; color: var(--gold); margin: 0 0 6px; }

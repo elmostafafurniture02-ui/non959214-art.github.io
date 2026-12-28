@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { sunArc, testInstant, previewInstant } from './sun';
 import { STORE_LOGO } from './storeLogoData';
+import { lazy, Suspense } from 'react';
+const Room3DLazy = lazy(() => import('./Room3D'));
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -3919,6 +3921,12 @@ function ExperiencesPage() {
                     <span className="store-expcard-sub">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
+                <Link to="/experiences/room3d" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
+                    <span className="store-expcard-title">صمّم غرفتك 3D</span>
+                    <span className="store-expcard-sub">اسحب الكنبة والترابيزة والسجادة في غرفة بمنظور، وخد نقاط على التنسيق</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
                 <Link to={featured.to!} className="store-expcard store-expcard-featured">
                     <img className="store-expcard-img" src={DIFF_COVER} alt="" />
                     <span className="store-expcard-body">
@@ -4935,6 +4943,11 @@ export function App() {
                 <Route path="/experiences/differences" element={<DifferencesPage />} />
                 <Route path="/experiences/differences5" element={<FiveThingsPage />} />
                 <Route path="/experiences/maze" element={<MazePage />} />
+                <Route path="/experiences/room3d" element={
+                    <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الغرفة…</p>}>
+                        <Room3DLazy />
+                    </Suspense>
+                } />
                 <Route path="/experiences/tour" element={<TourPage />} />
                 <Route path="/experiences/taste" element={<TastePage />} />
                 {/* أداة المقاسات صفحة ثابتة برّه الواجهة: أي وصول داخلي لـ /size بنحوّله عليها */}
