@@ -1754,12 +1754,23 @@ function Home() {
             {orderedSections.map((sec) => renderHomeSection(sec))}
 
             <section className="store-road-sec">
-                <p className="store-road-eyebrow">لعبة جديدة</p>
-                <button type="button" className="store-lamp store-lamp-road" onClick={() => setRoadOpen(true)} aria-label="العب لعبة الطريق">
-                    <span className="store-lamp-cord" aria-hidden="true" />
-                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
-                </button>
-                <p className="store-road-cap">وصّل عربية الأثاث من المعرض لبيتك في ١٠ ثواني</p>
+                <p className="store-road-eyebrow">ألعاب المتجر</p>
+                <div className="store-road-pair">
+                    <div className="store-road-item">
+                        <button type="button" className="store-lamp store-lamp-road" onClick={() => setRoadOpen(true)} aria-label="العب لعبة الطريق">
+                            <span className="store-lamp-cord" aria-hidden="true" />
+                            <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
+                        </button>
+                        <p className="store-road-cap">وصّل عربية الأثاث من المعرض لبيتك في ١٠ ثواني</p>
+                    </div>
+                    <div className="store-road-item">
+                        <Link to="/experiences/maze" className="store-lamp store-lamp-road" aria-label="العب لعبة المتاهة">
+                            <span className="store-lamp-cord" aria-hidden="true" />
+                            <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
+                        </Link>
+                        <p className="store-road-cap">متاهة خمس مراحل، اختار المدخل الصح واوصل للقطعة</p>
+                    </div>
+                </div>
             </section>
             {roadOpen && <RoadGame onClose={() => setRoadOpen(false)} />}
             <QrBand />
@@ -3761,7 +3772,7 @@ function ExperiencesPage() {
                 </span>
             </Link>
             <h2 className="store-sec-title store-exp-h2">الألعاب</h2>
-            <p className="store-sec-sub store-exp-h2sub">العبتين اللي في المتجر، من نفس المكان.</p>
+            <p className="store-sec-sub store-exp-h2sub">الألعاب اللي في المتجر، من نفس المكان.</p>
             <div className="store-exp-grid">
                 <Link to="/game" className="store-expcard store-expcard-live">
                     <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
@@ -3773,6 +3784,12 @@ function ExperiencesPage() {
                     <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
                     <span className="store-expcard-title">وصّل الأثاث لبيتك</span>
                     <span className="store-expcard-sub">سوق عربية الأثاث من المعرض لبيتك في ١٠ ثواني</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
+                <Link to="/experiences/maze" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
+                    <span className="store-expcard-title">لعبة المتاهة</span>
+                    <span className="store-expcard-sub">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
             </div>
@@ -4111,6 +4128,393 @@ function TourPage() {
     );
 }
 
+/* ---------- لعبة المتاهة: خمس مراحل ---------- */
+// كل مرحلة متاهة بتلات مداخل وطريق صح واحد، والهدف صورة قطعة حقيقية من قسم مختلف في المتجر.
+// الشبكة ١٩×١٩: '#' حيطة و'.' طريق، وفي النص غرفة ٥×٥ فيها صورة القطعة.
+const MAZE_CELL = 22;
+const MAZE_PAD = 26;
+const MAZE_SIZE = MAZE_PAD * 2 + 19 * MAZE_CELL;
+
+type MazeLevel = { cat: string; item: string; code: string; img: string; grid: string[] };
+
+const MAZE_LEVELS: MazeLevel[] = [
+    {
+        cat: 'ركنة',
+        item: 'ركنة منجّدة بمساحة جلوس واسعة',
+        code: 'MOS1966',
+        img: '/photos/corner/mos-1966.jpg',
+        grid: [
+            '###################',
+            '#.....#.......#...#',
+            '#.###.#.#.###.###.#',
+            '#.#...#.#...#...#.#',
+            '#.#.###.###.###.#.#',
+            '..#.......#...#.#.#',
+            '#.#############.#.#',
+            '#.#...#.....#.#...#',
+            '#.###.#.....#.#####',
+            '#.....#.....#.....#',
+            '#######.....#.###.#',
+            '#.....#.....#.#....',
+            '#.###.#.#######.#.#',
+            '#.#.#...#...#...#.#',
+            '#.#.#####.#.#####.#',
+            '#.....#...#.#...#.#',
+            '#####.#####.#.#.#.#',
+            '#...........#.#...#',
+            '###########.#######',
+        ],
+    },
+    {
+        cat: 'غرفة نوم',
+        item: 'غرفة نوم بسرير منجّد زيتي وحائط خشب بإضاءة',
+        code: 'MOS1996',
+        img: '/photos/bedroom/mos-1996.jpg',
+        grid: [
+            '###################',
+            '#.......##....#...#',
+            '###.###.#.###.#.#.#',
+            '#...#.#...#...#.#.#',
+            '#.###.#####.#####.#',
+            '..#...........#...#',
+            '#.###########.#.#.#',
+            '#.....#.....#...#.#',
+            '#####.#.....#####.#',
+            '#.....#.....#.....#',
+            '#.###.#.....#####.#',
+            '#...#.#.........#..',
+            '#.#.###########.###',
+            '#.#.....#.....#...#',
+            '#.#####.#.###.###.#',
+            '#.#...#...#.#...#.#',
+            '#.#.#.#####.###.#.#',
+            '#..##.........#...#',
+            '###########.#######',
+        ],
+    },
+    {
+        cat: 'سفرة',
+        item: 'سفرة ترافرتين مدورة بقاعدة سوداء ووحدة عرض بلوط',
+        code: 'MOS1990',
+        img: '/photos/dining/mos-1990.jpg',
+        grid: [
+            '###################',
+            '#.........#.......#',
+            '#.###.#.###.#####.#',
+            '#.#...#.#...#.#...#',
+            '#.#.###.#.###.#.###',
+            '..#...#.#...#...#.#',
+            '#.###.#####.#.###.#',
+            '#...#.#.....#.#...#',
+            '#####.#.....#.#.#.#',
+            '#.....#.....#.#.#.#',
+            '#.###.#.....#.###.#',
+            '#.#...#.....#.#....',
+            '#.#.#########.#.#.#',
+            '#.#.....#...#...#.#',
+            '#.#.#####.#.#####.#',
+            '#.#.#..##.#.....#.#',
+            '#.###.#.#.###.###.#',
+            '#.....#.....##....#',
+            '###########.#######',
+        ],
+    },
+    {
+        cat: 'مطبخ',
+        item: 'مطبخ بوحدات وخشب فاتح وسطح عمل خشب',
+        code: 'MOS1948',
+        img: '/photos/kitchen/mos-1948.jpg',
+        grid: [
+            '###################',
+            '#.....#...#.....#.#',
+            '#.###.#.#.#.###.#.#',
+            '#.#.....#.#.#.#.#.#',
+            '#.#########.#.#.#.#',
+            '..#...........#.#.#',
+            '#.#.###########.#.#',
+            '#.#...#.......#.#.#',
+            '#.###.#.....#.#.#.#',
+            '#...#.#.....#...#.#',
+            '#.#.#.#.....#####.#',
+            '###.#.#.....#......',
+            '#.###.#########.#.#',
+            '#.#...#.......#.#.#',
+            '#.#.###.#####.#.###',
+            '#...#...#...#.#..##',
+            '#.###.###.#.#.###.#',
+            '#.....#...#.......#',
+            '###########.#######',
+        ],
+    },
+    {
+        cat: 'انتريه',
+        item: 'انتريه بكنبتين بيج وكراسي كحلي وترابيزة زجاج',
+        code: 'MOS1992',
+        img: '/photos/salon/mos-1992.jpg',
+        grid: [
+            '###################',
+            '#...#.......#.....#',
+            '#.#.#.###.###.###.#',
+            '#.#.....#.....#...#',
+            '#.#######.#####.#.#',
+            '..#.....#...#...#.#',
+            '###.###.#####.###.#',
+            '#...#.#.....#.#.###',
+            '#.###.#.....#.#.#.#',
+            '#.....#.....#.#.#.#',
+            '#####.#.....#.#.#.#',
+            '#.#...#.....#.#..#.',
+            '#.#.#########.#.###',
+            '#...#.........#.#.#',
+            '#.#########.###.#.#',
+            '#.....#.....#.#.#.#',
+            '#####.#.#####.#.#.#',
+            '#.......#.........#',
+            '###########.#######',
+        ],
+    },
+];
+
+const MAZE_ENTS = [
+    { key: 'A', r: 5, c: 0, ir: 5, ic: 1 },
+    { key: 'B', r: 18, c: 11, ir: 17, ic: 11 },
+    { key: 'C', r: 11, c: 18, ir: 11, ic: 17 },
+];
+
+const mazeIsRoom = (r: number, c: number) => r >= 7 && r <= 11 && c >= 7 && c <= 11;
+const mazeOpen = (grid: string[], r: number, c: number) => r >= 0 && c >= 0 && r < 19 && c < 19 && grid[r][c] === '.';
+const mazeX = (c: number) => MAZE_PAD + c * MAZE_CELL + MAZE_CELL / 2;
+// خلية الطريق بتتمد نص بكسل على الجهة المفتوحة عشان ميبانش خط فاضي بين الخلايا المتصلة.
+const mazeCellRect = (grid: string[], r: number, c: number) => {
+    const half = 0.55;
+    const l = mazeOpen(grid, r, c - 1) ? half : 0;
+    const rr = mazeOpen(grid, r, c + 1) ? half : 0;
+    const u = mazeOpen(grid, r - 1, c) ? half : 0;
+    const d = mazeOpen(grid, r + 1, c) ? half : 0;
+    return {
+        x: MAZE_PAD + c * MAZE_CELL - l,
+        y: MAZE_PAD + r * MAZE_CELL - u,
+        width: MAZE_CELL + l + rr,
+        height: MAZE_CELL + u + d,
+    };
+};
+const mazeY = (r: number) => MAZE_PAD + r * MAZE_CELL + MAZE_CELL / 2;
+
+// مسار من المدخل: لو وصل لغرفة الهدف يبقى المدخل صح، ولو الطريق مسدود بنمشي لآخر نقطة ممكنة.
+function mazeRoute(grid: string[], sr: number, sc: number) {
+    const key = (r: number, c: number) => `${r},${c}`;
+    const prev = new Map<string, string | null>([[key(sr, sc), null]]);
+    const dist = new Map<string, number>([[key(sr, sc), 0]]);
+    const queue: [number, number][] = [[sr, sc]];
+    const steps = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    let goal: [number, number] | null = null;
+    let far: [number, number] = [sr, sc];
+    let farD = 0;
+    for (let i = 0; i < queue.length; i += 1) {
+        const [r, c] = queue[i];
+        if (mazeIsRoom(r, c)) { goal = [r, c]; break; }
+        const d = dist.get(key(r, c)) ?? 0;
+        if (d > farD) { farD = d; far = [r, c]; }
+        for (const [dr, dc] of steps) {
+            const nr = r + dr;
+            const nc = c + dc;
+            if (!mazeOpen(grid, nr, nc) || prev.has(key(nr, nc))) continue;
+            prev.set(key(nr, nc), key(r, c));
+            dist.set(key(nr, nc), d + 1);
+            queue.push([nr, nc]);
+        }
+    }
+    const end = goal ?? far;
+    const path: [number, number][] = [];
+    let cur: string | null = key(end[0], end[1]);
+    while (cur) {
+        const [r, c] = cur.split(',').map(Number);
+        path.push([r, c]);
+        cur = prev.get(cur) ?? null;
+    }
+    path.reverse();
+    return { path, won: Boolean(goal) };
+}
+
+function MazePage() {
+    usePageMeta({
+        title: `لعبة المتاهة | ${SITE_NAME}`,
+        description: 'خمس مراحل متاهة، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة. اختار المدخل الصح واوصل لقطعة من قسم مختلف في المتجر.',
+        image: MAZE_LEVELS[0].img,
+    });
+    const { name, save } = usePlayerName();
+    const [editName, setEditName] = useState(false);
+    const [level, setLevel] = useState(0);
+    const [phase, setPhase] = useState<'play' | 'walk' | 'win' | 'done'>('play');
+    const [ball, setBall] = useState<{ x: number; y: number } | null>(null);
+    const [trail, setTrail] = useState<string[]>([]);
+    const [pick, setPick] = useState<string | null>(null);
+    const [toast, setToast] = useState('');
+    const stepRef = useRef<number | null>(null);
+    const player = name.trim();
+    const L = MAZE_LEVELS[level];
+
+    useEffect(() => () => { if (stepRef.current) window.clearInterval(stepRef.current); }, []);
+
+    const stopWalk = () => {
+        if (stepRef.current) window.clearInterval(stepRef.current);
+        stepRef.current = null;
+    };
+
+    const restart = () => {
+        stopWalk();
+        setBall(null);
+        setTrail([]);
+        setPick(null);
+        setToast('');
+        setPhase('play');
+    };
+
+    const nextLevel = () => {
+        stopWalk();
+        if (level + 1 >= MAZE_LEVELS.length) { setPhase('done'); return; }
+        setLevel(level + 1);
+        restart();
+    };
+
+    const playAgain = () => {
+        setLevel(0);
+        restart();
+    };
+
+    const choose = (key: string) => {
+        if (phase !== 'play') return;
+        const ent = MAZE_ENTS.find((e) => e.key === key);
+        if (!ent) return;
+        const { path, won } = mazeRoute(L.grid, ent.ir, ent.ic);
+        if (!path.length) return;
+        setPick(key);
+        setToast('');
+        setTrail([]);
+        setPhase('walk');
+        setBall({ x: mazeX(ent.c), y: mazeY(ent.r) });
+        const gap = Math.max(36, Math.min(92, 3000 / path.length));
+        let i = 0;
+        stepRef.current = window.setInterval(() => {
+            const [r, c] = path[i];
+            setBall({ x: mazeX(c), y: mazeY(r) });
+            setTrail((t) => [...t, `${r},${c}`]);
+            i += 1;
+            if (i < path.length) return;
+            stopWalk();
+            if (won) {
+                roadCheer();
+                window.setTimeout(() => setPhase('win'), 320);
+            } else {
+                roadCrash();
+                setToast('جرّب تاني');
+                window.setTimeout(restart, 1300);
+            }
+        }, gap);
+    };
+
+    const won = phase === 'win';
+
+    return (
+        <Shell>
+            {(!player || editName) && <NameSheet initial={player} onSave={(n) => { save(n); setEditName(false); }} />}
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">الألعاب</Link><span>‹</span><span>المتاهة</span></nav>
+            <h1 className="store-title">لعبة المتاهة</h1>
+            <p className="store-lead">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة. اختار المدخل الصح.</p>
+            {player && !editName && (
+                <p className="exp-hello">أهلاً يا {player}<button type="button" className="exp-hello-edit" onClick={() => setEditName(true)}>تغيير الاسم</button></p>
+            )}
+
+            {phase === 'done' ? (
+                <section className="maze-done">
+                    <p className="maze-done-emoji" aria-hidden="true">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.7l6.1-.9z" /></svg>
+                    </p>
+                    <h2 className="maze-done-h">مبروك يا {player || 'صديقنا'}!</h2>
+                    <p className="maze-done-sub">وصلت للخمس قطع كلهم. المتاهة خلصت.</p>
+                    <div className="maze-done-grid">
+                        {MAZE_LEVELS.map((l) => (
+                            <div key={l.code} className="maze-done-item">
+                                <img src={l.img} alt={l.item} />
+                                <span className="maze-done-cat">{l.cat}</span>
+                                <span className="maze-done-code">{l.code}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="maze-done-actions">
+                        <button type="button" className="store-btn store-btn-gold" onClick={playAgain}>العب من الأول</button>
+                        <Link className="store-btn store-btn-ghost" to="/experiences">شوف الألعاب التانية</Link>
+                    </div>
+                </section>
+            ) : (
+                <section className="maze-card">
+                    <div className="maze-head">
+                        <span className="maze-step">المرحلة {arabicNum(level + 1)} من {arabicNum(MAZE_LEVELS.length)}</span>
+                        <span className="maze-cat">{L.cat}</span>
+                    </div>
+                    <div className="maze-dots" aria-hidden="true">
+                        {MAZE_LEVELS.map((l, i) => (
+                            <span key={l.code} className={`maze-dot${i < level ? ' is-done' : ''}${i === level ? ' is-on' : ''}`} />
+                        ))}
+                    </div>
+
+                    {won ? (
+                        <div className="maze-win">
+                            <p className="maze-win-emoji" aria-hidden="true">
+                                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9.2" /><path d="M7.8 12.4l2.9 2.9 5.6-6.2" /></svg>
+                            </p>
+                            <p className="maze-win-h">وصلت للقطعة!</p>
+                            <img className="maze-win-img" src={L.img} alt={L.item} />
+                            <p className="maze-win-name">{L.item}</p>
+                            <p className="maze-win-code">{L.code}</p>
+                            <button type="button" className="store-btn store-btn-gold" onClick={nextLevel}>
+                                {level + 1 >= MAZE_LEVELS.length ? 'الخلاص' : 'المرحلة اللي بعدها'}
+                            </button>
+                        </div>
+                    ) : (
+                        <>
+                            <svg className="maze-svg" viewBox={`0 0 ${MAZE_SIZE} ${MAZE_SIZE}`} role="img" aria-label={`متاهة المرحلة ${arabicNum(level + 1)}`}>
+                                <defs>
+                                    <clipPath id="maze-goal-clip">
+                                        <rect x={MAZE_PAD + 7 * MAZE_CELL + 5} y={MAZE_PAD + 7 * MAZE_CELL + 5} width={5 * MAZE_CELL - 10} height={5 * MAZE_CELL - 10} rx="12" />
+                                    </clipPath>
+                                </defs>
+                                <rect className="maze-board" x="0" y="0" width={MAZE_SIZE} height={MAZE_SIZE} rx="20" />
+                                {L.grid.map((row, r) => row.split('').map((ch, c) => {
+                                    if (ch !== '.') return null;
+                                    const box = mazeCellRect(L.grid, r, c);
+                                    return <rect key={`o${r}-${c}`} className="maze-open" x={box.x} y={box.y} width={box.width} height={box.height} />;
+                                }))}
+                                {trail.map((k, i) => {
+                                    const [r, c] = k.split(',').map(Number);
+                                    const box = mazeCellRect(L.grid, r, c);
+                                    return <rect key={`t${i}`} className="maze-trail" x={box.x} y={box.y} width={box.width} height={box.height} />;
+                                })}
+                                <rect className="maze-goal-ring" x={MAZE_PAD + 7 * MAZE_CELL + 3} y={MAZE_PAD + 7 * MAZE_CELL + 3} width={5 * MAZE_CELL - 6} height={5 * MAZE_CELL - 6} rx="14" />
+                                <image href={L.img} x={MAZE_PAD + 7 * MAZE_CELL + 5} y={MAZE_PAD + 7 * MAZE_CELL + 5} width={5 * MAZE_CELL - 10} height={5 * MAZE_CELL - 10} preserveAspectRatio="xMidYMid slice" clipPath="url(#maze-goal-clip)" />
+                                {MAZE_ENTS.map((e) => (
+                                    <g key={e.key} className={`maze-chip${pick === e.key ? ' is-pick' : ''}`}>
+                                        <circle cx={mazeX(e.c)} cy={mazeY(e.r)} r="13" />
+                                        <text x={mazeX(e.c)} y={mazeY(e.r) + 1}>{e.key}</text>
+                                    </g>
+                                ))}
+                                {ball && <circle className="maze-ball" cx={ball.x} cy={ball.y} r="7.5" />}
+                            </svg>
+                            <p className="maze-hint">دوس على المدخل اللي توصلك للقطعة</p>
+                            <div className="maze-keys">
+                                {MAZE_ENTS.map((e) => (
+                                    <button key={e.key} type="button" className="maze-key" onClick={() => choose(e.key)} disabled={phase !== 'play'} aria-label={`مدخل ${e.key}`}>{e.key}</button>
+                                ))}
+                            </div>
+                            {toast && <p className="maze-toast" role="status">{toast}</p>}
+                        </>
+                    )}
+                </section>
+            )}
+        </Shell>
+    );
+}
+
 /* ---------- صمم ذوقك ---------- */
 // العميل بيختار الغرفة ولون الحيطة ولون الأثاث، والتصميمات المقترحة بتتغير على طول
 // من منتجات المتجر نفسها (بالاسم واللون)، ومفيش أي حاجة مخترعة.
@@ -4302,6 +4706,8 @@ export function App() {
                 <Route path="/quiz" element={<GamePage />} />
                 <Route path="/experiences" element={<ExperiencesPage />} />
                 <Route path="/experiences/differences" element={<DifferencesPage />} />
+                <Route path="/experiences/maze" element={<MazePage />} />
+                <Route path="/maze" element={<MazePage />} />
                 <Route path="/experiences/tour" element={<TourPage />} />
                 <Route path="/experiences/taste" element={<TastePage />} />
                 {/* أداة المقاسات صفحة ثابتة برّه الواجهة: أي وصول داخلي لـ /size بنحوّله عليها */}
