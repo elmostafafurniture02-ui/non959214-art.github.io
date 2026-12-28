@@ -4,6 +4,7 @@ import { sunArc, testInstant, previewInstant } from './sun';
 import { STORE_LOGO } from './storeLogoData';
 import { lazy, Suspense } from 'react';
 const Room3DLazy = lazy(() => import('./Room3D'));
+const GuessRoomLazy = lazy(() => import('./GuessRoom'));
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -3927,6 +3928,12 @@ function ExperiencesPage() {
                     <span className="store-expcard-sub">اسحب الكنبة والترابيزة والسجادة في غرفة بمنظور، وخد نقاط على التنسيق</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
+                <Link to="/experiences/guessroom" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
+                    <span className="store-expcard-title">خمّن الغرفة دي</span>
+                    <span className="store-expcard-sub">صورة غرفة مغششة وتلات اختيارات: اختار الصح واعرف شكلك صح ولا غلط</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
                 <Link to={featured.to!} className="store-expcard store-expcard-live">
                     <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
                     <span className="store-expcard-title">{featured.title}</span>
@@ -4944,6 +4951,11 @@ export function App() {
                 <Route path="/experiences/room3d" element={
                     <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الغرفة…</p>}>
                         <Room3DLazy />
+                    </Suspense>
+                } />
+                <Route path="/experiences/guessroom" element={
+                    <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الصور…</p>}>
+                        <GuessRoomLazy />
                     </Suspense>
                 } />
                 <Route path="/experiences/tour" element={<TourPage />} />

@@ -2120,3 +2120,51 @@ body { background: #0d0d0f; }
 .r3-sugg img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
 .r3-sugg span { display: block; font-size: 10px; margin-top: 4px; color: var(--ink-2); line-height: 1.5; }
 .r3-sugg-h { display: block; font-size: 12px; font-weight: 800; color: var(--gold); margin: 0 0 6px; }
+
+.guess-wrap { max-width: 520px; margin: 0 auto; }
+.guess-head { display: flex; justify-content: flex-end; margin: 6px 0 8px; }
+.guess-score { font-size: 13px; font-weight: 800; color: var(--gold); }
+.guess-frame {
+    position: relative; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(212, 184, 127, 0.3); background: #101013;
+}
+.guess-frame img {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    filter: blur(18px) saturate(1.15); transform: scale(1.06);
+    transition: filter 0.45s ease, transform 0.45s ease;
+}
+.guess-frame.is-open img { filter: none; transform: scale(1); }
+.guess-blur-hint {
+    position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+    padding: 6px 14px; border-radius: 999px; background: rgba(12, 12, 15, 0.72);
+    color: var(--gold); font-size: 12px; font-weight: 800;
+}
+.guess-sad {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; background: rgba(8, 8, 10, 0.62); color: var(--gold-bright); font-size: 13px; font-weight: 800;
+    animation: diff-fade 0.25s ease-out;
+}
+.guess-face { width: 74px; height: 74px; color: var(--gold-bright); animation: diff-bounce 0.5s ease-out; }
+.guess-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.guess-confetti span {
+    position: absolute; top: -14px; width: 8px; height: 14px; border-radius: 2px;
+    animation: guess-fall 1.5s ease-in forwards;
+}
+@keyframes guess-fall {
+    0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--drift), 110%) rotate(540deg); opacity: 0.9; }
+}
+.guess-options { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0 0; }
+.guess-opt {
+    min-height: 46px; border-radius: 14px; font-family: inherit; font-size: 14px; font-weight: 800;
+    color: var(--ink); background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 184, 127, 0.32); cursor: pointer;
+}
+.guess-opt:disabled { cursor: default; opacity: 0.85; }
+.guess-opt.is-right { background: rgba(76, 175, 80, 0.2); border-color: #5fbf63; color: #b8f0ba; opacity: 1; }
+.guess-opt.is-wrong { background: rgba(220, 70, 70, 0.16); border-color: #d05b5b; color: #f0b8b8; }
+.guess-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.guess-verdict { font-size: 14px; font-weight: 900; }
+.guess-verdict.ok { color: #7fd486; }
+.guess-verdict.no { color: var(--gold-bright); }
+.guess-after .store-btn { min-height: 44px; min-width: 160px; }
