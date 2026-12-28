@@ -5,6 +5,7 @@ import { STORE_LOGO } from './storeLogoData';
 import { lazy, Suspense } from 'react';
 const Room3DLazy = lazy(() => import('./Room3D'));
 const GuessRoomLazy = lazy(() => import('./GuessRoom'));
+const FactoryTourLazy = lazy(() => import('./FactoryTour'));
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -4735,65 +4736,13 @@ function MazePage() {
 }
 
 /* ---------- صمم ذوقك ---------- */
-// العميل بيختار الغرفة ولون الحيطة ولون الأثاث، والتصميمات المقترحة بتتغير على طول
-// من منتجات المتجر نفسها (بالاسم واللون)، ومفيش أي حاجة مخترعة.
-const TASTE_ROOMS = [
-    { id: '722', name: 'غرفة نوم', img: '/photos/bedroom/b02.jpg' },
-    { id: '730', name: 'صالون', img: '/photos/salon/a57.jpg' },
-    { id: '724', name: 'ركنة', img: '/photos/corner/r01.jpg' },
-    { id: '721', name: 'سفرة', img: '/photos/dining/d03.jpg' },
-    { id: '720', name: 'مطبخ', img: '/photos/kitchen/k03.jpg' },
-    { id: '723', name: 'نوم أطفال', img: '/photos/kids/n01.jpg' },
-    { id: '728', name: 'مكتب', img: '/photos/desk/m01.jpg' },
-    { id: '725', name: 'انتريه', img: '/photos/salon/a03.jpg' },
-];
-const TASTE_WALLS = [
-    { name: 'أبيض', hex: '#f2efe9' },
-    { name: 'بيج', hex: '#e3d8c6' },
-    { name: 'رمادي فاتح', hex: '#d3d3cf' },
-    { name: 'رمادي', hex: '#9b9b98' },
-    { name: 'أخضر زيتي', hex: '#6d7d68' },
-    { name: 'أزرق هادي', hex: '#8ea3b6' },
-    { name: 'ترابي', hex: '#c8a684' },
-    { name: 'وردي فاتح', hex: '#e6cdcd' },
-];
-// كل لون ليه شرط مطابقة واضح: «all» لازم كلها تكون موجودة، و«any» واحدة منها على الأقل.
-// «خشب فاتح» مثلًا لازم الاسم يقول خشب وفاتح مع بعض، عشان ما نعرضش خشب غامق على إنه فاتح.
-const TASTE_FURN = [
-    { name: 'أبيض', hex: '#f4f3f0', any: ['أبيض', 'ابيض'] },
-    { name: 'كريمي', hex: '#ece2cf', any: ['كريمي', 'أوف وايت', 'اوف وايت'] },
-    { name: 'بيج', hex: '#cbb79a', any: ['بيج'] },
-    { name: 'خشب فاتح', hex: '#bb8f61', all: ['خشب'], any: ['فاتح'] },
-    { name: 'بني', hex: '#6d4b30', any: ['بني', 'غامق'] },
-    { name: 'رمادي', hex: '#8b8b8b', any: ['رمادي'] },
-    { name: 'أسود', hex: '#1d1d1f', any: ['أسود', 'اسود'] },
-    { name: 'أخضر', hex: '#4e6b56', any: ['أخضر', 'اخضر'] },
-];
-
-type TasteFurn = typeof TASTE_FURN[number];
-
-// درجة مطابقة الموديل للون: صفر معناها مفيش صورة في المتجر باللون ده، وساعتها
-// اللون نفسه ما بيتعرضش للقسم ده، فمستحيل تطلع صورة بلون مختلف عن اللي اتاختار.
-function tasteScore(p: any, f: TasteFurn) {
-    const name = String(p.name || '');
-    const short = String(p.short || '');
-    // كلمة اللون لازم تكون في اسم الموديل نفسه. ألوان المنتج في الكتالوج ساعات
-    // بتبقى لون تفصيلة صغيرة (وسادة أو حافة)، فلو اعتمدنا عليها بتطلع صورة بلون تاني.
-    for (const w of (f as any).all || []) if (!name.includes(w) && !short.includes(w)) return 0;
-    const any = ((f as any).any as string[] | undefined) || [];
-    const nameHits = any.filter((w) => name.includes(w)).length;
-    if (!nameHits) return 0;
-    const shortHits = any.filter((w) => short.includes(w)).length;
-    let sc = nameHits * 5 + shortHits * 2;
-    if (name.includes(f.name)) sc += 3;
-    return sc;
-}
-
 const codeOf = (p: any) => {
     const m = String(p && p.name ? p.name : '').match(/MOS\s*\d+[A-Z]?/i);
     return m ? m[0].replace(/\s+/g, '') : String(p && p.id ? p.id : '').toUpperCase();
 };
 
+// العميل بيختار الغرفة ولون الحيطة ولون الأثاث، والتصميمات المقترحة بتتغير على طول
+// من منتجات المتجر نفسها (بالاسم واللون)، ومفيش أي حاجة مخترعة.
 const TASTE_WOODS = [
     { name: 'زان', hex: '#c9a06a', words: ['زان'], require: [] as string[], desc: 'زان طبيعي — الأصلب والأشهر في الموبيليا' },
     { name: 'جوز', hex: '#6b4526', words: ['جوز'], require: [] as string[], desc: 'جوز داكن فخم، حلو مع الدهبي والكريمي' },
@@ -5071,6 +5020,14 @@ export function App() {
                         <GameBar />
                         <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الصور…</p>}>
                             <GuessRoomLazy />
+                        </Suspense>
+                    </Shell>
+                } />
+                <Route path="/experiences/factory" element={
+                    <Shell>
+                        <GameBar game={9} />
+                        <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الجولة…</p>}>
+                            <FactoryTourLazy />
                         </Suspense>
                     </Shell>
                 } />
