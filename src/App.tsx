@@ -3002,27 +3002,13 @@ function GamePage() {
                             </div>
                     ) : (
                         <div className="store-inside">
-                            <div className="store-balloons">
-                                {balloonColors.map((color, i) => (popped.includes(i) ? null : (
-                                    <button
-                                        key={i}
-                                        type="button"
-                                        className="store-balloon"
-                                        style={{ backgroundColor: color, left: `${4 + i * 13.6}%`, bottom: `${(i % 3) * 26}px`, animationDelay: `${i * 0.26}s` }}
-                                        onClick={() => popBalloon(i)}
-                                        aria-label="فرقع البالون"
-                                    />
-                                )))}
-                                {allPopped && (
-                                    <div className="store-confetti" aria-hidden="true">
-                                        {Array.from({ length: 14 }).map((_, i) => (
-                                            <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${4 + i * 6.6}%`, animationDelay: `${i * 0.05}s` }} />
-                                        ))}
-                                    </div>
-                                    )}
+                            <div className="store-party" aria-hidden="true">
+                                {Array.from({ length: 20 }).map((_, i) => (
+                                    <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${3 + i * 4.8}%`, animationDelay: `${(i % 10) * 0.09}s` }} />
+                                ))}
                             </div>
                             <p className="store-game-popline">
-                                {allPopped ? 'مبروك عليك بيتك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
+                                'مبروك عليك بيتك 🎉'
                             </p>
                             <div className="store-house">
                                 <div className="store-house-roof" aria-hidden="true" />
@@ -3594,28 +3580,14 @@ function RoadGame({ onClose }: { onClose: () => void }) {
                     <section className="road-win">
                         <p className="store-eyebrow">وصلت يا {cleanName}</p>
                         <h2 className="road-h road-win-h">مبروك الأثاث يا {cleanName}</h2>
-                        <p className="road-sub">وصل الأثاث لبيتك في الوقت. فرقع البالونات واحتفل.</p>
-                        <div className="store-balloons">
-                            {balloonColors.map((color, i) => (popped.includes(i) ? null : (
-                                <button
-                                    key={i}
-                                    type="button"
-                                    className="store-balloon"
-                                    style={{ backgroundColor: color, left: `${4 + i * 13.6}%`, bottom: `${(i % 3) * 26}px`, animationDelay: `${i * 0.26}s` }}
-                                    onClick={() => popBalloon(i)}
-                                    aria-label="فرقع البالون"
-                                />
-                            )))}
-                            {allPopped && (
-                                <div className="store-confetti" aria-hidden="true">
-                                    {Array.from({ length: 14 }).map((_, i) => (
-                                        <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${4 + i * 6.6}%`, animationDelay: `${i * 0.05}s` }} />
-                                    ))}
-                                </div>
-                            )}
-                            </div>
+                        <p className="road-sub">وصل الأثاث لبيتك في الوقت.</p>
+                        <div className="store-party" aria-hidden="true">
+                            {Array.from({ length: 20 }).map((_, i) => (
+                                <span key={i} style={{ background: balloonColors[i % balloonColors.length], left: `${3 + i * 4.8}%`, animationDelay: `${(i % 10) * 0.09}s` }} />
+                            ))}
+                        </div>
                         <p className="store-game-popline">
-                            {allPopped ? 'مبروك عليك أثاثك 🎉' : `فرقع البالونات (${arabicNum(popped.length)} من ${arabicNum(balloonColors.length)})`}
+                            'مبروك عليك أثاثك 🎉'
                         </p>
                         <div className="store-quiz-share">
                             <a className="store-btn store-btn-gold" href={waShare} target="_blank" rel="noopener noreferrer">

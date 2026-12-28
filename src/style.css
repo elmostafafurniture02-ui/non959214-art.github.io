@@ -2043,55 +2043,115 @@ body { background: #0d0d0f; }
 
 .r3-wrap { max-width: 520px; margin: 0 auto; }
 .r3-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 6px; }
-.r3-lv { font-size: 13px; font-weight: 800; color: var(--gold); }
+.r3-lv { font-size: 12px; font-weight: 800; color: var(--gold); }
 .r3-pts { font-size: 13px; font-weight: 800; color: var(--gold-bright); }
 .r3-brief { margin: 0 0 10px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
 .r3-stage {
     position: relative; width: 100%; aspect-ratio: 5 / 4; overflow: hidden;
     border-radius: 18px; border: 1px solid rgba(212, 184, 127, 0.28);
-    background: radial-gradient(120% 90% at 50% 0%, #2a2723 0%, #161514 60%, #0e0d0c 100%);
-    perspective: 900px; touch-action: none; user-select: none; -webkit-user-select: none;
+    background: var(--wall, #efe9df);
+    touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .r3-floor {
-    position: absolute; left: -12%; right: -12%; top: 26%; bottom: -30%;
+    position: absolute; left: -14%; right: -14%; top: 27%; bottom: -75%;
     transform: rotateX(62deg); transform-origin: 50% 0;
-    background: linear-gradient(180deg, #4a3d2e, #2d251c);
-    box-shadow: inset 0 24px 40px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, var(--floor, #8a5a33), rgba(0, 0, 0, 0.22));
+    box-shadow: inset 0 18px 30px rgba(0, 0, 0, 0.3);
 }
 .r3-grid {
     position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(212, 184, 127, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 184, 127, 0.14) 1px, transparent 1px);
-    background-size: 44px 44px;
+    background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+    background-size: 58px 100%;
 }
-.r3-wall { position: absolute; top: 0; background: linear-gradient(180deg, #3a352f, #262320); }
-.r3-wall.back { left: 0; right: 0; height: 30%; border-bottom: 1px solid rgba(212, 184, 127, 0.18); }
-.r3-wall.side { left: 0; width: 16%; height: 30%; background: linear-gradient(120deg, #332e29, #201d1a); }
-.r3-piece { position: absolute; transform: translate(-50%, -100%); cursor: grab; }
+.r3-wall { position: absolute; top: 0; }
+.r3-wall.back { left: 0; right: 0; height: 30%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.12)); }
+.r3-wall.side { left: 0; width: 15%; height: 30%; background: linear-gradient(120deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.42)); }
+.r3-skirting { position: absolute; left: 0; right: 0; bottom: 0; height: 7%; background: rgba(255, 255, 255, 0.35); }
+.r3-art {
+    position: absolute; left: 40%; right: 40%; top: 5%; height: 11%;
+    border: 3px solid rgba(160, 130, 80, 0.75); border-radius: 4px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.25));
+}
+.r3-piece { position: absolute; transform-origin: 50% 100%; cursor: grab; }
+.r3-piece > div { position: absolute; inset: 0; }
 .r3-piece:active { cursor: grabbing; }
+.r3-piece.k-rug { transform-origin: 50% 50%; }
 .r3-shadow {
-    position: absolute; left: 6%; right: 6%; bottom: -4px; height: 10px; border-radius: 50%;
-    background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 70%);
+    position: absolute; left: 2%; right: 2%; bottom: -3%; height: 12%; border-radius: 50%;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 72%);
+    z-index: -1;
 }
-.r3-sofa { position: relative; height: 58px; border-radius: 10px 10px 6px 6px; box-shadow: inset 0 -8px 14px rgba(0, 0, 0, 0.28); }
-.r3-sofa-back { position: absolute; left: 2%; right: 2%; top: -18px; height: 22px; border-radius: 8px 8px 0 0; background: rgba(255, 255, 255, 0.12); }
-.r3-sofa-arm { position: absolute; top: -6px; width: 8%; height: 46px; border-radius: 6px; background: rgba(0, 0, 0, 0.18); }
-.r3-sofa-arm.l { left: -2%; } .r3-sofa-arm.r { right: -2%; }
-.r3-table { position: relative; height: 26px; }
-.r3-table-top { position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.25); }
-.r3-table-leg { position: absolute; bottom: -16px; width: 8%; height: 16px; background: #4b3220; border-radius: 2px; }
-.r3-table-leg.l { left: 10%; } .r3-table-leg.r { right: 10%; }
-.r3-lamp { position: relative; height: 74px; }
-.r3-lamp-shade { position: absolute; left: 10%; right: 10%; top: 0; height: 26px; border-radius: 8px 8px 4px 4px; box-shadow: 0 0 16px rgba(245, 211, 74, 0.35); }
-.r3-lamp-pole { position: absolute; left: 47%; top: 26px; width: 6%; height: 38px; background: #6b5a3e; }
-.r3-lamp-foot { position: absolute; left: 22%; right: 22%; bottom: 0; height: 8px; border-radius: 50%; background: #6b5a3e; }
-.r3-plant { position: relative; height: 60px; }
-.r3-plant-leaves { position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 50% 50% 40% 40%; background: radial-gradient(60% 60% at 50% 40%, #5f9553, #2f5c31); }
-.r3-plant-pot { position: absolute; left: 26%; right: 26%; bottom: 0; height: 22px; border-radius: 4px 4px 8px 8px; background: linear-gradient(180deg, #a97b52, #7a5433); }
-.r3-chair { position: relative; height: 42px; border-radius: 8px 8px 6px 6px; }
-.r3-chair-back { position: absolute; left: 8%; right: 8%; top: -24px; height: 26px; border-radius: 8px 8px 0 0; background: rgba(255, 255, 255, 0.12); }
-.r3-shelf { position: relative; height: 70px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-evenly; padding: 4px; }
-.r3-shelf span { display: block; height: 4px; background: rgba(0, 0, 0, 0.28); border-radius: 2px; }
-.r3-rug { width: 100%; height: 100%; border-radius: 10px; transform: rotateX(62deg); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.18) inset; }
+.r3-face { position: absolute; background-color: var(--c); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(0, 0, 0, 0.34)); }
+/* كنبة */
+.r3-sofa .back { left: 3%; right: 3%; top: 0; height: 46%; border-radius: 14% 14% 4% 4%; }
+.r3-sofa .seat { left: 0; right: 0; bottom: 0; height: 52%; border-radius: 8% 8% 6% 6%; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(0, 0, 0, 0.22)); }
+.r3-sofa .arm { bottom: 4%; width: 9%; height: 56%; border-radius: 30% 30% 10% 10%; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(0, 0, 0, 0.4)); }
+.r3-sofa .arm.l { left: -2%; } .r3-sofa .arm.r { right: -2%; }
+.r3-sofa .top { left: 4%; right: 4%; top: 2%; height: 10%; border-radius: 50%; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0)); }
+.r3-cushion { position: absolute; left: 14%; top: 30%; width: 20%; height: 26%; border-radius: 18%; background: rgba(255, 255, 255, 0.4); transform: rotate(-8deg); }
+.r3-cushion.b { left: auto; right: 16%; background: rgba(255, 255, 255, 0.28); transform: rotate(7deg); }
+.r3-sofa.l-shape .seat { border-radius: 8% 8% 30% 6%; }
+/* سرير */
+.r3-bed .head { left: 4%; right: 4%; top: 0; height: 52%; border-radius: 10% 10% 2% 2%; }
+.r3-bed .mattress { left: 0; right: 0; bottom: 8%; height: 40%; border-radius: 10%; background-color: #f2ede3; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(0, 0, 0, 0.12)); }
+.r3-bed .quilt { left: 0; right: 0; bottom: 0; height: 34%; border-radius: 8% 8% 6% 6%; }
+.r3-pillow { position: absolute; left: 12%; top: 40%; width: 32%; height: 16%; border-radius: 24%; background: #fbf7ee; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18); }
+.r3-pillow.b { left: auto; right: 12%; }
+.r3-bed.kids .head { border-radius: 26% 26% 2% 2%; }
+/* دولاب */
+.r3-wardrobe .body { inset: 0; border-radius: 6% 6% 3% 3%; }
+.r3-door { position: absolute; top: 4%; bottom: 4%; border-right: 1px solid rgba(0, 0, 0, 0.28); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.2)); border-radius: 3%; }
+.r3-door::after { content: ''; position: absolute; top: 46%; left: 50%; width: 6%; height: 8%; border-radius: 40%; background: rgba(230, 210, 160, 0.95); }
+/* تسريحة */
+.r3-dresser .body { left: 0; right: 0; bottom: 0; height: 60%; border-radius: 6%; }
+.r3-drawer { position: absolute; left: 6%; right: 6%; bottom: 34%; height: 16%; border-radius: 12%; background: rgba(0, 0, 0, 0.16); }
+.r3-drawer.b { bottom: 10%; }
+.r3-mirror { position: absolute; left: 20%; right: 20%; top: 0; height: 40%; border-radius: 50% 50% 8% 8%; background: linear-gradient(150deg, rgba(220, 235, 245, 0.9), rgba(140, 160, 175, 0.9)); border: 2px solid rgba(200, 170, 110, 0.9); }
+/* مكتب وترابيزة */
+.r3-desk .top, .r3-table .top { left: 0; right: 0; top: 0; height: 26%; border-radius: 10%; }
+.r3-table.low .top { height: 34%; }
+.r3-leg { position: absolute; bottom: 0; width: 7%; height: 76%; background: rgba(0, 0, 0, 0.35); border-radius: 10%; }
+.r3-leg.l { left: 10%; } .r3-leg.r { right: 10%; }
+.r3-table.low .leg { height: 68%; }
+/* سجادة */
+.r3-rug {
+    width: 100%; height: 100%; border-radius: 8%;
+    transform: rotateX(62deg);
+    background-color: var(--c);
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 6px, transparent 6px 18px), linear-gradient(160deg, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.25));
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12) inset;
+}
+/* أباجورة */
+.r3-shade { position: absolute; left: 12%; right: 12%; top: 0; height: 30%; border-radius: 26% 26% 10% 10%; background-color: var(--c); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.18)); box-shadow: 0 0 22px rgba(245, 211, 74, 0.45); }
+.r3-pole { position: absolute; left: 47%; top: 30%; width: 6%; height: 58%; background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(120, 100, 60, 0.9)); }
+.r3-foot { position: absolute; left: 24%; right: 24%; bottom: 0; height: 8%; border-radius: 50%; background: rgba(90, 75, 45, 0.9); }
+.r3-lamp.small .r3-shade { border-radius: 40% 40% 14% 14%; }
+/* نبات */
+.r3-leaves { position: absolute; left: 0; right: 0; top: 0; height: 66%; border-radius: 50% 50% 42% 42%; background: radial-gradient(58% 58% at 45% 35%, var(--c), rgba(20, 55, 25, 0.95)); box-shadow: inset -8px -10px 16px rgba(0, 0, 0, 0.35); }
+.r3-pot { position: absolute; left: 28%; right: 28%; bottom: 0; height: 34%; border-radius: 6% 6% 30% 30%; background: linear-gradient(180deg, #b98a5c, #7a5433); }
+/* تلفزيون */
+.r3-tv .unit { left: 0; right: 0; bottom: 0; height: 42%; border-radius: 8%; }
+.r3-screen { position: absolute; left: 18%; right: 18%; top: 0; height: 44%; border-radius: 4%; background: linear-gradient(150deg, #1b2430, #0d1218); border: 2px solid rgba(0, 0, 0, 0.6); box-shadow: inset 0 0 14px rgba(90, 130, 170, 0.35); }
+/* رفوف */
+.r3-shelfbox .body { inset: 0; border-radius: 4%; }
+.r3-bar { position: absolute; left: 4%; right: 4%; height: 4%; background: rgba(0, 0, 0, 0.4); }
+.r3-bar { top: 28%; } .r3-bar.b { top: 56%; } .r3-bar.c { top: 80%; }
+/* كرسي */
+.r3-chair .seat { left: 6%; right: 6%; bottom: 26%; height: 30%; border-radius: 14%; }
+.r3-chair .back { left: 10%; right: 10%; top: 0; height: 56%; border-radius: 16% 16% 4% 4%; }
+.r3-chair .leg { height: 28%; bottom: 0; width: 6%; }
+/* مرآة */
+.r3-mirrorbox { width: 100%; height: 100%; border-radius: 40% 40% 6% 6%; border: 3px solid var(--c); background: linear-gradient(150deg, rgba(225, 240, 250, 0.92), rgba(150, 170, 185, 0.92)); box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.5); }
+/* ستارة */
+.r3-curtain { display: flex; gap: 2%; width: 100%; height: 100%; }
+.r3-curtain span { flex: 1; background-color: var(--c); background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.28)); border-radius: 40% 40% 4% 4%; }
+/* الألوان */
+.r3-colors { display: grid; gap: 6px; margin-top: 10px; }
+.r3-color-row { display: flex; align-items: center; gap: 6px; }
+.r3-color-lbl { font-size: 11px; color: var(--ink-2); min-width: 66px; }
+.r3-swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); cursor: pointer; }
+.r3-swatch.on { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(245, 211, 74, 0.35); }
+/* شريط القطع */
 .r3-tray { display: flex; gap: 6px; overflow-x: auto; padding: 10px 2px 4px; -webkit-overflow-scrolling: touch; }
 .r3-tray-btn {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
@@ -2099,12 +2159,18 @@ body { background: #0d0d0f; }
     background: rgba(255, 255, 255, 0.04); color: var(--ink); font-size: 12px; font-weight: 700; font-family: inherit;
 }
 .r3-mini { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-.r3-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 6px; }
-.r3-bar-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width 0.25s ease; }
+.r3-score-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 6px; }
+.r3-score-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width 0.25s ease; }
 .r3-score-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin: 8px 0 2px; font-size: 12px; color: var(--ink-2); }
 .r3-hint { font-size: 11px; opacity: 0.8; }
 .r3-actions { display: flex; gap: 8px; margin-top: 12px; }
 .r3-actions .store-btn { flex: 1; min-height: 44px; }
+.r3-manage { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.r3-chip {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px;
+    font-size: 11px; color: var(--ink-2); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 184, 127, 0.24);
+}
+.r3-chip button { border: 0; background: transparent; color: var(--gold); font-size: 13px; padding: 0 2px; cursor: pointer; }
 .r3-win {
     margin-top: 14px; padding: 16px; border-radius: 18px; text-align: center;
     border: 1px solid rgba(212, 184, 127, 0.34); background: rgba(255, 255, 255, 0.04);
@@ -2168,3 +2234,14 @@ body { background: #0d0d0f; }
 .guess-verdict.ok { color: #7fd486; }
 .guess-verdict.no { color: var(--gold-bright); }
 .guess-after .store-btn { min-height: 44px; min-width: 160px; }
+
+.store-party { position: relative; height: 120px; overflow: hidden; margin: 4px 0 6px; }
+.store-party span {
+    position: absolute; top: -16px; width: 7px; height: 13px; border-radius: 2px;
+    animation: store-party-fall 2.1s linear infinite;
+}
+@keyframes store-party-fall {
+    0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+    12% { opacity: 1; }
+    100% { transform: translate(-14px, 140px) rotate(420deg); opacity: 0; }
+}
