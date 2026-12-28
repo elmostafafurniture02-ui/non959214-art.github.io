@@ -123,6 +123,7 @@ function Furniture({ piece }: { piece: Piece }) {
                     <span className="r3-face arm l" />
                     <span className="r3-face arm r" />
                     <span className="r3-cushion" /><span className="r3-cushion b" />
+                    <span className="r3-leg l" /><span className="r3-leg r" />
                 </div>
             );
         case 'bed':
@@ -133,6 +134,7 @@ function Furniture({ piece }: { piece: Piece }) {
                     <span className="r3-face mattress" />
                     <span className="r3-face quilt" />
                     <span className="r3-pillow" /><span className="r3-pillow b" />
+                    <span className="r3-leg l" /><span className="r3-leg r" />
                 </div>
             );
         case 'wardrobe':
