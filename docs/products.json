@@ -33624,6 +33624,50 @@
       "priceLabel": "",
       "priceShort": "",
       "priceNote": ""
+    },
+    {
+      "name": "مطبخ بوحدات ملساء وخشب دافئ وإضاءة خطية MOS2048",
+      "id": "mos-2048",
+      "categoryId": "720",
+      "image": "/photos/kitchen/mos-2048.jpg",
+      "photos": [
+        "/photos/kitchen/mos-2048.jpg"
+      ],
+      "short": "مطبخ بوحدات ملساء وخشب وإضاءة خطية مخفية",
+      "pdpShort": "مطبخ بوحدات ملساء وخشب وإضاءة خطية مخفية",
+      "long": "مطبخ بوحدات ملساء وخشب وإضاءة خطية مخفية. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+      "colors": [],
+      "specs": [],
+      "clip": "/photos/clips/mos-2048.mp4",
+      "preview": "/photos/clips/mos-2048.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
+    },
+    {
+      "name": "مطبخ بوحدات ملساء ورفوف زجاجية مضاءة MOS2049",
+      "id": "mos-2049",
+      "categoryId": "720",
+      "image": "/photos/kitchen/mos-2049.jpg",
+      "photos": [
+        "/photos/kitchen/mos-2049.jpg"
+      ],
+      "short": "مطبخ بوحدات ملساء ورفوف زجاجية بإضاءة داخلية",
+      "pdpShort": "مطبخ بوحدات ملساء ورفوف زجاجية بإضاءة داخلية",
+      "long": "مطبخ بوحدات ملساء ورفوف زجاجية بإضاءة داخلية. متاح تنفيذ اللون والمقاس حسب الرغبة. المقاسات والتفاصيل بنأكدهم لك من الواتساب.",
+      "colors": [],
+      "specs": [],
+      "clip": "/photos/clips/mos-2049.mp4",
+      "preview": "/photos/clips/mos-2049.mp4",
+      "videoItem": true,
+      "fit": "cover",
+      "badge": "فيديو",
+      "priceLabel": "",
+      "priceShort": "",
+      "priceNote": ""
     }
   ]
 }
