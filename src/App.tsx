@@ -4707,7 +4707,6 @@ export function App() {
                 <Route path="/experiences" element={<ExperiencesPage />} />
                 <Route path="/experiences/differences" element={<DifferencesPage />} />
                 <Route path="/experiences/maze" element={<MazePage />} />
-                <Route path="/maze" element={<MazePage />} />
                 <Route path="/experiences/tour" element={<TourPage />} />
                 <Route path="/experiences/taste" element={<TastePage />} />
                 {/* أداة المقاسات صفحة ثابتة برّه الواجهة: أي وصول داخلي لـ /size بنحوّله عليها */}

@@ -42,6 +42,9 @@ const expPages = [
     ['experiences/taste', '/experiences/taste', 'صمم ذوقك | موبيليات المصطفى',
         'اختار نوع الغرفة ولون الحيطة ولون الأثاث، وشوف تصميمات مقترحة من المتجر على ذوقك.',
         '/photos/hero-living-room.jpg'],
+    ['experiences/maze', '/experiences/maze', 'لعبة المتاهة | موبيليات المصطفى',
+        'خمس مراحل متاهة، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة. اختار المدخل الصح واوصل لقطعة من قسم مختلف.',
+        '/photos/corner/mos-1966.jpg'],
 ];
 for (const [dir, url, title, desc, image] of expPages) {
     fs.mkdirSync(`docs/${dir}`, { recursive: true });
