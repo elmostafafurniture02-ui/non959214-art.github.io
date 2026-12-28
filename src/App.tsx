@@ -1691,6 +1691,11 @@ function Home() {
                 <DayLight />
                 <div className="store-hero-veil" />
                 <WinterSnow />
+                {/* مدخل واحد للعب في الرئيسية: اللمبة اللي فوق، وبتودّي على صفحة التجارب */}
+                <Link to="/experiences" className="store-lamp store-lamp-hero" aria-label="تجارب المتجر وألعابه">
+                    <span className="store-lamp-cord" aria-hidden="true" />
+                    <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
+                </Link>
                 <div className="store-hero-top">
                     <p className="store-hero-trust">
                         <span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span>
@@ -1723,7 +1728,6 @@ function Home() {
                 </a>
             </section>
 
-            <ExperiencesEntry />
 
             <section className="store-sec">
                 <div className="store-sec-head">
