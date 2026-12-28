@@ -3640,7 +3640,7 @@ function RoadGame({ onClose }: { onClose: () => void }) {
 type StoreExperience = { key: string; title: string; sub: string; to?: string; icon: 'split' | 'sparkle' | 'palette' | 'tour' | 'grid' };
 
 const EXPERIENCES: StoreExperience[] = [
-    { key: 'differences', title: 'الاختلافات الخمسة', sub: 'في كل صورة خمس لوجوهات مخبية من لوجو المتجر. دوس على اللوجو لما تلاقيه', to: '/experiences/differences', icon: 'split' },
+    { key: 'differences', title: 'ابحث عن اللوجو', sub: 'في كل صورة خمس لوجوهات مخبية من لوجو المتجر. دوس على اللوجو لما تلاقيه', to: '/experiences/differences', icon: 'split' },
     { key: 'dream-room', title: 'اكتشف غرفة أحلامك', sub: 'اختار ستايلك ونطلع لك الغرفة اللي تشبهك', icon: 'sparkle' },
     { key: 'taste', title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette' },
     { key: 'showroom', title: 'جولة داخل المعرض', sub: 'لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك', to: '/experiences/tour', icon: 'tour' },
@@ -3675,7 +3675,7 @@ function ExperiencesEntry() {
                 <span className="store-exp-body">
                     <span className="store-exp-eyebrow">تجارب المتجر</span>
                     <span className="store-exp-title">جرّب المتجر قبل ما تشتري</span>
-                    <span className="store-exp-sub">الاختلافات الخمسة، اكتشف غرفة أحلامك، صمم ذوقك، جولة في المعرض، ونسّق بنفسك</span>
+                    <span className="store-exp-sub">ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة في المعرض، ونسّق بنفسك</span>
                 </span>
                 <span className="store-exp-go" aria-hidden="true">←</span>
             </Link>
@@ -3747,7 +3747,7 @@ function NameSheet({ initial = '', onSave }: { initial?: string; onSave: (n: str
 function ExperiencesPage() {
     usePageMeta({
         title: `تجارب المتجر | ${SITE_NAME}`,
-        description: 'جرّب المتجر قبل ما تشتري: الاختلافات الخمسة، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
+        description: 'جرّب المتجر قبل ما تشتري: ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المعرض، واختار ونَسّق.',
         image: DIFF_COVER,
     });
     const featured = EXPERIENCES.find((e) => e.key === 'differences')!;
@@ -3833,7 +3833,7 @@ type DiffLevel = { id: string; cat: string; img: string; spots: DiffSpot[] };
 
 function DifferencesPage() {
     usePageMeta({
-        title: `الاختلافات الخمسة | ${SITE_NAME}`,
+        title: `ابحث عن اللوجو | ${SITE_NAME}`,
         description: 'في كل صورة خمس لوجوهات مخبية من لوجو المتجر. دوس على اللوجو لما تلاقيه، ولما تلاقي الخمسة تنتقل للمرحلة اللي بعدها.',
         image: DIFF_COVER,
     });
@@ -3906,9 +3906,9 @@ function DifferencesPage() {
     return (
         <Shell>
             {!name && <NameSheet onSave={save} />}
-            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>الاختلافات الخمسة</span></nav>
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>ابحث عن اللوجو</span></nav>
             <div className="diff-head">
-                <h1 className="store-title">الاختلافات الخمسة</h1>
+                <h1 className="store-title">ابحث عن اللوجو</h1>
                 <p className="store-lead">في كل صورة خمس لوجوهات من لوجو المتجر مخبية في أماكن مختلفة. دوس على اللوجو لما تلاقيه، ولما تلاقي الخمسة تروح للمرحلة اللي بعدها.</p>
             </div>
             {!levels && <p className="store-lead diff-loading">بنجهّز المراحل…</p>}
@@ -4297,6 +4297,17 @@ const MAZE_ENTS = [
     { key: 'C', r: 11, c: 18, ir: 11, ic: 17 },
 ];
 
+// بلونات الفوز: مكانها ولونها وتأخير حركتها
+const MAZE_BALLOONS = [
+    { l: 6, t: 4, c: '#e5484d', d: 0 },
+    { l: 26, t: 0, c: '#f5d34a', d: 0.4 },
+    { l: 46, t: 6, c: '#4ade80', d: 0.9 },
+    { l: 66, t: 1, c: '#60a5fa', d: 0.2 },
+    { l: 82, t: 10, c: '#c084fc', d: 1.1 },
+    { l: 14, t: 22, c: '#fb923c', d: 0.7 },
+    { l: 58, t: 20, c: '#22d3ee', d: 1.4 },
+];
+
 const mazeIsRoom = (r: number, c: number) => r >= 7 && r <= 11 && c >= 7 && c <= 11;
 const mazeOpen = (grid: string[], r: number, c: number) => r >= 0 && c >= 0 && r < 19 && c < 19 && grid[r][c] === '.';
 const mazeX = (c: number) => MAZE_PAD + c * MAZE_CELL + MAZE_CELL / 2;
@@ -4366,6 +4377,7 @@ function MazePage() {
     const [trail, setTrail] = useState<string[]>([]);
     const [pick, setPick] = useState<string | null>(null);
     const [toast, setToast] = useState('');
+    const [popped, setPopped] = useState<number[]>([]);
     const stepRef = useRef<number | null>(null);
     const player = name.trim();
     const L = MAZE_LEVELS[level];
@@ -4383,7 +4395,14 @@ function MazePage() {
         setTrail([]);
         setPick(null);
         setToast('');
+        setPopped([]);
         setPhase('play');
+    };
+
+    const popBalloon = (i: number) => {
+        if (popped.includes(i)) return;
+        roadPop();
+        setPopped((p) => [...p, i]);
     };
 
     const nextLevel = () => {
@@ -4476,6 +4495,18 @@ function MazePage() {
 
                     {won ? (
                         <div className="maze-win">
+                            <div className="maze-balloons" aria-hidden="true">
+                                {MAZE_BALLOONS.map((b, i) => (
+                                    <button
+                                        key={i}
+                                        type="button"
+                                        className={`maze-balloon${popped.includes(i) ? ' is-pop' : ''}`}
+                                        style={{ left: `${b.l}%`, top: `${b.t}%`, ['--c' as any]: b.c, animationDelay: `${b.d}s` }}
+                                        onClick={() => popBalloon(i)}
+                                        aria-label="فرقع البالونة"
+                                    />
+                                ))}
+                            </div>
                             <p className="maze-win-emoji" aria-hidden="true">
                                 <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9.2" /><path d="M7.8 12.4l2.9 2.9 5.6-6.2" /></svg>
                             </p>
@@ -4522,7 +4553,19 @@ function MazePage() {
                                     <button key={e.key} type="button" className="maze-key" onClick={() => choose(e.key)} disabled={phase !== 'play'} aria-label={`مدخل ${e.key}`}>{e.key}</button>
                                 ))}
                             </div>
-                            {toast && <p className="maze-toast" role="status">{toast}</p>}
+                            {toast && (
+                                <div className="maze-sad" role="status">
+                                    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9.2" />
+                                        <circle cx="9" cy="10.6" r="0.95" fill="currentColor" stroke="none" />
+                                        <circle cx="15" cy="10.6" r="0.95" fill="currentColor" stroke="none" />
+                                        <path d="M7.6 15.6c1.1-1.5 2.6-2.3 4.4-2.3s3.3.8 4.4 2.3" />
+                                        <path d="M6.9 12.6c-.6 1.3-.6 2.2.2 2.9" />
+                                        <path d="M17.1 12.6c.6 1.3.6 2.2-.2 2.9" />
+                                    </svg>
+                                    <span>{toast}</span>
+                                </div>
+                            )}
                         </>
                     )}
                 </section>
