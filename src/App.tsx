@@ -1153,6 +1153,26 @@ function Shell({ children, tabbar = true }: { children: React.ReactNode; tabbar?
     );
 }
 
+/* ---------- شريط رجوع واضح في كل صفحة لعبة ---------- */
+function GameBar({ home = false }: { home?: boolean }) {
+    return (
+        <div className="game-bar">
+            {home ? (
+                <Link to="/" className="game-bar-back">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                    رجوع للرئيسية
+                </Link>
+            ) : (
+                <Link to="/experiences" className="game-bar-back">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                    رجوع للألعاب
+                </Link>
+            )}
+            <Link to={home ? '/experiences' : '/'} className="game-bar-side">{home ? 'العب' : 'الرئيسية'}</Link>
+        </div>
+    );
+}
+
 /* ---------- shared pieces ---------- */
 
 function CategoryCard({ cat }: { cat: Category }) {
@@ -2908,6 +2928,7 @@ function GamePage() {
 
     return (
         <Shell>
+            <GameBar />
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الصفحة الرئيسية</Link><span>‹</span><span>العب معانا</span></nav>
             {stage === 'name' && (
                 <section className="store-game">
@@ -3800,6 +3821,7 @@ function FiveThingsPage() {
     return (
         <Shell>
             {!name && <NameSheet onSave={save} />}
+            <GameBar />
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>الاختلافات الخمسة</span></nav>
             <div className="diff-head">
                 <h1 className="store-title">الاختلافات الخمسة</h1>
@@ -3867,6 +3889,7 @@ function ExperiencesPage() {
     return (
         <Shell>
             {(!name || editName) && <NameSheet initial={name} onSave={(n) => { save(n); setEditName(false); }} />}
+            <GameBar home />
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><span>تجارب المتجر</span></nav>
             <h1 className="store-title">تجارب المتجر</h1>
             <p className="store-lead">أفكار تخليك تشوف أثاثك قبل ما تطلبه. بنفتحهم واحد ورا التاني.</p>
@@ -4031,6 +4054,7 @@ function DifferencesPage() {
     return (
         <Shell>
             {!name && <NameSheet onSave={save} />}
+            <GameBar />
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>ابحث عن اللوجو</span></nav>
             <div className="diff-head">
                 <h1 className="store-title">ابحث عن اللوجو</h1>
@@ -4175,6 +4199,7 @@ function TourPage() {
 
     return (
         <Shell>
+            <GameBar />
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>جولة داخل المعرض</span></nav>
 
             {stage === 'intro' && (
@@ -4578,6 +4603,7 @@ function MazePage() {
     return (
         <Shell>
             {(!player || editName) && <NameSheet initial={player} onSave={(n) => { save(n); setEditName(false); }} />}
+            <GameBar />
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">الألعاب</Link><span>‹</span><span>المتاهة</span></nav>
             <h1 className="store-title">لعبة المتاهة</h1>
             <p className="store-lead">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة. اختار المدخل الصح.</p>
@@ -4801,6 +4827,7 @@ function TastePage() {
 
     return (
         <Shell>
+            <GameBar />
             <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>صمم ذوقك</span></nav>
             <div className="taste-head">
                 <h1 className="store-title">صمم ذوقك</h1>
@@ -4921,14 +4948,20 @@ export function App() {
                 <Route path="/experiences/differences5" element={<FiveThingsPage />} />
                 <Route path="/experiences/maze" element={<MazePage />} />
                 <Route path="/experiences/room3d" element={
-                    <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الغرفة…</p>}>
-                        <Room3DLazy />
-                    </Suspense>
+                    <Shell>
+                        <GameBar />
+                        <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الغرفة…</p>}>
+                            <Room3DLazy />
+                        </Suspense>
+                    </Shell>
                 } />
                 <Route path="/experiences/guessroom" element={
-                    <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الصور…</p>}>
-                        <GuessRoomLazy />
-                    </Suspense>
+                    <Shell>
+                        <GameBar />
+                        <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الصور…</p>}>
+                            <GuessRoomLazy />
+                        </Suspense>
+                    </Shell>
                 } />
                 <Route path="/experiences/tour" element={<TourPage />} />
                 <Route path="/experiences/taste" element={<TastePage />} />
