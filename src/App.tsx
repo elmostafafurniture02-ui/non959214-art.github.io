@@ -3744,6 +3744,140 @@ function NameSheet({ initial = '', onSave }: { initial?: string; onSave: (n: str
     );
 }
 
+const FIVE_LABEL: Record<string, string> = { keys: 'مفاتيح', rose: 'وردة', phone: 'موبايل', sunglasses: 'نظارة شمسية', bag: 'حقيبة' };
+const FIVE_ORDER = ['keys', 'rose', 'phone', 'sunglasses', 'bag'];
+
+type FivePoint = { x: number; y: number; r: number };
+type FiveLevel = { id: string; cat: string; a: string; b: string; kinds: string[]; points: FivePoint[] };
+
+function FiveThingsPage() {
+    usePageMeta({
+        title: `الاختلافات الخمسة | ${SITE_NAME}`,
+        description: 'صورتين لنفس الغرفة: في واحدة خمس حاجات (مفاتيح، وردة، موبايل، نظارة شمسية، حقيبة) والتانية مفيهاش. دوّر على الخمسة كلهم.',
+        image: DIFF_COVER,
+    });
+    const { name, save } = usePlayerName();
+    const [levels, setLevels] = useState<FiveLevel[] | null>(null);
+    const [idx, setIdx] = useState(() => {
+        try {
+            const v = Number(window.localStorage.getItem('diff5-level') || '0');
+            return Number.isFinite(v) && v > 0 ? v : 0;
+        } catch { return 0; }
+    });
+    const [found, setFound] = useState<number[]>([]);
+    const [miss, setMiss] = useState<{ x: number; y: number; side: 'a' | 'b'; id: number } | null>(null);
+    const [won, setWon] = useState(false);
+    const missTimer = useRef<number | null>(null);
+    const nextTimer = useRef<number | null>(null);
+
+    useEffect(() => {
+        let alive = true;
+        fetch('/differences5.json')
+            .then((r) => r.json())
+            .then((j) => { if (alive) setLevels(Array.isArray(j.levels) ? j.levels : []); })
+            .catch(() => { if (alive) setLevels([]); });
+        return () => {
+            alive = false;
+            if (missTimer.current) window.clearTimeout(missTimer.current);
+            if (nextTimer.current) window.clearTimeout(nextTimer.current);
+        };
+    }, []);
+
+    const level = levels && levels.length ? levels[Math.min(idx, levels.length - 1)] : null;
+    const total = levels ? levels.length : 0;
+
+    const goLevel = (next: number) => {
+        if (!levels || !levels.length) return;
+        if (missTimer.current) window.clearTimeout(missTimer.current);
+        if (nextTimer.current) window.clearTimeout(nextTimer.current);
+        const n = ((next % levels.length) + levels.length) % levels.length;
+        setIdx(n);
+        setFound([]);
+        setWon(false);
+        setMiss(null);
+        try { window.localStorage.setItem('diff5-level', String(n)); } catch { /* ignore */ }
+    };
+
+    const tap = (e: React.MouseEvent<HTMLDivElement>, side: 'a' | 'b') => {
+        if (!level || won) return;
+        const box = e.currentTarget.getBoundingClientRect();
+        if (!box.width) return;
+        const x = (e.clientX - box.left) / box.width;
+        const y = (e.clientY - box.top) / box.height;
+        const ratio = box.height / box.width;
+        const hit = level.points.findIndex((p, i) => !found.includes(i) && Math.hypot(p.x - x, (p.y - y) * ratio) <= Math.max(p.r, 0.04) * 1.15);
+        if (hit >= 0) {
+            const next = [...found, hit];
+            setFound(next);
+            if (missTimer.current) window.clearTimeout(missTimer.current);
+            setMiss(null);
+            if (next.length >= level.points.length) {
+                setWon(true);
+                nextTimer.current = window.setTimeout(() => goLevel(idx + 1), 3000);
+            }
+        } else {
+            setMiss({ x, y, side, id: Date.now() });
+            if (missTimer.current) window.clearTimeout(missTimer.current);
+            missTimer.current = window.setTimeout(() => setMiss(null), 700);
+        }
+    };
+
+    return (
+        <Shell>
+            {!name && <NameSheet onSave={save} />}
+            <nav className="store-crumb" aria-label="مسار"><Link to="/">الرئيسية</Link><span>‹</span><Link to="/experiences">تجارب المتجر</Link><span>‹</span><span>الاختلافات الخمسة</span></nav>
+            <div className="diff-head">
+                <h1 className="store-title">الاختلافات الخمسة</h1>
+                <p className="store-lead">صورتين لنفس الغرفة. في واحدة منهم خمس حاجات مخبية: مفاتيح، وردة، موبايل، نظارة شمسية، وحقيبة. دوّر عليهم ودوس على كل حاجة تلاقيها.</p>
+            </div>
+            {!levels && <p className="store-lead diff-loading">بنجهّز المراحل…</p>}
+            {levels && !levels.length && <p className="store-lead diff-loading">اللعبة بتجهّز، جرّب تحديث الصفحة بعد شوية.</p>}
+            {level && (
+                <>
+                    <div className="diff-bar">
+                        <span className="diff-chip">مرحلة {arabicNum(idx + 1)} من {arabicNum(total)}</span>
+                        <span className="diff-chip diff-chip-found">لاقيت {arabicNum(found.length)} من {arabicNum(level.points.length)}</span>
+                    </div>
+                    <div className="diff5-legend">
+                        {FIVE_ORDER.map((k) => {
+                            const at = (level.kinds || []).indexOf(k);
+                            const got = at >= 0 && found.includes(at);
+                            return <span key={k} className={`diff5-item${got ? ' on' : ''}`}>{FIVE_LABEL[k]}{got ? ' ✓' : ''}</span>;
+                        })}
+                    </div>
+                    <div className="diff5-pair">
+                        {(['a', 'b'] as const).map((side) => (
+                            <div key={side} className="diff-frame" onClick={(e) => tap(e, side)} role="img" aria-label={side === 'a' ? 'الصورة الأصلية من غير الحاجات' : 'الصورة اللي فيها الحاجات الخمسة'}>
+                                <img className="diff-img" src={side === 'a' ? level.a : level.b} alt={side === 'a' ? 'الصورة الأصلية من غير الحاجات' : 'الصورة اللي فيها الحاجات الخمسة'} draggable={false} />
+                                <span className="diff-tag">{side === 'a' ? 'من غير الحاجات' : 'فيها الحاجات'}</span>
+                                {level.points.map((p, i) => (found.includes(i) ? (
+                                    <span key={`r${i}`} className="diff-ring" style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%`, width: `${p.r * 200}%` }} aria-hidden="true" />
+                                ) : null))}
+                                {miss && miss.side === side && (
+                                    <span key={miss.id} className="diff-miss" style={{ left: `${miss.x * 100}%`, top: `${miss.y * 100}%` }} aria-hidden="true">✕</span>
+                                )}
+                                {side === 'b' && won && (
+                                    <div className="diff-win">
+                                        <span className="diff-win-emoji" aria-hidden="true">😄</span>
+                                        <span className="diff-win-txt">مبروك{name ? ` يا ${name}` : ''}</span>
+                                        <span className="diff-win-sub">لاقيت الخمسة كلهم</span>
+                                        <button type="button" className="store-btn store-btn-gold" onClick={() => goLevel(idx + 1)}>المرحلة اللي بعدها</button>
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                    <div className="diff-actions">
+                        <button type="button" className="store-btn store-btn-ghost" onClick={() => goLevel(idx - 1)}>المرحلة اللي فاتت</button>
+                        <button type="button" className="store-btn store-btn-ghost" onClick={() => goLevel(idx + 1)}>مرحلة تانية</button>
+                        <Link className="store-all" to="/experiences">شوف باقي التجارب ←</Link>
+                    </div>
+                </>
+            )}
+        </Shell>
+    );
+}
+
 function ExperiencesPage() {
     usePageMeta({
         title: `تجارب المتجر | ${SITE_NAME}`,
@@ -3767,6 +3901,24 @@ function ExperiencesPage() {
             <h2 className="store-sec-title store-exp-h2">جاهز للعب</h2>
             <p className="store-sec-sub store-exp-h2sub">دوس على أي واحدة وابدأ.</p>
             <div className="store-exp-list">
+                <Link to="/game" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
+                    <span className="store-expcard-title">ذوقك إيه؟</span>
+                    <span className="store-expcard-sub">اختار ركنه وغرفة نوم وسفره ومطبخ، والكاميرا تدخل بيتك</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
+                <Link to="/experiences/differences5" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
+                    <span className="store-expcard-title">الاختلافات الخمسة</span>
+                    <span className="store-expcard-sub">صورتين لنفس الغرفة، وخمس حاجات مخبية في واحدة منهم بس</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
+                <Link to="/experiences/maze" className="store-expcard store-expcard-live">
+                    <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
+                    <span className="store-expcard-title">لعبة المتاهة</span>
+                    <span className="store-expcard-sub">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة</span>
+                    <span className="store-expcard-tag">العب</span>
+                </Link>
                 <Link to={featured.to!} className="store-expcard store-expcard-featured">
                     <img className="store-expcard-img" src={DIFF_COVER} alt="" />
                     <span className="store-expcard-body">
@@ -3775,22 +3927,10 @@ function ExperiencesPage() {
                         <span className="store-expcard-tag">ابدأ</span>
                     </span>
                 </Link>
-                <Link to="/game" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
-                    <span className="store-expcard-title">ذوقك إيه؟</span>
-                    <span className="store-expcard-sub">اختار ركنه وغرفة نوم وسفره ومطبخ، والكاميرا تدخل بيتك</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
                 <Link to="/?game=road" className="store-expcard store-expcard-live">
                     <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
                     <span className="store-expcard-title">وصّل الأثاث لبيتك</span>
                     <span className="store-expcard-sub">سوق عربية الأثاث من المعرض لبيتك في ١٠ ثواني</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-                <Link to="/experiences/maze" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
-                    <span className="store-expcard-title">لعبة المتاهة</span>
-                    <span className="store-expcard-sub">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة</span>
                     <span className="store-expcard-tag">العب</span>
                 </Link>
                 <Link to="/experiences/taste" className="store-expcard store-expcard-live">
@@ -3886,7 +4026,7 @@ function DifferencesPage() {
         const x = (e.clientX - box.left) / box.width;
         const y = (e.clientY - box.top) / box.height;
         const ratio = box.height / box.width;
-        const hit = level.spots.findIndex((sp, i) => !found.includes(i) && Math.hypot(sp.x - x, (sp.y - y) * ratio) <= sp.s * 0.78);
+        const hit = level.spots.findIndex((sp, i) => !found.includes(i) && Math.hypot(sp.x - x, (sp.y - y) * ratio) <= Math.max(sp.s * 0.78, 0.024));
         if (hit >= 0) {
             const next = [...found, hit];
             setFound(next);
@@ -4793,6 +4933,7 @@ export function App() {
                 <Route path="/quiz" element={<GamePage />} />
                 <Route path="/experiences" element={<ExperiencesPage />} />
                 <Route path="/experiences/differences" element={<DifferencesPage />} />
+                <Route path="/experiences/differences5" element={<FiveThingsPage />} />
                 <Route path="/experiences/maze" element={<MazePage />} />
                 <Route path="/experiences/tour" element={<TourPage />} />
                 <Route path="/experiences/taste" element={<TastePage />} />
