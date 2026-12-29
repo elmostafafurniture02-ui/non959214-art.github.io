@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 type Station = { n: string; title: string; line: string; photos: string[] };
 
 // عدد صور كل محطة (بيتحدث مع كل دفعة صور جديدة)
-const COUNTS: Record<string, number> = { '01': 6, '02': 5, '03': 6, '04': 7, '05': 5, '06': 6 };
+const COUNTS: Record<string, number> = { '01': 6, '02': 5, '03': 6, '04': 7, '05': 5, '06': 6, '07': 6 };
 
 function photosFor(n: string): string[] {
     const count = COUNTS[n] ?? 0;
