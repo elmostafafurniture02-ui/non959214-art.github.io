@@ -146,6 +146,7 @@ function PhotoViewer({ photos, index, setIndex, onClose, title }: {
 // عارض «قبل وبعد» ملء الشاشة: مسك الخط الذهبي بيحرّكه، والسحب بعيد عن الخط بينقل للقطعة اللي بعدها.
 function PairViewer({ index, setIndex, onClose }: { index: number; setIndex: (i: number) => void; onClose: () => void }) {
     const [pos, setPos] = useState(50);
+    const [ar, setAr] = useState(0);
     const dragging = useRef(false);
     const box = useRef<HTMLDivElement | null>(null);
     const swipe = useRef<{ x: number; y: number } | null>(null);
@@ -176,20 +177,22 @@ function PairViewer({ index, setIndex, onClose }: { index: number; setIndex: (i:
                     }
                 }}
             >
-                <div className="lb-layer"><img src={p.after} alt={`بعد — ${p.title}`} draggable={false} /></div>
-                <div className="lb-layer top" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
-                    <img src={p.before} alt={`قبل — ${p.title}`} draggable={false} />
+                <div className="lb-shot" style={{ aspectRatio: ar || undefined }}>
+                    <div className="lb-layer"><img src={p.after} alt={`بعد — ${p.title}`} draggable={false} onLoad={(e) => setAr(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} /></div>
+                    <div className="lb-layer top" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
+                        <img src={p.before} alt={`قبل — ${p.title}`} draggable={false} />
+                    </div>
+                    <span
+                        className="ba-handle"
+                        style={{ left: `${pos}%` }}
+                        onPointerDown={(e) => { e.stopPropagation(); swipe.current = null; dragging.current = true; (e.target as Element).setPointerCapture(e.pointerId); }}
+                        onPointerMove={(e) => { if (dragging.current) setFrom(e.clientX); }}
+                        onPointerUp={() => { dragging.current = false; }}
+                        onPointerCancel={() => { dragging.current = false; }}
+                    ><i /></span>
+                    <span className="ba-tag right">قبل</span>
+                    <span className="ba-tag left">بعد</span>
                 </div>
-                <span
-                    className="ba-handle"
-                    style={{ left: `${pos}%` }}
-                    onPointerDown={(e) => { e.stopPropagation(); swipe.current = null; dragging.current = true; (e.target as Element).setPointerCapture(e.pointerId); }}
-                    onPointerMove={(e) => { if (dragging.current) setFrom(e.clientX); }}
-                    onPointerUp={() => { dragging.current = false; }}
-                    onPointerCancel={() => { dragging.current = false; }}
-                ><i /></span>
-                <span className="ba-tag right">قبل</span>
-                <span className="ba-tag left">بعد</span>
             </div>
             <div className="lb-bar">
                 <button type="button" onClick={() => setIndex(clamp(index - 1, 0, PAIRS.length - 1))} disabled={index === 0} aria-label="القطعة اللي فاتت">‹</button>
@@ -316,7 +319,7 @@ export default function FactoryTour() {
                             aria-label={p.title}
                             aria-pressed={i === pair}
                         >
-                            <img src={p.after.replace('/ba/', '/ba/t/')} alt="" loading="lazy" />
+                            <img src={p.after.replace('/ba/', '/ba/t/').replace('-after.jpg', '.jpg')} alt="" loading="lazy" />
                         </button>
                     ))}
                 </div>
