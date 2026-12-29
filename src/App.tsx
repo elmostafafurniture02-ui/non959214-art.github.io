@@ -3665,7 +3665,7 @@ const DEFAULT_EXPERIENCES: StoreExperience[] = [
     { title: 'ابحث عن اللوجو', sub: 'في كل صورة خمس لوجوهات مخبية من لوجو المتجر. دوس على اللوجو لما تلاقيه', to: '/experiences/differences', icon: 'split', show: true },
     { title: 'وصّل الأثاث لبيتك', sub: 'سوق عربية الأثاث من المعرض لبيتك في ١٠ ثواني', to: '/?game=road', icon: 'tour', show: true },
     { title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette', show: true },
-    { title: 'جولة داخل المعرض', sub: 'لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك', to: '/experiences/tour', icon: 'tour', show: true },
+    { title: 'جولة داخل المعرض', sub: 'لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك', to: '/experiences/tour', icon: 'tour', show: false },
     { title: 'جوله في المصنع', sub: 'امشي على محطات المصنع من مخزن الأخشاب لحد المعرض، وشوف صور كل مرحلة', to: '/experiences/factory', icon: 'tour', show: true },
 ];
 
