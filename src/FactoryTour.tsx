@@ -146,13 +146,31 @@ function PhotoViewer({ photos, index, setIndex, onClose, title }: {
 // عارض «قبل وبعد» ملء الشاشة: مسك الخط الذهبي بيحرّكه، والسحب بعيد عن الخط بينقل للقطعة اللي بعدها.
 function PairViewer({ index, setIndex, onClose }: { index: number; setIndex: (i: number) => void; onClose: () => void }) {
     const [pos, setPos] = useState(50);
-    const [ar, setAr] = useState(0);
+    const [nat, setNat] = useState({ w: 0, h: 0 });
+    const [stage, setStage] = useState({ w: 0, h: 0 });
     const dragging = useRef(false);
     const box = useRef<HTMLDivElement | null>(null);
     const swipe = useRef<{ x: number; y: number } | null>(null);
     useScrollLock();
 
     useEffect(() => { setPos(50); }, [index]);
+    useEffect(() => {
+        const el = box.current;
+        if (!el) return;
+        const read = () => setStage({ w: el.clientWidth, h: el.clientHeight });
+        read();
+        const ro = new ResizeObserver(read);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, [index]);
+
+    // مقاس الصورة اللي بيتعرض فعلًا جوه الشاشة، عشان لافتات قبل/بعد تقعد على حواف الصورة نفسها
+    const fit = useMemo(() => {
+        if (!nat.w || !nat.h || !stage.w || !stage.h) return null;
+        const k = Math.min(stage.w / nat.w, stage.h / nat.h);
+        const w = nat.w * k, h = nat.h * k;
+        return { w, h, x: (stage.w - w) / 2, y: (stage.h - h) / 2 };
+    }, [nat, stage]);
 
     const p = PAIRS[index];
     const setFrom = (clientX: number) => {
@@ -177,8 +195,8 @@ function PairViewer({ index, setIndex, onClose }: { index: number; setIndex: (i:
                     }
                 }}
             >
-                <div className="lb-shot" style={{ aspectRatio: ar || undefined }}>
-                    <div className="lb-layer"><img src={p.after} alt={`بعد — ${p.title}`} draggable={false} onLoad={(e) => setAr(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} /></div>
+                <div className="lb-shot" style={fit ? { width: fit.w, height: fit.h, left: fit.x, top: fit.y } : { inset: 0 }}>
+                    <div className="lb-layer"><img src={p.after} alt={`بعد — ${p.title}`} draggable={false} onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} /></div>
                     <div className="lb-layer top" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
                         <img src={p.before} alt={`قبل — ${p.title}`} draggable={false} />
                     </div>
