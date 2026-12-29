@@ -1709,6 +1709,9 @@ function Home() {
             </section>
         );
     };
+    // الألعاب اللي مخفية من اللوحة مش بتظهر في الرئيسية كمان
+    const exps = visibleExperiences();
+    const showExp = (to: string) => exps.some((e) => e.to === to);
     return (
         <Shell>
             <section className="store-hero">
@@ -1717,10 +1720,12 @@ function Home() {
                 <div className="store-hero-veil" />
                 <WinterSnow />
                 {/* مدخل واحد للعب في الرئيسية: اللمبة اللي فوق، وبتودّي على صفحة التجارب */}
+                {exps.length > 0 && (
                 <Link to="/experiences" className="store-lamp store-lamp-hero" aria-label="تجارب المتجر وألعابه">
                     <span className="store-lamp-cord" aria-hidden="true" />
                     <span className="store-lamp-bulb"><span className="store-lamp-txt">العب</span></span>
                 </Link>
+                )}
                 <div className="store-hero-top">
                     <p className="store-hero-trust">
                         <span>أكثر من ٢٥ عاماً من الخبرة · تأسست عام 2000</span>
@@ -1740,17 +1745,25 @@ function Home() {
                     </div>
             </section>
             <section className="store-sec store-codeband-sec">
-                <a className="store-codeband" href="/lookup/">
-                    <span className="store-codeband-icon" aria-hidden="true"><IconSearch size={20} /></span>
-                    <span className="store-codeband-txt">
-                        <span className="store-codeband-head">
-                            <span className="store-codeband-title">بحث بالكود</span>
-                            <span className="store-codeband-more">أكثر من 3000 موديل</span>
+                <div className="store-codeband-row">
+                    <a className="store-codeband" href="/lookup/">
+                        <span className="store-codeband-icon" aria-hidden="true"><IconSearch size={20} /></span>
+                        <span className="store-codeband-txt">
+                            <span className="store-codeband-head">
+                                <span className="store-codeband-title">بحث بالكود</span>
+                                <span className="store-codeband-more">أكثر من 3000 موديل</span>
+                            </span>
+                            <span className="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span>
                         </span>
-                        <span className="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span>
-                    </span>
-                    <span className="store-codeband-go" aria-hidden="true">←</span>
-                </a>
+                        <span className="store-codeband-go" aria-hidden="true">←</span>
+                    </a>
+                    {showExp('/experiences/factory') && (
+                        <Link to="/experiences/factory" className="store-tour-btn">
+                            <span className="store-tour-btn-icon" aria-hidden="true"><ExpIcon name="tour" size={18} /></span>
+                            <span className="store-tour-btn-txt">جوله في المصنع</span>
+                        </Link>
+                    )}
+                </div>
             </section>
 
 
@@ -1777,9 +1790,11 @@ function Home() {
 
             {orderedSections.map((sec) => renderHomeSection(sec))}
 
+            {(showExp('/?game=road') || showExp('/experiences/maze')) && (
             <section className="store-road-sec">
                 <p className="store-road-eyebrow">ألعاب المتجر</p>
                 <div className="store-road-pair">
+                    {showExp('/?game=road') && (
                     <div className="store-road-item">
                         <button type="button" className="store-lamp store-lamp-road" onClick={() => setRoadOpen(true)} aria-label="العب لعبة الطريق">
                             <span className="store-lamp-cord" aria-hidden="true" />
@@ -1787,6 +1802,8 @@ function Home() {
                         </button>
                         <p className="store-road-cap">وصّل عربية الأثاث من المعرض لبيتك في ١٠ ثواني</p>
                     </div>
+                    )}
+                    {showExp('/experiences/maze') && (
                     <div className="store-road-item">
                         <Link to="/experiences/maze" className="store-lamp store-lamp-road" aria-label="العب لعبة المتاهة">
                             <span className="store-lamp-cord" aria-hidden="true" />
@@ -1794,9 +1811,11 @@ function Home() {
                         </Link>
                         <p className="store-road-cap">متاهة خمس مراحل، اختار المدخل الصح واوصل للقطعة</p>
                     </div>
+                    )}
                 </div>
             </section>
-            {roadOpen && <RoadGame onClose={() => setRoadOpen(false)} />}
+            )}
+            {roadOpen && showExp('/?game=road') && <RoadGame onClose={() => setRoadOpen(false)} />}
             <QrBand />
         </Shell>
     );
@@ -3632,19 +3651,61 @@ function RoadGame({ onClose }: { onClose: () => void }) {
 }
 
 /* ---------- تجارب المتجر ---------- */
-// الخمس أفكار اللي طلبتها أم هيما في مكان واحد. «قبل وبعد» شغالة، والباقي بيبان
-// «قريبًا» لحد ما نعملهم واحد ورا التاني.
-type StoreExperience = { key: string; title: string; sub: string; to?: string; icon: 'split' | 'sparkle' | 'palette' | 'tour' | 'grid' };
+// الألعاب والتجارب بقت في ملف docs/experiences.json، وصفحة «الألعاب والتجارب» في
+// لوحة التحكم بتعدّله: كل لعبة ليها «تظهر في المتجر» أو «مخفية»، وأم هيما تقدر
+// تضيف لعبة جديدة بالاسم واللينك من غير كود. القايمة اللي تحت احتياطية لو الملف مش موجود.
+type StoreExperience = { title: string; sub: string; to: string; icon: string; show: boolean };
 
-const EXPERIENCES: StoreExperience[] = [
-    { key: 'differences', title: 'ابحث عن اللوجو', sub: 'في كل صورة خمس لوجوهات مخبية من لوجو المتجر. دوس على اللوجو لما تلاقيه', to: '/experiences/differences', icon: 'split' },
+const DEFAULT_EXPERIENCES: StoreExperience[] = [
+    { title: 'ذوقك إيه؟', sub: 'اختار ركنه وغرفة نوم وسفره ومطبخ، والكاميرا تدخل بيتك', to: '/game', icon: 'sparkle', show: true },
+    { title: 'الاختلافات الخمسة', sub: 'صورتين لنفس الغرفة، وخمس حاجات مخبية في واحدة منهم بس', to: '/experiences/differences5', icon: 'grid', show: true },
+    { title: 'لعبة المتاهة', sub: 'خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة', to: '/experiences/maze', icon: 'grid', show: true },
+    { title: 'صمّم غرفتك 3D', sub: 'اسحب الكنبة والترابيزة والسجادة في غرفة بمنظور، وخد نقاط على التنسيق', to: '/experiences/room3d', icon: 'grid', show: true },
+    { title: 'خمّن الغرفة دي', sub: 'صورة غرفة مغششة وتلات اختيارات: اختار الصح واعرف شكلك صح ولا غلط', to: '/experiences/guessroom', icon: 'sparkle', show: true },
+    { title: 'ابحث عن اللوجو', sub: 'في كل صورة خمس لوجوهات مخبية من لوجو المتجر. دوس على اللوجو لما تلاقيه', to: '/experiences/differences', icon: 'split', show: true },
+    { title: 'وصّل الأثاث لبيتك', sub: 'سوق عربية الأثاث من المعرض لبيتك في ١٠ ثواني', to: '/?game=road', icon: 'tour', show: true },
+    { title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette', show: true },
+    { title: 'جولة داخل المعرض', sub: 'لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك', to: '/experiences/tour', icon: 'tour', show: true },
+    { title: 'جوله في المصنع', sub: 'امشي على محطات المصنع من مخزن الأخشاب لحد المعرض، وشوف صور كل مرحلة', to: '/experiences/factory', icon: 'tour', show: true },
+];
+
+// اللي لسه بنجهّزه: مش ألعاب شغالة، فمش من ضمن اللي في اللوحة
+const SOON_EXPERIENCES: { key: string; title: string; sub: string; icon: string }[] = [
     { key: 'dream-room', title: 'اكتشف غرفة أحلامك', sub: 'اختار ستايلك ونطلع لك الغرفة اللي تشبهك', icon: 'sparkle' },
-    { key: 'taste', title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette' },
-    { key: 'showroom', title: 'جولة داخل المعرض', sub: 'لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك', to: '/experiences/tour', icon: 'tour' },
     { key: 'mix', title: 'اختار ونَسّق', sub: 'ركّب قطع من المتجر مع بعض في غرفة واحدة', icon: 'grid' },
 ];
 
-const EXP_PATHS: Record<StoreExperience['icon'], string> = {
+// التجارب بتيجي من الملف اللي بيوصل قبل ما الواجهة تتركّب (main.tsx).
+// «مخفية» بس هي اللي بتخفي اللعبة؛ أي قيمة تانية أو مفيش قيمة = ظاهرة.
+function storeExperiences(): StoreExperience[] {
+    const live: any = (globalThis as any).__STORE_DATA__;
+    const raw = live && Array.isArray(live.experiences) ? live.experiences : null;
+    if (!raw || raw.length === 0) return DEFAULT_EXPERIENCES;
+    const clean = raw
+        .filter((e: any) => e && typeof e.title === 'string' && e.title.trim() && typeof e.to === 'string' && e.to.trim())
+        .map((e: any) => ({
+            title: String(e.title).trim(),
+            sub: typeof e.sub === 'string' ? e.sub.trim() : '',
+            to: String(e.to).trim(),
+            icon: typeof e.icon === 'string' && e.icon.trim() ? e.icon.trim() : 'sparkle',
+            show: !(e.show === 'hide' || e.show === 'no' || e.show === false),
+        }));
+    return clean.length ? clean : DEFAULT_EXPERIENCES;
+}
+
+function visibleExperiences(): StoreExperience[] {
+    return storeExperiences().filter((e) => e.show);
+}
+
+// لينك اللعبة: جوّه المتجر بـ Link، ولو لينك خارجي بيفتح في تاب جديد
+function ExpLink({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) {
+    if (/^https?:\/\//i.test(to)) {
+        return <a className={className} href={to} target="_blank" rel="noopener noreferrer">{children}</a>;
+    }
+    return <Link to={to} className={className}>{children}</Link>;
+}
+
+const EXP_PATHS: Record<string, string> = {
     split: 'M3.5 4.5h7v15h-7zM13.5 4.5h7v15h-7z',
     sparkle: 'M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM18.5 16.6l.6 1.8 1.8.6-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z',
     palette: 'M12 3.5a8.5 8.5 0 1 0 0 17h1.4a1.9 1.9 0 0 0 0-3.8h-.9a1.9 1.9 0 0 1 0-3.8h3.9a3.6 3.6 0 0 0 3.6-3.6c0-3.2-3.6-5.8-8-5.8z',
@@ -3652,10 +3713,10 @@ const EXP_PATHS: Record<StoreExperience['icon'], string> = {
     grid: 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z',
 };
 
-function ExpIcon({ name, size = 22 }: { name: StoreExperience['icon']; size?: number }) {
+function ExpIcon({ name, size = 22 }: { name: string; size?: number }) {
     return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d={EXP_PATHS[name]} />
+            <path d={EXP_PATHS[name] || EXP_PATHS.sparkle} />
         </svg>
     );
 }
@@ -3882,9 +3943,9 @@ function ExperiencesPage() {
         description: 'جرّب المتجر قبل ما تشتري: ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المصنع، واختار ونَسّق.',
         image: DIFF_COVER,
     });
-    const featured = EXPERIENCES.find((e) => e.key === 'differences')!;
-    // الجاهز فوق، واللي لسه بنجهّزه تحت في نفس العمود
-    const soon = EXPERIENCES.filter((e) => !e.to);
+    // الجاهز فوق من ملف اللوحة (docs/experiences.json)، واللي لسه بنجهّزه تحت
+    const live = visibleExperiences();
+    const soon = SOON_EXPERIENCES;
     const { name, save } = usePlayerName();
     const [editName, setEditName] = useState(false);
     return (
@@ -3900,82 +3961,32 @@ function ExperiencesPage() {
             <h2 className="store-sec-title store-exp-h2">جاهز للعب</h2>
             <p className="store-sec-sub store-exp-h2sub">دوس على أي واحدة وابدأ.</p>
             <div className="store-exp-list">
-                <Link to="/game" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(1)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
-                    <span className="store-expcard-title">ذوقك إيه؟</span>
-                    <span className="store-expcard-sub">اختار ركنه وغرفة نوم وسفره ومطبخ، والكاميرا تدخل بيتك</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-                <Link to="/experiences/differences5" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(2)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
-                    <span className="store-expcard-title">الاختلافات الخمسة</span>
-                    <span className="store-expcard-sub">صورتين لنفس الغرفة، وخمس حاجات مخبية في واحدة منهم بس</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-                <Link to="/experiences/maze" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(3)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
-                    <span className="store-expcard-title">لعبة المتاهة</span>
-                    <span className="store-expcard-sub">خمس مراحل، كل مرحلة تلات مداخل وطريق واحد بس بيوصل للقطعة</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-                <Link to="/experiences/room3d" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(4)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="grid" size={24} /></span>
-                    <span className="store-expcard-title">صمّم غرفتك 3D</span>
-                    <span className="store-expcard-sub">اسحب الكنبة والترابيزة والسجادة في غرفة بمنظور، وخد نقاط على التنسيق</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-                <Link to="/experiences/guessroom" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(5)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
-                    <span className="store-expcard-title">خمّن الغرفة دي</span>
-                    <span className="store-expcard-sub">صورة غرفة مغششة وتلات اختيارات: اختار الصح واعرف شكلك صح ولا غلط</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-                <Link to={featured.to!} className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(6)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="sparkle" size={24} /></span>
-                    <span className="store-expcard-title">{featured.title}</span>
-                    <span className="store-expcard-sub">{featured.sub}</span>
-                    <span className="store-expcard-tag">ابدأ</span>
-                </Link>
-                <Link to="/?game=road" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(7)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
-                    <span className="store-expcard-title">وصّل الأثاث لبيتك</span>
-                    <span className="store-expcard-sub">سوق عربية الأثاث من المعرض لبيتك في ١٠ ثواني</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-                <Link to="/experiences/taste" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(8)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="palette" size={24} /></span>
-                    <span className="store-expcard-title">صمم ذوقك</span>
-                    <span className="store-expcard-sub">اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-                <Link to="/experiences/factory" className="store-expcard store-expcard-live">
-                    <span className="store-expcard-num">{arabicNum(9)}</span>
-                    <span className="store-expcard-icon"><ExpIcon name="tour" size={24} /></span>
-                    <span className="store-expcard-title">جولة داخل المصنع</span>
-                    <span className="store-expcard-sub">امشي على محطات المصنع من مخزن الأخشاب لحد المعرض، وشوف صور كل مرحلة</span>
-                    <span className="store-expcard-tag">العب</span>
-                </Link>
-            </div>
-            <h2 className="store-sec-title store-exp-h2">لسه بنجهّزها</h2>
-            <p className="store-sec-sub store-exp-h2sub">دي لسه تحت التنفيذ، وهنفتحها أول ما تخلص.</p>
-            <div className="store-exp-list">
-                {soon.map((exp) => (
-                    <div key={exp.key} className="store-expcard store-expcard-wait">
+                {live.map((exp, i) => (
+                    <ExpLink key={`${exp.to}-${i}`} to={exp.to} className="store-expcard store-expcard-live">
+                        <span className="store-expcard-num">{arabicNum(i + 1)}</span>
                         <span className="store-expcard-icon"><ExpIcon name={exp.icon} size={24} /></span>
                         <span className="store-expcard-title">{exp.title}</span>
                         <span className="store-expcard-sub">{exp.sub}</span>
-                        <span className="store-expcard-tag store-expcard-soon">قريبًا</span>
-                    </div>
+                        <span className="store-expcard-tag">العب</span>
+                    </ExpLink>
                 ))}
             </div>
+            {soon.length > 0 && (
+                <>
+                    <h2 className="store-sec-title store-exp-h2">لسه بنجهّزها</h2>
+                    <p className="store-sec-sub store-exp-h2sub">دي لسه تحت التنفيذ، وهنفتحها أول ما تخلص.</p>
+                    <div className="store-exp-list">
+                        {soon.map((exp) => (
+                            <div key={exp.key} className="store-expcard store-expcard-wait">
+                                <span className="store-expcard-icon"><ExpIcon name={exp.icon} size={24} /></span>
+                                <span className="store-expcard-title">{exp.title}</span>
+                                <span className="store-expcard-sub">{exp.sub}</span>
+                                <span className="store-expcard-tag store-expcard-soon">قريبًا</span>
+                            </div>
+                        ))}
+                    </div>
+                </>
+            )}
         </Shell>
     );
 }

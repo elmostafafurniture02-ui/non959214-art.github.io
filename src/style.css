@@ -1028,6 +1028,25 @@ body { background: #0d0d0f; }
     .store-codeband-go { font-size: 15px; }
 }
 
+/* ---------- زرار «جوله في المصنع» جنب البحث بالكود ---------- */
+/* على الموبايل تحت الشريط بعرض الصفحة، ومن 768px جنبه على اليمين */
+.store-codeband-row { display: flex; flex-direction: column; gap: 8px; }
+.store-codeband-row .store-codeband { flex: 1 1 auto; min-width: 0; }
+.store-tour-btn {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 14px; border-radius: 14px;
+    background: linear-gradient(180deg, #e8d3a4, #cdae72); color: #211a0c;
+    font-size: 13.5px; font-weight: 800; line-height: 1.2;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+.store-tour-btn:active { transform: scale(0.995); }
+.store-tour-btn-icon { display: inline-flex; align-items: center; justify-content: center; }
+@media (min-width: 768px) {
+    .store-codeband-row { flex-direction: row; align-items: stretch; gap: 12px; }
+    .store-tour-btn { padding: 0 24px; border-radius: 18px; font-size: 15.5px; }
+    .store-tour-btn-icon svg { width: 20px; height: 20px; }
+}
+
 /* ---------- لعبة ذوقك إيه؟ ---------- */
 .store-gameband-sec { padding-top: 8px; }
 .store-gameband {

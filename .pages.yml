@@ -395,6 +395,68 @@ content:
                   label: ثابتة
             description: 'بتتغير كل يوم = الموقع يبدّل بين الأكواد اللي كتبتيها كل يوم الساعة ١٢ الضهر. ثابتة = أول أكواد بالترتيب اللي كتبتيه تفضل زي ما هي.'
 
+  # الألعاب والتجارب: كل لعبة في سطر، وليها «تظهر في المتجر» أو «مخفية».
+  # اللي بتتحفظ هنا بتبان على طول في صفحة «تجارب المتجر» وفي الرئيسية.
+  - name: experiences
+    label: الألعاب والتجارب
+    type: file
+    path: docs/experiences.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: items
+        label: الألعاب والتجارب
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        description: 'كل لعبة في سطر. دوسي على «Add» تحت عشان تضيفي لعبة جديدة، وحددي «تظهر» أو «مخفية» عشان تخفيها من المتجر من غير ما تتمسح.'
+        fields:
+          - name: title
+            label: اسم اللعبة
+            type: string
+            required: true
+            description: 'الاسم اللي بيظهر في صفحة الألعاب وفي الزرار'
+          - name: sub
+            label: وصف قصير (سطر تحت الاسم)
+            type: string
+            description: 'سطر واحد يوضح اللعبة للعميل'
+          - name: to
+            label: لينك اللعبة
+            type: string
+            required: true
+            description: 'لينك جوّه المتجر زي /experiences/maze، أو لينك خارجي يبدأ بـ https://'
+          - name: icon
+            label: شكل الأيقونة
+            type: select
+            default: sparkle
+            options:
+              values:
+                - value: sparkle
+                  label: نجمة
+                - value: grid
+                  label: مربعات
+                - value: palette
+                  label: ألوان
+                - value: tour
+                  label: سهم تشغيل
+                - value: split
+                  label: صورتين
+          - name: show
+            label: تظهر في المتجر؟
+            type: select
+            default: show
+            options:
+              values:
+                - value: show
+                  label: تظهر
+                - value: hide
+                  label: مخفية
+            description: '«مخفية» بتشيل اللعبة من صفحة الألعاب ومن الرئيسية، واللعبة نفسها بتفضل موجودة وترجعي تظهريها في أي وقت'
+
   # المظهر: ألوان الموقع واللوجو. بيتحفظ في docs/theme.json والموقع بيقراه أول ما يفتح.
   # القيم اللي تحت هي نفس ألوان الموقع الحالية بالظبط — لو مسحتِ قيمة، الموقع بيرجع للون الأصلي.
   - name: theme

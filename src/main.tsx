@@ -189,11 +189,40 @@ async function loadHomeSections() {
     }
 }
 
+// الألعاب والتجارب (docs/experiences.json): كل لعبة ليها «تظهر في المتجر» أو «مخفية»،
+// وصفحة «الألعاب والتجارب» في اللوحة بتعدّله. لو الملف مش موجود بنكمل بألعاب الكود.
+async function loadExperiences() {
+    try {
+        let res: Response | null = null;
+        for (let attempt = 0; attempt < 2 && !res; attempt++) {
+            try {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), 8000);
+                const r = await fetch(`/experiences.json?v=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' });
+                clearTimeout(timer);
+                if (r.ok) res = r;
+                else if (attempt === 0) await new Promise((ok) => setTimeout(ok, 400));
+            } catch {
+                if (attempt === 0) await new Promise((ok) => setTimeout(ok, 400));
+            }
+        }
+        if (!res) return;
+        const json = await res.json();
+        const list = Array.isArray(json) ? json : json && Array.isArray(json.items) ? json.items : null;
+        if (!list || list.length === 0) return;
+        const data: any = (globalThis as any).__STORE_DATA__ || {};
+        data.experiences = list;
+        (globalThis as any).__STORE_DATA__ = data;
+    } catch {
+        /* مفيش experiences.json؟ بنكمل بألعاب الكود */
+    }
+}
+
 (async () => {
     // الأقسام لازم تتحط بعد المنتجات: loadLiveData بيستبدل __STORE_DATA__ كله،
     // فلو جت الأول كان الأقسام بتتمسح وترجع لأقسام الكود.
     await loadLiveData();
-    await Promise.all([loadTheme(), loadCategories(), loadHomeSections(), loadCategoryStamps()]);
+    await Promise.all([loadTheme(), loadCategories(), loadHomeSections(), loadCategoryStamps(), loadExperiences()]);
     // ترتيب اليوم: لو الاختيار في المظهر «ثابت»، بنقفل على رقم الدورة المسجّل في theme.json
     // (بيتكتب تلقائي وقت النشر). أي حاجة تانية = الترتيب بيتغير كل يوم زي العادي.
     // الاستيراد هنا بالديناميك مش فوق: data.ts بيقرا المنتجات وقت تحميله، فلازم يكون
