@@ -3669,11 +3669,6 @@ const DEFAULT_EXPERIENCES: StoreExperience[] = [
     { title: 'جوله في المصنع', sub: 'امشي على محطات المصنع من مخزن الأخشاب لحد المعرض، وشوف صور كل مرحلة', to: '/experiences/factory', icon: 'tour', show: true },
 ];
 
-// اللي لسه بنجهّزه: مش ألعاب شغالة، فمش من ضمن اللي في اللوحة
-const SOON_EXPERIENCES: { key: string; title: string; sub: string; icon: string }[] = [
-    { key: 'dream-room', title: 'اكتشف غرفة أحلامك', sub: 'اختار ستايلك ونطلع لك الغرفة اللي تشبهك', icon: 'sparkle' },
-    { key: 'mix', title: 'اختار ونَسّق', sub: 'ركّب قطع من المتجر مع بعض في غرفة واحدة', icon: 'grid' },
-];
 
 // التجارب بتيجي من الملف اللي بيوصل قبل ما الواجهة تتركّب (main.tsx).
 // «مخفية» بس هي اللي بتخفي اللعبة؛ أي قيمة تانية أو مفيش قيمة = ظاهرة.
@@ -3733,7 +3728,7 @@ function ExperiencesEntry() {
                 <span className="store-exp-body">
                     <span className="store-exp-eyebrow">تجارب المتجر</span>
                     <span className="store-exp-title">جرّب المتجر قبل ما تشتري</span>
-                    <span className="store-exp-sub">ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة في المصنع، ونسّق بنفسك</span>
+                    <span className="store-exp-sub">ابحث عن اللوجو، صمم ذوقك، جولة في المصنع، وجرّب ألعاب المتجر</span>
                 </span>
                 <span className="store-exp-go" aria-hidden="true">←</span>
             </Link>
@@ -3940,12 +3935,11 @@ function FiveThingsPage() {
 function ExperiencesPage() {
     usePageMeta({
         title: `تجارب المتجر | ${SITE_NAME}`,
-        description: 'جرّب المتجر قبل ما تشتري: ابحث عن اللوجو، اكتشف غرفة أحلامك، صمم ذوقك، جولة داخل المصنع، واختار ونَسّق.',
+        description: 'جرّب المتجر قبل ما تشتري: ابحث عن اللوجو، صمم ذوقك، جولة داخل المصنع، وخمّن الغرفة.',
         image: DIFF_COVER,
     });
     // الجاهز فوق من ملف اللوحة (docs/experiences.json)، واللي لسه بنجهّزه تحت
     const live = visibleExperiences();
-    const soon = SOON_EXPERIENCES;
     const { name, save } = usePlayerName();
     const [editName, setEditName] = useState(false);
     return (
@@ -3971,22 +3965,7 @@ function ExperiencesPage() {
                     </ExpLink>
                 ))}
             </div>
-            {soon.length > 0 && (
-                <>
-                    <h2 className="store-sec-title store-exp-h2">لسه بنجهّزها</h2>
-                    <p className="store-sec-sub store-exp-h2sub">دي لسه تحت التنفيذ، وهنفتحها أول ما تخلص.</p>
-                    <div className="store-exp-list">
-                        {soon.map((exp) => (
-                            <div key={exp.key} className="store-expcard store-expcard-wait">
-                                <span className="store-expcard-icon"><ExpIcon name={exp.icon} size={24} /></span>
-                                <span className="store-expcard-title">{exp.title}</span>
-                                <span className="store-expcard-sub">{exp.sub}</span>
-                                <span className="store-expcard-tag store-expcard-soon">قريبًا</span>
-                            </div>
-                        ))}
-                    </div>
-                </>
-            )}
+
         </Shell>
     );
 }
