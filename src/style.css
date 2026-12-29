@@ -2402,6 +2402,7 @@ body { background: #0d0d0f; }
 }
 .ba-layer { position: absolute; inset: 0; }
 .ba-layer img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.ba-frame.fit-contain .ba-layer img { object-fit: contain; }
 .ba-layer.top { z-index: 2; }
 .ba-handle {
     position: absolute; top: 0; bottom: 0; width: 3px; background: var(--gold-bright);

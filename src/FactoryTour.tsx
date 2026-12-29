@@ -35,7 +35,7 @@ const QUESTIONS = [
 // أزواج «قبل وبعد»: قبل = الهيكل في الورشة، بعد = الشكل النهائي.
 // الترتيب: غرف النوم والأطفال، بعدها المطابخ، بعدها الأنتيكة.
 // عشان تشيل زوج، امسح سطره من القايمة دي بس.
-type Pair = { title: string; before: string; after: string };
+type Pair = { title: string; before: string; after: string; fit?: 'cover' | 'contain' };
 
 const PAIRS: Pair[] = [
     { title: 'سرير فراشة — غرفة أطفال', before: '/photos/factory/ba/pair01-before.jpg', after: '/photos/factory/ba/pair01-after.jpg' },
@@ -53,8 +53,8 @@ const PAIRS: Pair[] = [
     { title: 'طقم أنتيكة', before: '/photos/factory/ba/pair12-before.jpg', after: '/photos/factory/ba/pair12-after.jpg' },
     { title: 'صالون مشغول', before: '/photos/factory/ba/pair13-before.jpg', after: '/photos/factory/ba/pair13-after.jpg' },
     { title: 'كنبة وفوتيه', before: '/photos/factory/ba/pair14-before.jpg', after: '/photos/factory/ba/pair14-after.jpg' },
-    { title: 'فترينة بإضاءة داخلية', before: '/photos/factory/ba/pair15-before.jpg', after: '/photos/factory/ba/pair15-after.jpg' },
-    { title: 'فترينة بدرف مشغول', before: '/photos/factory/ba/pair16-before.jpg', after: '/photos/factory/ba/pair16-after.jpg' },
+    { title: 'فترينة بإضاءة داخلية', before: '/photos/factory/ba/pair15-before.jpg', after: '/photos/factory/ba/pair15-after.jpg', fit: 'contain' },
+    { title: 'فترينة بدرف مشغول', before: '/photos/factory/ba/pair16-before.jpg', after: '/photos/factory/ba/pair16-after.jpg', fit: 'contain' },
 ];
 
 const arNum = (n: number) => n.toLocaleString('ar-EG');
@@ -301,7 +301,7 @@ export default function FactoryTour() {
 
             <div className="ba-box">
                 <div
-                    className="ba-frame"
+                    className={`ba-frame${current.fit === 'contain' ? ' fit-contain' : ''}`}
                     ref={bar}
                     onPointerDown={(e) => { startPt.current = { x: e.clientX, y: e.clientY }; moved.current = false; }}
                     onPointerMove={(e) => {
