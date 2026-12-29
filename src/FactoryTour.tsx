@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-// جولة في المصنع: ٨ محطات، كل محطة معرض صور كامل، قسم «قبل وبعد» بالـ١٤ زوج، واختبار معلومات.
+// جولة في المصنع: ٨ محطات، كل محطة معرض صور كامل، قسم «قبل وبعد» بـ١٢ زوج، واختبار معلومات.
 // كل صورة في الصفحة بتفتح ملء الشاشة: سحب للإصبع للتنقل، وضغط بإصبعين (أو دبل تاب) للتكبير.
 type Station = { n: string; title: string; line: string; photos: string[] };
 
@@ -47,8 +47,7 @@ const PAIRS: Pair[] = [
     { title: 'سرير كلاسيك مشغول', before: '/photos/factory/ba/pair07-before.jpg', after: '/photos/factory/ba/pair07-after.jpg' },
     { title: 'سرير أمريكي', before: '/photos/factory/ba/pair08-before.jpg', after: '/photos/factory/ba/pair08-after.jpg' },
     { title: 'مطبخ بجزيرة', before: '/photos/factory/ba/pair09-before.jpg', after: '/photos/factory/ba/pair09-after.jpg' },
-    { title: 'مطبخ على شكل U', before: '/photos/factory/ba/pair10-before.jpg', after: '/photos/factory/ba/pair10-after.jpg' },
-    { title: 'مطبخ بباب زجاج', before: '/photos/factory/ba/pair11-before.jpg', after: '/photos/factory/ba/pair11-after.jpg' },
+        // ⬇️ مكان المطبخين الجايين من صاحبة المتجر: ضيف سطرين هنا بصورهم الصح
     { title: 'طقم أنتيكة', before: '/photos/factory/ba/pair12-before.jpg', after: '/photos/factory/ba/pair12-after.jpg' },
     { title: 'صالون مشغول', before: '/photos/factory/ba/pair13-before.jpg', after: '/photos/factory/ba/pair13-after.jpg' },
     { title: 'كنبة وفوتيه', before: '/photos/factory/ba/pair14-before.jpg', after: '/photos/factory/ba/pair14-after.jpg' },
