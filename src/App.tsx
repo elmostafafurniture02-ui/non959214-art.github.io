@@ -3699,6 +3699,16 @@ const DEFAULT_EXPERIENCES: StoreExperience[] = [
 
 // التجارب بتيجي من الملف اللي بيوصل قبل ما الواجهة تتركّب (main.tsx).
 // «مخفية» بس هي اللي بتخفي اللعبة؛ أي قيمة تانية أو مفيش قيمة = ظاهرة.
+// «بروفايل بيتك» مالوش بند في قايمة التجارب: مفتاحه الوحيد في «المظهر» (theme.json).
+// لما يكون مفتوح بيتحط أول كارت في صفحة التجارب، ولو مقفول مفيش أي أثر ليه.
+const PROFILE_EXPERIENCE: StoreExperience = {
+    title: 'بروفايل بيتك',
+    sub: 'أربع أسئلة صغيرة: مين في البيت، ومقاس الأوضة، والألوان، والميزانية — ونقولك إيه اللي يناسبك',
+    to: '/experiences/profile',
+    icon: 'palette',
+    show: true,
+};
+
 function storeExperiences(): StoreExperience[] {
     const live: any = (globalThis as any).__STORE_DATA__;
     const raw = live && Array.isArray(live.experiences) ? live.experiences : null;
@@ -3712,12 +3722,13 @@ function storeExperiences(): StoreExperience[] {
             icon: typeof e.icon === 'string' && e.icon.trim() ? e.icon.trim() : 'sparkle',
             show: !(e.show === 'hide' || e.show === 'no' || e.show === false),
         }));
-    return clean.length ? clean : DEFAULT_EXPERIENCES;
+    const list = clean.length ? clean : DEFAULT_EXPERIENCES;
+    const rest = list.filter((e) => e.to !== '/experiences/profile');
+    return profileOn() ? [PROFILE_EXPERIENCE, ...rest] : rest;
 }
 
 function visibleExperiences(): StoreExperience[] {
-    // «بروفايل بيتك» كمان بيتشغّل من مفتاح «المظهر»، مش من قايمة التجارب بس
-    return storeExperiences().filter((e) => e.show && (e.to !== '/experiences/profile' || profileOn()));
+    return storeExperiences().filter((e) => e.show);
 }
 
 // لينك اللعبة: جوّه المتجر بـ Link، ولو لينك خارجي بيفتح في تاب جديد
