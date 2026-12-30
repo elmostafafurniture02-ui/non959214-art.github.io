@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { products, store } from './data';
 import type { Product } from './data';
 
@@ -156,6 +156,12 @@ const STEPS = [
     { title: 'ميزانيتك في حدود إيه؟', sub: 'كلام عام بس، والسعر بنبعته على واتساب.', opts: MONEY },
 ];
 
+// المفتاح في «المظهر» (theme.json → profile): «hide» = الصفحة مش متاحة، بترجع للرئيسية.
+const profileOn = () => {
+    const t = (globalThis as any).__STORE_THEME__;
+    return !!t && t.profile === 'show';
+};
+
 export default function Profile() {
     const [step, setStep] = useState(0);
     const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -190,6 +196,8 @@ export default function Profile() {
         ].filter(Boolean);
         return `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
     }, [name, who, space, color, money, profile.picks]);
+
+    if (!profileOn()) return <Navigate to="/" replace />;
 
     const choose = (value: string) => {
         const next = { ...answers, [step]: value };

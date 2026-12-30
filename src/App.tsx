@@ -7,6 +7,13 @@ const Room3DLazy = lazy(() => import('./Room3D'));
 const GuessRoomLazy = lazy(() => import('./GuessRoom'));
 const FactoryTourLazy = lazy(() => import('./FactoryTour'));
 const ProfileLazy = lazy(() => import('./Profile'));
+
+// «بروفايل بيتك» بيتشغّل ويطفى من لوحة التحكم: مفتاح في «المظهر» (theme.json → profile).
+// «hide» = مفيش أي لينك ليها في المتجر خالص (لا الرئيسية ولا صفحة التجارب) والصفحة نفسها بترجع للرئيسية.
+function profileOn(): boolean {
+    const t = (globalThis as any).__STORE_THEME__;
+    return !!t && t.profile === 'show';
+}
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -1769,7 +1776,7 @@ function Home() {
 
             {/* بروفايل بيتك: أربع أسئلة، وفي الآخر بروفايل للبيت. مدخل واضح في الرئيسية
                 تحت «بحث بالكود»، وبيظهر كمان في صفحة التجارب من experiences.json. */}
-            {showExp('/experiences/profile') && (
+            {profileOn() && showExp('/experiences/profile') && (
             <section className="store-sec prof-band-sec">
                 <Link to="/experiences/profile" className="prof-band">
                     <span className="prof-band-ic" aria-hidden="true"><ExpIcon name="palette" size={20} /></span>
@@ -3709,7 +3716,8 @@ function storeExperiences(): StoreExperience[] {
 }
 
 function visibleExperiences(): StoreExperience[] {
-    return storeExperiences().filter((e) => e.show);
+    // «بروفايل بيتك» كمان بيتشغّل من مفتاح «المظهر»، مش من قايمة التجارب بس
+    return storeExperiences().filter((e) => e.show && (e.to !== '/experiences/profile' || profileOn()));
 }
 
 // لينك اللعبة: جوّه المتجر بـ Link، ولو لينك خارجي بيفتح في تاب جديد

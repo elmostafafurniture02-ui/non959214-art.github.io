@@ -112,10 +112,16 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
         `${ORIGIN}/experiences/differences/`,
         `${ORIGIN}/experiences/tour/`,
         `${ORIGIN}/experiences/taste/`,
-        `${ORIGIN}/experiences/profile/`,
         ...cats.map((id) => `${ORIGIN}/category/${id}/`),
         ...products.map((p) => `${ORIGIN}/product/${p.id}/`),
     ];
+    // «بروفايل بيتك» بيدخل الـsitemap بس لو مفتوح من «المظهر»
+    let profileShown = false;
+    try {
+        profileShown = JSON.parse(fs.readFileSync(path.join(root, 'docs/theme.json'), 'utf8')).profile === 'show';
+    } catch { profileShown = false; }
+    if (profileShown) urls.splice(urls.indexOf(`${ORIGIN}/experiences/taste/`) + 1, 0, `${ORIGIN}/experiences/profile/`);
+
     const sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
