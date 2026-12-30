@@ -6,6 +6,7 @@ import { lazy, Suspense } from 'react';
 const Room3DLazy = lazy(() => import('./Room3D'));
 const GuessRoomLazy = lazy(() => import('./GuessRoom'));
 const FactoryTourLazy = lazy(() => import('./FactoryTour'));
+const ProfileLazy = lazy(() => import('./Profile'));
 const defaultLogo = '/photos/logo.webp';
 // اللوجو بيتغيّر من لوحة التحكم (theme.json)؛ ولو مفيش قيمة بنستخدم لوجو الموقع الأصلي.
 const logo = (() => {
@@ -1765,6 +1766,24 @@ function Home() {
                     )}
                 </div>
             </section>
+
+            {/* بروفايل بيتك: أربع أسئلة، وفي الآخر بروفايل للبيت. مدخل واضح في الرئيسية
+                تحت «بحث بالكود»، وبيظهر كمان في صفحة التجارب من experiences.json. */}
+            {showExp('/experiences/profile') && (
+            <section className="store-sec prof-band-sec">
+                <Link to="/experiences/profile" className="prof-band">
+                    <span className="prof-band-ic" aria-hidden="true"><ExpIcon name="palette" size={20} /></span>
+                    <span className="prof-band-txt">
+                        <span className="prof-band-head">
+                            <span className="prof-band-t">بروفايل بيتك</span>
+                            <span className="prof-band-more">٤ أسئلة بس</span>
+                        </span>
+                        <span className="prof-band-s">قولنا مين في البيت ومقاس أوضتك، ونقولك القطع والخامات اللي تناسبك</span>
+                    </span>
+                    <span className="prof-band-go" aria-hidden="true">←</span>
+                </Link>
+            </section>
+            )}
 
 
             <section className="store-sec">
@@ -3667,6 +3686,7 @@ const DEFAULT_EXPERIENCES: StoreExperience[] = [
     { title: 'صمم ذوقك', sub: 'اختار الغرفة ولون الحيطة ولون الأثاث، وشوف الشكل والتصميمات', to: '/experiences/taste', icon: 'palette', show: true },
     { title: 'جولة داخل المعرض', sub: 'لف في المعرض قسم قسم، ودوس «عجبتني» على اللي يعجبك', to: '/experiences/tour', icon: 'tour', show: false },
     { title: 'جوله في المصنع', sub: 'امشي على محطات المصنع من مخزن الأخشاب لحد المعرض، وشوف صور كل مرحلة', to: '/experiences/factory', icon: 'tour', show: true },
+    { title: 'بروفايل بيتك', sub: 'أربع أسئلة صغيرة، ونقولك القطع والمقاسات والخامات اللي تناسب بيتك', to: '/experiences/profile', icon: 'palette', show: true },
 ];
 
 
@@ -5018,6 +5038,14 @@ export function App() {
                         <GameBar game={9} />
                         <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الجولة…</p>}>
                             <FactoryTourLazy />
+                        </Suspense>
+                    </Shell>
+                } />
+                <Route path="/experiences/profile" element={
+                    <Shell>
+                        <GameBar />
+                        <Suspense fallback={<p className="store-lead diff-loading">بنجهّز الأسئلة…</p>}>
+                            <ProfileLazy />
                         </Suspense>
                     </Shell>
                 } />

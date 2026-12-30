@@ -112,6 +112,7 @@ export function genStatic(root, { pages = true, outDir = 'docs', bodies = null }
         `${ORIGIN}/experiences/differences/`,
         `${ORIGIN}/experiences/tour/`,
         `${ORIGIN}/experiences/taste/`,
+        `${ORIGIN}/experiences/profile/`,
         ...cats.map((id) => `${ORIGIN}/category/${id}/`),
         ...products.map((p) => `${ORIGIN}/product/${p.id}/`),
     ];
