@@ -260,12 +260,24 @@ export default function Profile() {
                         <h2 className="prof-h">موديلات من شغلنا على ذوقك</h2>
                         <p className="prof-sub">دوس على أي موديل تشوف صورته وتفاصيله.</p>
                         <div className="prof-grid">
-                            {profile.items.map((p) => (
-                                <Link key={p.id} to={`/product/${p.id}`} className="prof-pcard">
-                                    <span className="prof-pimg"><img src={p.image} alt={p.name} loading="lazy" /></span>
-                                    <span className="prof-pname">{p.name}</span>
-                                </Link>
-                            ))}
+                            {profile.items.map((p) => {
+                                // الكود بيتفصل عن الاسم: الاسم يبقى سطرين على الأكتر، والكود في سطر
+                                // صغير تحته، فكروت الصف الواحد بتبقى بنفس الطول والوصف ملزوق في صورته.
+                                const m = p.name.match(/MOS\s*\d+[A-Z]?/i);
+                                const code = m ? m[0].replace(/\s+/g, '') : '';
+                                const clean = m
+                                    ? p.name.replace(m[0], '').replace(/\s{2,}/g, ' ').replace(/[—–-]\s*$/, '').trim()
+                                    : p.name;
+                                return (
+                                    <Link key={p.id} to={`/product/${p.id}`} className="prof-pcard">
+                                        <span className="prof-pimg"><img src={p.image} alt={clean} loading="lazy" /></span>
+                                        <span className="prof-pbody">
+                                            <span className="prof-pname">{clean}</span>
+                                            {code && <span className="prof-pcode">{code}</span>}
+                                        </span>
+                                    </Link>
+                                );
+                            })}
                         </div>
                     </section>
                 )}

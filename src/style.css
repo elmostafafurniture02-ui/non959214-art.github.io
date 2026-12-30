@@ -2565,10 +2565,13 @@ body { background: #0d0d0f; }
 .prof-p { font-size: 13px; line-height: 1.8; color: var(--ink-2); margin-top: 10px; }
 .prof-p b { color: var(--ink); }
 .prof-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-.prof-pcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.prof-pimg { display: block; aspect-ratio: 4 / 3; background: #0f0f12; }
+.prof-pcard { display: flex; flex-direction: column; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.prof-pimg { display: block; flex: 0 0 auto; aspect-ratio: 4 / 3; background: #0f0f12; }
 .prof-pimg img { width: 100%; height: 100%; object-fit: contain; }
-.prof-pname { padding: 8px 10px 10px; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+/* الوصف تحت الصورة على طول، ومساحة سطرين مضمونة عشان كروت الصف تطلع بنفس الطول */
+.prof-pbody { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 10px; min-height: calc(2 * 1.55em + 20px); }
+.prof-pname { font-size: 12.5px; font-weight: 600; line-height: 1.55; }
+.prof-pcode { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.2px; }
 .prof-cta-sec { padding: 16px; border-radius: 18px; background: var(--card-2); border: 1px solid var(--line); }
 @media (min-width: 640px) { .prof-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 767px) {
