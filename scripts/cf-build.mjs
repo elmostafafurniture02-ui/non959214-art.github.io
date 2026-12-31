@@ -37,6 +37,16 @@ try {
     console.warn('cf-build: gen-lookup اتخطّت —', err.message);
 }
 
+// بصمات صور البحث بالصورة: بتتحسب بس للصور الجديدة اللي مش في docs/photo-hashes.json،
+// فالنشرة بتضيف اللي اتضاف من لوحة التحكم من غير ما تعيد حساب المتجر كله.
+try {
+    const { genPhotoHashes } = await import('./gen-photo-hashes.mjs');
+    const ph = genPhotoHashes(process.cwd());
+    console.log('cf-build: photo-hashes —', ph.count, 'صورة، جديد', ph.added);
+} catch (err) {
+    console.warn('cf-build: photo-hashes اتخطّت —', err.message);
+}
+
 // كتالوج واتساب: بيتولّد من نفس المنتجات قبل النسخ، فالرد التلقائي بيفضل متزامن مع المتجر
 try {
     const wa = genWaCatalog(process.cwd());

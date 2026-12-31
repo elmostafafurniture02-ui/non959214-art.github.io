@@ -57,7 +57,9 @@ img{display:block;max-width:100%}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{color:var(--gold);font-size:12.5px;border:1px solid rgba(212,184,127,.4);border-radius:9px;padding:2px 10px;white-space:nowrap}
 .field{position:relative}
-#q{width:100%;height:62px;padding:0 46px 0 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);font-family:inherit;font-size:22px;font-weight:700;letter-spacing:.5px;outline:none;transition:border-color .15s,background .15s;-webkit-appearance:none;appearance:none}
+.cam{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:46px;height:46px;padding:0;border-radius:13px;border:1px solid rgba(212,184,127,.55);background:linear-gradient(180deg,#e8d3a4,#cdae72);color:#211a0c;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cam:active{transform:translateY(-50%) scale(.96)}
+#q{width:100%;height:62px;padding:0 46px 0 62px;border:1.5px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);font-family:inherit;font-size:22px;font-weight:700;letter-spacing:.5px;outline:none;transition:border-color .15s,background .15s;-webkit-appearance:none;appearance:none}
 #q::placeholder{color:rgba(236,236,238,.34);font-weight:400;font-size:16px;letter-spacing:0}
 #q:focus{border-color:var(--gold);background:#191a1e}
 #q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
@@ -403,6 +405,13 @@ const CLIENT_JS = `
     if (e.key === 'Escape') { q.value = ''; render(); }
   });
   clearBtn.addEventListener('click', function () { q.value = ''; render(); q.focus(); });
+
+  // بحث بالصورة: نفس شيت الاختيار (كاميرا/استوديو) اللي في الرئيسية
+  var camBtn = document.getElementById('cam');
+  if (camBtn) camBtn.addEventListener('click', function () {
+    if (window.StorePhotoPick) window.StorePhotoPick.open();
+    else location.href = '/photo-search/';
+  });
   render();
   q.focus();
 })();
@@ -473,11 +482,15 @@ function renderPage(data) {
   <div class="field">
     <input id="q" type="search" inputmode="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="اكتب اسم المنتج أو الكود…" aria-label="اسم المنتج أو الكود" />
     <button id="clear" class="clear" type="button" aria-label="مسح" hidden>&#10005;</button>
+    <button id="cam" class="cam" type="button" aria-label="دوّر بصورة: كاميرا أو استوديو" title="دوّر بصورة">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-.95l.5-.8A1.6 1.6 0 0 1 10.2 3.5h3.6a1.6 1.6 0 0 1 1.3.75l.5.8A2 2 0 0 0 17.3 6h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.4" r="3.6"/></svg>
+    </button>
   </div>
   <div class="count" id="count"></div>
   <main id="out"></main>
 </div>
 <script id="lookup-data" type="application/json">${json}</script>
+<script src="/photo-pick.js" defer></script>
 <script>${CLIENT_JS}</script>
 </body>
 </html>

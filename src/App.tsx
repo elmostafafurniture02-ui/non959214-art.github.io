@@ -977,6 +977,7 @@ function MenuDrawer({ onClose }: { onClose: () => void }) {
                 <Link className="store-drawer-link" to="/search" onClick={onClose}>العروض</Link>
                 <Link className="store-drawer-link" to="/game" onClick={onClose}>العب معانا</Link>
                 <a className="store-drawer-link" href="/lookup/">بحث بالكود</a>
+                <a className="store-drawer-link" href="/photo-search/">بحث بالصورة</a>
                 <Link className="store-drawer-link" to="/about" onClick={onClose}>عن المتجر</Link>
                 <Link className="store-drawer-link" to="/contact" onClick={onClose}>تواصل معنا</Link>
             </nav>
@@ -1754,17 +1755,32 @@ function Home() {
             </section>
             <section className="store-sec store-codeband-sec">
                 <div className="store-codeband-row">
-                    <a className="store-codeband" href="/lookup/">
-                        <span className="store-codeband-icon" aria-hidden="true"><IconSearch size={20} /></span>
-                        <span className="store-codeband-txt">
-                            <span className="store-codeband-head">
-                                <span className="store-codeband-title">بحث بالكود</span>
-                                <span className="store-codeband-more">أكثر من 3000 موديل</span>
+                    <div className="store-codeband">
+                        <a className="store-codeband-main" href="/lookup/">
+                            <span className="store-codeband-icon" aria-hidden="true"><IconSearch size={20} /></span>
+                            <span className="store-codeband-txt">
+                                <span className="store-codeband-head">
+                                    <span className="store-codeband-title">بحث بالكود</span>
+                                    <span className="store-codeband-more">أكثر من 3000 موديل</span>
+                                </span>
+                                <span className="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span>
                             </span>
-                            <span className="store-codeband-sub">عندك كود موديل؟ اكتبه وتظهر صورته وقسمه على طول</span>
-                        </span>
-                        <span className="store-codeband-go" aria-hidden="true">←</span>
-                    </a>
+                            <span className="store-codeband-go" aria-hidden="true">←</span>
+                        </a>
+                        {/* بحث بالصورة: أيقونة كاميرا جنب البحث بالكود، تفتح اختيار (كاميرا/استوديو) */}
+                        <button
+                            type="button"
+                            className="store-codeband-cam"
+                            aria-label="دوّر بصورة: كاميرا أو استوديو"
+                            title="دوّر بصورة"
+                            onClick={() => { const w = window as any; if (w.StorePhotoPick) w.StorePhotoPick.open(); else window.location.href = '/photo-search/'; }}
+                        >
+                            <span className="store-codeband-cam-ic" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2a2 2 0 0 0 1.7-.95l.5-.8A1.6 1.6 0 0 1 10.2 3.5h3.6a1.6 1.6 0 0 1 1.3.75l.5.8A2 2 0 0 0 17.3 6h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z" /><circle cx="12" cy="12.4" r="3.6" /></svg>
+                            </span>
+                            <span className="store-codeband-cam-t">بالصورة</span>
+                        </button>
+                    </div>
                     {showExp('/experiences/factory') && (
                         <Link to="/experiences/factory" className="store-tour-btn">
                             <span className="store-tour-btn-icon" aria-hidden="true"><ExpIcon name="tour" size={18} /></span>

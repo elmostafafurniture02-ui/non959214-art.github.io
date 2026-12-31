@@ -998,7 +998,23 @@ body { background: #0d0d0f; }
     background: linear-gradient(180deg, rgba(212, 184, 127, 0.10), rgba(212, 184, 127, 0.03));
     border: 1px solid rgba(212, 184, 127, 0.34);
 }
-.store-codeband:active { transform: scale(0.995); }
+.store-codeband-main {
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: inherit;
+}
+.store-codeband-main:active { opacity: 0.86; }
+/* زرار الكاميرا: بحث بالصورة — جنب «بحث بالكود» جوه نفس الشريط */
+.store-codeband-cam {
+    flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1px; width: 46px; height: 46px; padding: 0; border-radius: 14px;
+    border: 1px solid rgba(212, 184, 127, 0.55);
+    background: linear-gradient(180deg, #e8d3a4, #cdae72); color: #211a0c;
+    font-family: inherit; cursor: pointer;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+.store-codeband-cam:active { transform: scale(0.97); }
+.store-codeband-cam-ic { display: inline-flex; align-items: center; justify-content: center; }
+.store-codeband-cam-t { font-size: 9.5px; font-weight: 800; line-height: 1; }
 .store-codeband-icon {
     flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px;
     display: inline-flex; align-items: center; justify-content: center;
@@ -1026,6 +1042,10 @@ body { background: #0d0d0f; }
     .store-codeband-more { font-size: 10.5px; }
     .store-codeband-sub { font-size: 11px; line-height: 1.45; }
     .store-codeband-go { font-size: 15px; }
+    .store-codeband-cam { width: 40px; height: 40px; border-radius: 12px; gap: 0; }
+    .store-codeband-cam-ic svg { width: 17px; height: 17px; }
+    .store-codeband-cam-t { font-size: 8.5px; }
+    .store-codeband-main { gap: 9px; }
 }
 
 /* ---------- زرار «جوله في المصنع» جنب البحث بالكود ---------- */
@@ -1044,6 +1064,8 @@ body { background: #0d0d0f; }
 @media (min-width: 768px) {
     .store-codeband-row { flex-direction: row; align-items: stretch; gap: 12px; }
     .store-tour-btn { padding: 0 24px; border-radius: 18px; font-size: 15.5px; }
+    .store-codeband-cam { width: auto; height: auto; align-self: stretch; flex-direction: row; gap: 8px; padding: 0 16px; border-radius: 16px; }
+    .store-codeband-cam-t { font-size: 13px; }
     .store-tour-btn-icon svg { width: 20px; height: 20px; }
 }
 
