@@ -148,19 +148,18 @@ body{
   var card=modal?modal.querySelector('.card'):null;
 
   var SEGS=[
-    {t:'w20',label:'خصم ٢٠٪',w:10},
+    {t:'w20',label:'خصم ٢٠٪',w:30},
     {t:'room',label:'غرفة نوم',w:0},
-    {t:'try',label:'حاول تاني',w:30},
+    {t:'try',label:'حاول تاني',w:15},
     {t:'room',label:'ركنة',w:0},
-    {t:'w5',label:'خصم ٥٪',w:15},
+    {t:'w5',label:'خصم ٥٪',w:30},
     {t:'room',label:'سفرة',w:0},
-    {t:'try',label:'حاول تاني',w:30},
-    {t:'room',label:'مطبخ',w:0},
-    {t:'w5',label:'خصم ٥٪',w:15},
+    {t:'try',label:'حاول تاني',w:15},
     {t:'room',label:'أنترية',w:0}
   ];
-  var N=SEGS.length, SEG=360/N, CX=300, CY=300, R=276, TR=176, NS='http://www.w3.org/2000/svg';
-  var rot=-54, spinning=false, KEY='ml_lucky_v1';
+  var N=SEGS.length, SEG=360/N, OFF=-SEG/2, CX=300, CY=300, R=276, TR=186, NS='http://www.w3.org/2000/svg';
+  var labels=[];
+  var rot=-45, spinning=false, KEY='ml_lucky_v1';
   var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){return setTimeout(function(){f(new Date().getTime());},16);};
 
   function day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -169,7 +168,8 @@ body{
   function pick(){var total=0,i;for(i=0;i<N;i++)total+=SEGS[i].w;var r=Math.random()*total;
     for(i=0;i<N;i++){if(SEGS[i].w<=0)continue;r-=SEGS[i].w;if(r<=0)return i;}return 2;}
   function rnd(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='',i;for(i=0;i<4;i++)s+=A.charAt(Math.floor(Math.random()*A.length));return s;}
-  function setRot(a){try{g.setAttribute('transform','rotate('+a+' 300 300)');}catch(e){}}
+  function setRot(a){try{g.setAttribute('transform','rotate('+a+' 300 300)');}catch(e){}
+    for(var i=0;i<labels.length;i++){try{labels[i].n.setAttribute('transform','rotate('+(-a)+' '+labels[i].x+' '+labels[i].y+')');}catch(e){}}}
   function wa(t){return 'https://wa.me/201099146879?text='+encodeURIComponent(t);}
 
   function el(name,attrs,text){
@@ -182,33 +182,35 @@ body{
   function build(){
     var defs=el('defs',{});
     var lg1=el('linearGradient',{id:'gold',x1:'0',y1:'0',x2:'0',y2:'1'});
-    lg1.appendChild(el('stop',{offset:'0','stop-color':'#f3d78e'}));
-    lg1.appendChild(el('stop',{offset:'1','stop-color':'#c99b34'}));
+    lg1.appendChild(el('stop',{offset:'0','stop-color':'#f0d493'}));
+    lg1.appendChild(el('stop',{offset:'1','stop-color':'#c69a38'}));
     var lg2=el('linearGradient',{id:'goldStrong',x1:'0',y1:'0',x2:'0',y2:'1'});
-    lg2.appendChild(el('stop',{offset:'0','stop-color':'#fff0bf'}));
-    lg2.appendChild(el('stop',{offset:'1','stop-color':'#e0b34a'}));
+    lg2.appendChild(el('stop',{offset:'0','stop-color':'#fff4cd'}));
+    lg2.appendChild(el('stop',{offset:'1','stop-color':'#e8bf58'}));
     defs.appendChild(lg1);defs.appendChild(lg2);
     wheelSvg.insertBefore(defs,wheelSvg.firstChild);
 
     for(var i=0;i<N;i++){
-      var s=SEGS[i], a0=i*SEG, a1=a0+SEG;
+      var s=SEGS[i], a0=i*SEG+OFF, a1=a0+SEG;
       var r0=(a0-90)*Math.PI/180, r1=(a1-90)*Math.PI/180;
       var x0=(CX+R*Math.cos(r0)).toFixed(2), y0=(CY+R*Math.sin(r0)).toFixed(2);
       var x1=(CX+R*Math.cos(r1)).toFixed(2), y1=(CY+R*Math.sin(r1)).toFixed(2);
       var fill = s.t==='w20' ? 'url(#goldStrong)' : s.t==='w5' ? 'url(#gold)' :
-                 s.t==='try' ? '#5e2130' : (i%2===0 ? '#16283f' : '#1e3555');
+                 s.t==='try' ? '#67252f' : (i%2===0 ? '#16304e' : '#1a3556');
       g.appendChild(el('path',{d:'M'+CX+' '+CY+' L'+x0+' '+y0+' A'+R+' '+R+' 0 0 1 '+x1+' '+y1+' Z',
         fill:fill,stroke:'rgba(11,22,38,.9)','stroke-width':'2'}));
-      var c=a0+SEG/2, rc=(c-90)*Math.PI/180;
-      var tx=(CX+TR*Math.cos(rc)).toFixed(1), ty=(CY+TR*Math.sin(rc)).toFixed(1);
-      g.appendChild(el('text',{
-        x:tx,y:ty,'text-anchor':'middle','dominant-baseline':'central',
-        'font-size':(s.t==='w20'?27:(s.t==='w5'?24:20)),'font-weight':'800',
-        'font-family':'"Segoe UI",Tahoma,sans-serif',
+      var c=i*SEG, rc=(c-90)*Math.PI/180;
+      var tx=Math.round(CX+TR*Math.cos(rc)), ty=Math.round(CY+TR*Math.sin(rc));
+      var fs = s.t==='w20' ? 27 : 25;
+      var lg=el('g',{transform:'rotate(0 '+tx+' '+ty+')'});
+      lg.appendChild(el('text',{
+        x:tx,y:ty+9,'text-anchor':'middle',
+        'font-size':fs,'font-weight':'800','font-family':'"Segoe UI",Tahoma,sans-serif',
         fill:(s.t==='try'?'#ffe9c9':(s.t==='room'?'#d7e6fa':'#2a1c05')),
-        stroke:'#0b1626','stroke-width':'3','paint-order':'stroke','stroke-linejoin':'round',
-        transform:'rotate('+((c>90&&c<270)?-90:90)+' '+tx+' '+ty+')'
+        stroke:'#0b1626','stroke-width':'3','paint-order':'stroke','stroke-linejoin':'round'
       },s.label));
+      g.appendChild(lg);
+      labels.push({n:lg,x:tx,y:ty});
     }
   }
 
@@ -249,7 +251,7 @@ body{
     hint.textContent='العجلة بتلف…';
     try{ if(navigator.vibrate)navigator.vibrate([12,70,12,70,12]); }catch(e){}
     idx=pick();
-    var c=idx*SEG+SEG/2, jitter=(Math.random()*2-1)*11;
+    var c=idx*SEG, jitter=(Math.random()*2-1)*14;
     var target=((-(c+jitter))%360+360)%360;
     var cur=((rot%360)+360)%360, delta=target-cur;
     if(delta<0)delta+=360;
@@ -281,7 +283,7 @@ body{
   }catch(e){ btn.onclick=onTap; }
 
   // 2) بناء العجلة
-  try{ setRot(rot); build(); }catch(e){}
+  try{ build(); setRot(rot); }catch(e){}
 
   // 3) شاشة النتيجة: قفل ومتابعة
   try{
