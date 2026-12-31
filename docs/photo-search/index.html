@@ -52,30 +52,34 @@ h1{margin:6px 0 4px;font-size:22px;font-weight:700;line-height:1.4}
 .qline .t b{display:block;font-size:14.5px;font-weight:700}
 .qline .t span{display:block;color:var(--ink2);font-size:12.5px}
 .again{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);border-radius:12px;min-height:42px;padding:0 14px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.same{background:linear-gradient(180deg,rgba(245,211,74,.16),rgba(245,211,74,.05));border:1px solid rgba(245,211,74,.45);border-radius:20px;padding:12px;margin-bottom:14px}
-.same .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--goldb);margin-bottom:10px}
-.same .hd svg{flex:0 0 auto}
-.same .row{display:flex;gap:10px;align-items:center}
-.same img{width:104px;height:104px;border-radius:14px;object-fit:cover;background:#101012;flex:0 0 auto}
-.same .m{flex:1 1 auto;min-width:0}
-.same .code{display:inline-block;background:rgba(245,211,74,.16);border:1px solid rgba(245,211,74,.5);color:var(--goldb);border-radius:9px;padding:2px 10px;font-size:13.5px;font-weight:700;letter-spacing:.6px;direction:ltr}
-.same .go{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;min-height:40px;padding:0 16px;border-radius:12px;background:var(--goldb);color:#241c05;font-size:13.5px;font-weight:700;text-decoration:none}
-.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:4px 2px 10px}
+/* الكارت الكبير: الصورة المطابقة (أو أقرب موديل) واضحة وبالكامل */
+.top{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:16px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.top.match{background:linear-gradient(180deg,rgba(245,211,74,.14),rgba(245,211,74,.04));border-color:rgba(245,211,74,.45)}
+.top-badge{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--ink);padding:12px 14px 10px}
+.top.match .top-badge{color:var(--goldb)}
+.top-badge svg{flex:0 0 auto}
+.top-shot{display:block;line-height:0;background:#0b0b0d}
+.top-shot img{width:100%;height:auto;display:block}
+.top-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.code{display:inline-block;background:rgba(212,184,127,.14);border:1px solid rgba(212,184,127,.42);color:var(--gold);border-radius:9px;padding:2px 10px;font-size:13.5px;font-weight:700;letter-spacing:.6px;direction:ltr}
+.top.match .code{background:rgba(245,211,74,.16);border-color:rgba(245,211,74,.5);color:var(--goldb)}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--goldb);color:#241c05;font-size:14px;font-weight:700;text-decoration:none}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 2px 10px}
 .sechead b{font-size:16px;font-weight:700}
 .sechead span{color:var(--ink2);font-size:12.5px}
-.tiles{display:flex;flex-direction:column;gap:10px}
-.tile{display:block;text-decoration:none;color:inherit;background:#101012;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.35)}
-.tile:active{transform:scale(.996)}
-.tile .shot{position:relative;line-height:0;background:#0b0b0d}
-.tile .shot img{width:100%;height:auto;display:block}
-.tile .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:#141416}
-.tile .code{background:rgba(212,184,127,.14);border:1px solid rgba(212,184,127,.42);color:var(--gold);border-radius:9px;padding:2px 10px;font-size:13px;font-weight:700;letter-spacing:.6px;direction:ltr}
-.tile .near{color:var(--ink2);font-size:12px}
-.more{width:100%;min-height:50px;margin-top:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+/* باقي النتايج: صور صغيرة في شبكة، والكود تحت كل واحدة */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{display:block;text-decoration:none;color:inherit;background:#101012;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tile:active{transform:scale(.98)}
+.tile .shot{line-height:0;background:#0b0b0d;aspect-ratio:1/1}
+.tile .shot img{width:100%;height:100%;object-fit:contain;display:block}
+.tile .foot{padding:5px 4px 6px;text-align:center;background:#141416}
+.tile .code{background:none;border:0;padding:0;font-size:10.5px;letter-spacing:.4px;color:var(--gold);font-weight:700}
+.more{width:100%;min-height:48px;margin-top:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .empty{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;color:var(--ink2);font-size:14px}
 .foot{margin-top:22px;text-align:center}
 .foot a{color:var(--gold);text-decoration:none;font-size:13.5px}
-@media(min-width:700px){.wrap{max-width:660px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(min-width:700px){.wrap{max-width:660px}.tiles{grid-template-columns:repeat(4,1fr);gap:10px}.tile .code{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -106,20 +110,18 @@ h1{margin:6px 0 4px;font-size:22px;font-weight:700;line-height:1.4}
       <div class="t"><b>صورتك</b><span id="qcount">—</span></div>
       <button type="button" class="again" id="again">صورة تانية</button>
     </div>
-    <div class="same" id="same" hidden>
-      <div class="hd">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5L9.6 17 4.5 12"/></svg>
-        <span id="sameTitle">الصورة دي موجودة في المتجر</span>
+    <div class="top" id="top">
+      <div class="top-badge" id="topBadge">
+        <svg id="topTick" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6.5L9.6 17 4.5 12"/></svg>
+        <span id="topTitle">أقرب موديل لصورتك</span>
       </div>
-      <div class="row">
-        <img id="sameImg" alt="" loading="lazy" />
-        <div class="m">
-          <span class="code" id="sameCode">—</span>
-          <div><a class="go" id="sameGo" href="#">افتح الموديل</a></div>
-        </div>
+      <a class="top-shot" id="topLink" href="#"><img id="topImg" alt="" /></a>
+      <div class="top-foot">
+        <span class="code" id="topCode">—</span>
+        <a class="go" id="topGo" href="#">افتح الموديل</a>
       </div>
     </div>
-    <div class="sechead"><b id="secTitle">أقرب الموديلات</b><span id="secSub"></span></div>
+    <div class="sechead" id="sechead"><b id="secTitle">شبهها كمان</b><span id="secSub"></span></div>
     <div class="tiles" id="tiles"></div>
     <button type="button" class="more" id="more" hidden>شوف نتايج أكتر</button>
   </section>
@@ -134,7 +136,7 @@ h1{margin:6px 0 4px;font-size:22px;font-weight:700;line-height:1.4}
   var KEY = 'storePhotoPick';
   var SAME_SCORE = 0.55;   // أقل من كده: الصورة نفسها (مضغوطة أو مقصوصة شوية)
   var EXACT_SCORE = 0.15;  // أقل من كده: نفس الملف بالظبط
-  var PAGE = 8;
+  var PAGE = 13;
   var INDEX_URL = '/photo-hashes.json';
 
   var $ = function (id) { return document.getElementById(id); };
@@ -288,11 +290,7 @@ h1{margin:6px 0 4px;font-size:22px;font-weight:700;line-height:1.4}
     var code = document.createElement('span');
     code.className = 'code';
     code.textContent = r.id.replace(/^mos-/, 'MOS').toUpperCase();
-    var near = document.createElement('span');
-    near.className = 'near';
-    near.textContent = r.score < 0.7 ? 'قريب جدًا' : r.score < 1.0 ? 'قريب' : '';
     foot.appendChild(code);
-    foot.appendChild(near);
     a.appendChild(shot);
     a.appendChild(foot);
     return a;
@@ -304,25 +302,32 @@ h1{margin:6px 0 4px;font-size:22px;font-weight:700;line-height:1.4}
     $('qthumb').src = state.thumb;
     $('qcount').textContent = all.length ? (all.length === 1 ? 'موديل واحد قريب من صورتك' : all.length + ' موديل قريب من صورتك') : 'مفيش موديل قريب قوي';
 
-    var same = $('same');
-    if (top && top.score <= SAME_SCORE) {
-      same.hidden = false;
-      $('sameImg').src = top.img;
-      $('sameCode').textContent = top.id.replace(/^mos-/, 'MOS').toUpperCase();
-      $('sameGo').href = '/product/' + top.id + '/';
-      $('sameTitle').textContent = top.score <= EXACT_SCORE ? 'الصورة دي موجودة في المتجر بالظبط' : 'الصورة دي قريبة جدًا من موديل موجود';
+    // الصورة المطابقة (أو أقرب موديل) كبيرة وواضحة فوق
+    var card = $('top');
+    if (top) {
+      card.hidden = false;
+      card.className = 'top' + (top.score <= SAME_SCORE ? ' match' : '');
+      $('topImg').src = top.img;
+      $('topCode').textContent = top.id.replace(/^mos-/, 'MOS').toUpperCase();
+      $('topLink').href = '/product/' + top.id + '/';
+      $('topGo').href = '/product/' + top.id + '/';
+      $('topTitle').textContent = top.score <= EXACT_SCORE
+        ? 'الصورة دي موجودة في المتجر بالظبط'
+        : top.score <= SAME_SCORE
+          ? 'الصورة دي قريبة جدًا من موديل موجود'
+          : 'أقرب موديل لصورتك';
+      $('topTick').style.display = top.score <= SAME_SCORE ? '' : 'none';
       $('secTitle').textContent = 'شبهها كمان';
     } else {
-      same.hidden = true;
-      $('secTitle').textContent = 'أقرب الموديلات';
+      card.hidden = true;
     }
 
+    // الباقي: صور صغيرة
     var tiles = $('tiles');
     tiles.innerHTML = '';
-    var start = same.hidden ? 0 : 1;
     var end = Math.min(all.length, state.shown);
-    for (var i = start; i < end; i++) tiles.appendChild(showTile(all[i]));
-    if (same.hidden && !all.length) {
+    for (var i = 1; i < end; i++) tiles.appendChild(showTile(all[i]));
+    if (!all.length) {
       var e = document.createElement('div');
       e.className = 'empty';
       e.textContent = 'مفيش نتايج، جرّبي صورة تانية.';
@@ -330,6 +335,7 @@ h1{margin:6px 0 4px;font-size:22px;font-weight:700;line-height:1.4}
     }
     $('secSub').textContent = all.length > end ? 'باقي ' + (all.length - end) + ' موديل' : '';
     $('more').hidden = all.length <= end;
+    $('sechead').hidden = all.length <= 1;
   }
 
   function fail(msg) {
@@ -337,7 +343,7 @@ h1{margin:6px 0 4px;font-size:22px;font-weight:700;line-height:1.4}
     intro.hidden = true;
     result.hidden = false;
     $('tiles').innerHTML = '';
-    $('same').hidden = true;
+    $('top').hidden = true;
     $('more').hidden = true;
     var e = document.createElement('div');
     e.className = 'empty';
