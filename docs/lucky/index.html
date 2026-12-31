@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>عجلة الحظ | موبيليات المصطفى</title>
+<meta name="description" content="دور عجلة الحظ واكسب خصم ٢٠٪ أو خصم ٥٪ على أثاث موبيليات المصطفى. لفة كل يوم." />
+<meta name="theme-color" content="#0b1626" />
+<link rel="canonical" href="https://elmostafa-furniture.pages.dev/lucky/" />
+<link rel="icon" href="https://elmostafa-furniture.pages.dev/icon-192.png" sizes="192x192" type="image/png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="موبيليات المصطفى" />
+<meta property="og:title" content="عجلة الحظ | موبيليات المصطفى" />
+<meta property="og:description" content="دور العجلة واكسب خصم ٢٠٪ أو ٥٪ على أثاث موبيليات المصطفى. لفة كل يوم." />
+<meta property="og:image" content="https://elmostafa-furniture.pages.dev/lucky/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://elmostafa-furniture.pages.dev/lucky/" />
+<meta property="og:locale" content="ar_EG" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#0b1626;--navy2:#12233d;--navy3:#1b3150;--gold:#e8c469;--gold2:#b8892b;
+  --cream:#f8f1e1;--red:#5e2130;--wa:#25d366;
+}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  min-height:100svh;background:
+    radial-gradient(120% 60% at 50% 0%,rgba(232,196,105,.18),transparent 60%),
+    radial-gradient(80% 50% at 50% 100%,rgba(232,196,105,.08),transparent 70%),
+    var(--navy);
+  color:var(--cream);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;
+  display:flex;justify-content:center;overflow-x:hidden
+}
+.wrap{width:100%;max-width:520px;padding:14px 14px 26px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.top{text-align:center;line-height:1.25}
+.top .ny{font-size:13px;color:var(--gold);opacity:.9;letter-spacing:0}
+.top h1{margin:4px 0 2px;font-size:30px;color:var(--gold);text-shadow:0 2px 14px rgba(232,196,105,.35)}
+.top p{margin:0;font-size:13.5px;opacity:.8}
+.stage{position:relative;width:100%;display:flex;justify-content:center;margin-top:2px}
+.wheelbox{position:relative;width:100%;max-width:370px;aspect-ratio:1/1}
+.wheelbox #wheelSvg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}
+#wheelSvg{transform:rotate(-54deg);transform-origin:50% 50%;will-change:transform}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:38px;height:48px;z-index:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:21%;aspect-ratio:1/1;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#fff6dc,#e8c469 45%,#9d7122 100%);
+  border:3px solid #0b1626;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.5);display:grid;place-items:center}
+.hub span{font-size:15px;font-weight:800;color:#2a1c05}
+.btn{
+  border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:19px;color:#2a1c05;
+  background:linear-gradient(180deg,#f6dc95,#e8c469 45%,#c79a3c);padding:15px 46px;border-radius:999px;
+  box-shadow:0 8px 0 #8a6420,0 12px 26px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s
+}
+.btn:active{transform:translateY(3px);box-shadow:0 4px 0 #8a6420,0 8px 18px rgba(0,0,0,.45)}
+.btn:disabled{filter:grayscale(.35) brightness(.85);cursor:default}
+.hint{font-size:12.5px;opacity:.65;text-align:center;margin:0}
+.brand{
+  width:100%;margin-top:6px;background:rgba(255,255,255,.045);border:1px solid rgba(232,196,105,.35);
+  border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px
+}
+.brand img{width:58px;height:auto;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.brand .info{min-width:0;font-size:12px;line-height:1.5}
+.brand b{display:block;font-size:13.5px;color:var(--gold);margin-bottom:1px}
+.brand a{color:var(--cream);text-decoration:none;font-weight:700;direction:ltr;display:inline-block}
+.brand .addr{opacity:.75}
+.modal{position:fixed;inset:0;background:rgba(6,12,22,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.hidden{display:none}
+.card{
+  width:100%;max-width:360px;background:linear-gradient(180deg,#16283f,#0d1a2b);border:1px solid rgba(232,196,105,.55);
+  border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:pop .35s ease-out
+}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.card .kicker{font-size:13px;color:var(--gold);margin:0 0 4px}
+.card .prize{font-size:34px;font-weight:900;margin:2px 0 8px;color:var(--gold);text-shadow:0 3px 16px rgba(232,196,105,.35)}
+.card .msg{font-size:14px;line-height:1.6;margin:0 0 10px;opacity:.92}
+.code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;font-size:21px;font-weight:800;
+  color:#2a1c05;background:linear-gradient(180deg,#f7e2a6,#e2b95c);padding:9px 18px;border-radius:12px;margin:2px 0 10px;border:2px dashed #8a6420}
+.card .small{font-size:11.5px;opacity:.7;line-height:1.5;margin:8px 0 0}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--wa);color:#06240f;
+  font-weight:800;font-size:15.5px;padding:13px 16px;border-radius:14px;margin-top:4px}
+.wa svg{width:20px;height:20px;fill:#06240f}
+.fb{display:block;margin-top:10px;font-size:12.5px;color:var(--gold);text-decoration:none}
+.card .brand2{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(232,196,105,.25);font-size:11px;opacity:.85}
+.card .brand2 img{width:34px}
+@media (max-height:700px){.top h1{font-size:25px}.wheelbox{max-width:300px}.btn{padding:12px 38px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="ny">كل سنة وأنت طيب</div>
+    <h1>عجلة الحظ</h1>
+    <p>دور العجلة واكسب خصم على أثاث بيتك</p>
+  </div>
+
+  <div class="stage">
+    <div class="wheelbox">
+      <svg id="wheelSvg" viewBox="0 0 600 600" aria-label="عجلة الحظ">
+        <circle cx="300" cy="300" r="288" fill="#0d1a2b" stroke="#e8c469" stroke-width="6"/>
+        <g id="wheel"></g>
+        <circle cx="300" cy="300" r="34" fill="#0b1626" stroke="#e8c469" stroke-width="3"/>
+      </svg>
+      <svg class="pointer" viewBox="0 0 34 44" aria-hidden="true">
+        <path d="M17 43 L2 12 A17 17 0 1 1 32 12 Z" fill="#e8c469" stroke="#0b1626" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="17" cy="13" r="4.5" fill="#0b1626"/>
+      </svg>
+      <div class="hub"><span>حظ</span></div>
+    </div>
+  </div>
+
+  <button id="spin" class="btn">دور العجلة</button>
+  <p id="hint" class="hint">لفة واحدة كل يوم</p>
+
+  <div class="brand">
+    <img src="https://elmostafa-furniture.pages.dev/photos/logo.webp" alt="موبيليات المصطفى" />
+    <div class="info">
+      <b>موبيليات المصطفى</b>
+      <a href="https://wa.me/201099146879" target="_blank" rel="noopener">واتساب: 01099146879</a>
+      <div class="addr">المصنع: المنطقة الصناعية، المنيا الجديدة</div>
+      <div class="addr">الورشة: المطاهرة القبلية، أبو قرقاص</div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="card">
+    <p class="kicker" id="kicker">مبروك!</p>
+    <div class="prize" id="prize">خصم ٢٠٪</div>
+    <div id="codeWrap"><div class="code" id="code">M20-0000</div></div>
+    <p class="msg" id="msg"></p>
+    <a class="wa" id="waLink" href="https://wa.me/201099146879" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4s-.5-1.3-.7-1.7-.3-.4-.5-.4h-.4a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 1.9 4.5 4.5 0 0 0 1 2.4 10.2 10.2 0 0 0 4 3.5c1.4.6 2 .6 2.6.5a2.3 2.3 0 0 0 1.5-1.1 1.9 1.9 0 0 0 .1-1.1c0-.1-.2-.2-.3-.3z"/></svg>
+      <span id="waText">ابعته على واتساب</span>
+    </a>
+    <a class="fb" href="https://www.facebook.com/100064191845307/" target="_blank" rel="noopener">تابعنا على الفيس كل يوم لعبة جديدة</a>
+    <div class="brand2">
+      <img src="https://elmostafa-furniture.pages.dev/photos/logo.webp" alt="موبيليات المصطفى" />
+      <span>موبيليات المصطفى · 01099146879</span>
+    </div>
+    <p class="small" id="smallNote"></p>
+  </div>
+</div>
+<script>
+(function(){
+  var SEGS=[
+    {t:'w20',label:'خصم ٢٠٪',w:10},
+    {t:'room',label:'غرفة نوم',w:0},
+    {t:'try',label:'حاول تاني',w:30},
+    {t:'room',label:'ركنة',w:0},
+    {t:'w5',label:'خصم ٥٪',w:15},
+    {t:'room',label:'سفرة',w:0},
+    {t:'try',label:'حاول تاني',w:30},
+    {t:'room',label:'مطبخ',w:0},
+    {t:'w5',label:'خصم ٥٪',w:15},
+    {t:'room',label:'أنترية',w:0}
+  ];
+  var N=SEGS.length, SEG=360/N, CX=300, CY=300, R=276, TR=176;
+  var NS='http://www.w3.org/2000/svg';
+  var wheelEl=document.getElementById('wheelSvg');
+  var g=document.getElementById('wheel');
+  var btn=document.getElementById('spin');
+  var hint=document.getElementById('hint');
+  var modal=document.getElementById('modal');
+  var card=modal.querySelector('.card');
+
+  function pt(a,r){var rad=(a-90)*Math.PI/180;return [CX+r*Math.cos(rad),CY+r*Math.sin(rad)];}
+
+  wheelEl.insertAdjacentHTML('afterbegin',
+    '<defs>'+
+    '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d78e"/><stop offset="1" stop-color="#c99b34"/></linearGradient>'+
+    '<linearGradient id="goldStrong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bf"/><stop offset="1" stop-color="#e0b34a"/></linearGradient>'+
+    '</defs>');
+
+  SEGS.forEach(function(s,i){
+    var a0=i*SEG, a1=a0+SEG, p0=pt(a0,R), p1=pt(a1,R);
+    var path=document.createElementNS(NS,'path');
+    path.setAttribute('d','M'+CX+' '+CY+' L'+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+
+      ' A'+R+' '+R+' 0 0 1 '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+' Z');
+    var fill = s.t==='w20' ? 'url(#goldStrong)' : s.t==='w5' ? 'url(#gold)' :
+               s.t==='try' ? '#5e2130' : (i%2===0 ? '#16283f' : '#1e3555');
+    path.setAttribute('fill',fill);
+    path.setAttribute('stroke','rgba(11,22,38,.9)');
+    path.setAttribute('stroke-width','2');
+    g.appendChild(path);
+
+    var c=a0+SEG/2, tp=pt(c,TR);
+    var tx=document.createElementNS(NS,'text');
+    tx.setAttribute('x',tp[0].toFixed(1));
+    tx.setAttribute('y',tp[1].toFixed(1));
+    tx.setAttribute('text-anchor','middle');
+    tx.setAttribute('dominant-baseline','central');
+    tx.setAttribute('font-size', s.t==='w20'?27:(s.t==='w5'?24:20));
+    tx.setAttribute('font-weight','800');
+    tx.setAttribute('font-family','"Segoe UI",Tahoma,sans-serif');
+    tx.setAttribute('fill', s.t==='try' ? '#ffe9c9' : (s.t==='room' ? '#d7e6fa' : '#2a1c05'));
+    tx.setAttribute('stroke','#0b1626');tx.setAttribute('stroke-width','3');tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke-linejoin','round');
+
+    tx.setAttribute('transform','rotate('+((c>90&&c<270)?-90:90)+' '+tp[0].toFixed(1)+' '+tp[1].toFixed(1)+')');
+    tx.textContent=s.label;
+    g.appendChild(tx);
+  });
+
+  var KEY='ml_lucky_v1';
+  function day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.day===day())return s;}catch(e){}return null;}
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  function pick(){
+    var total=0,i;for(i=0;i<N;i++)total+=SEGS[i].w;
+    var r=Math.random()*total;
+    for(i=0;i<N;i++){if(SEGS[i].w<=0)continue;r-=SEGS[i].w;if(r<=0)return i;}
+    return 2;
+  }
+  function rnd(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='',i;for(i=0;i<4;i++)s+=A.charAt(Math.floor(Math.random()*A.length));return s;}
+
+  var rot=-54, spinning=false;
+
+  function wa(text){return 'https://wa.me/201099146879?text='+encodeURIComponent(text);}
+
+  function show(o){
+    var win = o.type!=='try';
+    document.getElementById('kicker').textContent = win ? 'مبروك! كسبت' : 'معلش';
+    document.getElementById('prize').textContent = win ? o.label : 'حاول تاني';
+    document.getElementById('codeWrap').style.display = win ? '' : 'none';
+    document.getElementById('code').textContent = o.code||'';
+    document.getElementById('msg').textContent = win
+      ? 'ابعت الكود ده على واتساب، وهنحسب لك الخصم على طلبك.'
+      : 'المرة الجاية حظك يكون أحسن. تقدر تدور تاني بكرة.';
+    document.getElementById('waText').textContent = win ? 'ابعته على واتساب' : 'كلمنا على واتساب';
+    document.getElementById('waLink').href = win
+      ? wa('السلام عليكم، كسبت في عجلة الحظ كود '+o.code+' ('+o.label+') وعايز أستخدمه في موبيليات المصطفى.')
+      : wa('السلام عليكم، عايز أعرف عروض موبيليات المصطفى.');
+    document.getElementById('smallNote').textContent = win
+      ? 'الكود لمرة واحدة، ولفة واحدة كل يوم.'
+      : 'لفة واحدة كل يوم.';
+    modal.classList.remove('hidden');
+  }
+
+  var x=document.createElement('button');
+  x.textContent='×';
+  x.setAttribute('aria-label','إغلاق');
+  x.style.cssText='position:absolute;top:8px;left:10px;background:none;border:0;color:#e8c469;font-size:24px;line-height:1;cursor:pointer;padding:4px';
+  card.style.position='relative';
+  x.addEventListener('click',function(){modal.classList.add('hidden');});
+  card.appendChild(x);
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.add('hidden');});
+
+  function spin(){
+    if(spinning)return;
+    var st=load();
+    if(st){show(st);return;}
+    spinning=true;btn.disabled=true;hint.textContent='العجلة بتلف…';
+    var idx=pick(), c=idx*SEG+SEG/2, jitter=(Math.random()*2-1)*11;
+    var target=((-(c+jitter))%360+360)%360;
+    var cur=((rot%360)+360)%360;
+    var delta=target-cur; if(delta<0)delta+=360;
+    rot+=360*6+delta;
+    wheelEl.style.transition='transform 4.6s cubic-bezier(.12,.72,.05,1)';
+    wheelEl.style.transform='rotate('+rot+'deg)';
+    if(navigator.vibrate)navigator.vibrate([12,70,12,70,12]);
+    setTimeout(function(){
+      var s=SEGS[idx], o={day:day(),type:s.t,label:s.label};
+      if(s.t!=='try')o.code=(s.t==='w20'?'M20-':'M5-')+rnd();
+      save(o);show(o);spinning=false;
+      btn.textContent='شوف نتيجتك';
+      hint.textContent='لفة واحدة كل يوم، تعال بكرة';
+    },4700);
+  }
+
+  var saved=load();
+  if(saved){btn.textContent='شوف نتيجتك';hint.textContent='انت لعبت النهاردة، تقدر تدور تاني بكرة';}
+  btn.addEventListener('click',spin);
+})();
+</script>
+</body>
+</html>
