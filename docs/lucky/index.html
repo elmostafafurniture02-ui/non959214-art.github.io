@@ -26,7 +26,7 @@
 }
 html,body{margin:0;padding:0;overflow-x:hidden}
 body{
-  min-height:100svh;background:
+  min-height:100vh;min-height:100svh;background:
     radial-gradient(120% 60% at 50% 0%,rgba(232,196,105,.18),transparent 60%),
     radial-gradient(80% 50% at 50% 100%,rgba(232,196,105,.08),transparent 70%),
     var(--navy);
@@ -39,18 +39,17 @@ body{
 .top h1{margin:4px 0 2px;font-size:30px;color:var(--gold);text-shadow:0 2px 14px rgba(232,196,105,.35)}
 .top p{margin:0;font-size:13.5px;opacity:.8}
 .stage{position:relative;width:100%;display:flex;justify-content:center;margin-top:2px}
-.wheelbox{position:relative;width:100%;max-width:370px;aspect-ratio:1/1}
-.wheelbox #wheelSvg{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}
-#wheelSvg{transform:rotate(-54deg);transform-origin:50% 50%;will-change:transform}
+.wheelbox{position:relative;width:100%;max-width:370px}
+.wheelbox #wheelSvg{width:100%;height:auto;display:block}
 .pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:38px;height:48px;z-index:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
-.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:21%;aspect-ratio:1/1;border-radius:50%;z-index:2;
+.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;z-index:2;
   background:radial-gradient(circle at 35% 30%,#fff6dc,#e8c469 45%,#9d7122 100%);
   border:3px solid #0b1626;box-shadow:0 0 0 2px var(--gold),0 6px 16px rgba(0,0,0,.5);display:grid;place-items:center}
 .hub span{font-size:15px;font-weight:800;color:#2a1c05}
 .btn{
   border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:19px;color:#2a1c05;
   background:linear-gradient(180deg,#f6dc95,#e8c469 45%,#c79a3c);padding:15px 46px;border-radius:999px;
-  box-shadow:0 8px 0 #8a6420,0 12px 26px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s
+  box-shadow:0 8px 0 #8a6420,0 12px 26px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s;touch-action:manipulation;user-select:none;-webkit-user-select:none
 }
 .btn:active{transform:translateY(3px);box-shadow:0 4px 0 #8a6420,0 8px 18px rgba(0,0,0,.45)}
 .btn:disabled{filter:grayscale(.35) brightness(.85);cursor:default}
@@ -64,7 +63,7 @@ body{
 .brand b{display:block;font-size:13.5px;color:var(--gold);margin-bottom:1px}
 .brand a{color:var(--cream);text-decoration:none;font-weight:700;direction:ltr;display:inline-block}
 .brand .addr{opacity:.75}
-.modal{position:fixed;inset:0;background:rgba(6,12,22,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(6,12,22,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 .modal.hidden{display:none}
 .card{
   width:100%;max-width:360px;background:linear-gradient(180deg,#16283f,#0d1a2b);border:1px solid rgba(232,196,105,.55);
@@ -109,7 +108,7 @@ body{
     </div>
   </div>
 
-  <button id="spin" class="btn">دور العجلة</button>
+  <button id="spin" class="btn">دور العجله وشوف حظك</button>
   <p id="hint" class="hint">لفة واحدة كل يوم</p>
 
   <div class="brand">
@@ -143,6 +142,11 @@ body{
 </div>
 <script>
 (function(){
+  var doc=document;
+  var btn=doc.getElementById('spin'), hint=doc.getElementById('hint'), modal=doc.getElementById('modal');
+  var wheelSvg=doc.getElementById('wheelSvg'), g=doc.getElementById('wheel');
+  var card=modal?modal.querySelector('.card'):null;
+
   var SEGS=[
     {t:'w20',label:'خصم ٢٠٪',w:10},
     {t:'room',label:'غرفة نوم',w:0},
@@ -155,121 +159,147 @@ body{
     {t:'w5',label:'خصم ٥٪',w:15},
     {t:'room',label:'أنترية',w:0}
   ];
-  var N=SEGS.length, SEG=360/N, CX=300, CY=300, R=276, TR=176;
-  var NS='http://www.w3.org/2000/svg';
-  var wheelEl=document.getElementById('wheelSvg');
-  var g=document.getElementById('wheel');
-  var btn=document.getElementById('spin');
-  var hint=document.getElementById('hint');
-  var modal=document.getElementById('modal');
-  var card=modal.querySelector('.card');
+  var N=SEGS.length, SEG=360/N, CX=300, CY=300, R=276, TR=176, NS='http://www.w3.org/2000/svg';
+  var rot=-54, spinning=false, KEY='ml_lucky_v1';
+  var raf=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){return setTimeout(function(){f(new Date().getTime());},16);};
 
-  function pt(a,r){var rad=(a-90)*Math.PI/180;return [CX+r*Math.cos(rad),CY+r*Math.sin(rad)];}
-
-  wheelEl.insertAdjacentHTML('afterbegin',
-    '<defs>'+
-    '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d78e"/><stop offset="1" stop-color="#c99b34"/></linearGradient>'+
-    '<linearGradient id="goldStrong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bf"/><stop offset="1" stop-color="#e0b34a"/></linearGradient>'+
-    '</defs>');
-
-  SEGS.forEach(function(s,i){
-    var a0=i*SEG, a1=a0+SEG, p0=pt(a0,R), p1=pt(a1,R);
-    var path=document.createElementNS(NS,'path');
-    path.setAttribute('d','M'+CX+' '+CY+' L'+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+
-      ' A'+R+' '+R+' 0 0 1 '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+' Z');
-    var fill = s.t==='w20' ? 'url(#goldStrong)' : s.t==='w5' ? 'url(#gold)' :
-               s.t==='try' ? '#5e2130' : (i%2===0 ? '#16283f' : '#1e3555');
-    path.setAttribute('fill',fill);
-    path.setAttribute('stroke','rgba(11,22,38,.9)');
-    path.setAttribute('stroke-width','2');
-    g.appendChild(path);
-
-    var c=a0+SEG/2, tp=pt(c,TR);
-    var tx=document.createElementNS(NS,'text');
-    tx.setAttribute('x',tp[0].toFixed(1));
-    tx.setAttribute('y',tp[1].toFixed(1));
-    tx.setAttribute('text-anchor','middle');
-    tx.setAttribute('dominant-baseline','central');
-    tx.setAttribute('font-size', s.t==='w20'?27:(s.t==='w5'?24:20));
-    tx.setAttribute('font-weight','800');
-    tx.setAttribute('font-family','"Segoe UI",Tahoma,sans-serif');
-    tx.setAttribute('fill', s.t==='try' ? '#ffe9c9' : (s.t==='room' ? '#d7e6fa' : '#2a1c05'));
-    tx.setAttribute('stroke','#0b1626');tx.setAttribute('stroke-width','3');tx.setAttribute('paint-order','stroke');tx.setAttribute('stroke-linejoin','round');
-
-    tx.setAttribute('transform','rotate('+((c>90&&c<270)?-90:90)+' '+tp[0].toFixed(1)+' '+tp[1].toFixed(1)+')');
-    tx.textContent=s.label;
-    g.appendChild(tx);
-  });
-
-  var KEY='ml_lucky_v1';
   function day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
   function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.day===day())return s;}catch(e){}return null;}
   function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-  function pick(){
-    var total=0,i;for(i=0;i<N;i++)total+=SEGS[i].w;
-    var r=Math.random()*total;
-    for(i=0;i<N;i++){if(SEGS[i].w<=0)continue;r-=SEGS[i].w;if(r<=0)return i;}
-    return 2;
-  }
+  function pick(){var total=0,i;for(i=0;i<N;i++)total+=SEGS[i].w;var r=Math.random()*total;
+    for(i=0;i<N;i++){if(SEGS[i].w<=0)continue;r-=SEGS[i].w;if(r<=0)return i;}return 2;}
   function rnd(){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='',i;for(i=0;i<4;i++)s+=A.charAt(Math.floor(Math.random()*A.length));return s;}
+  function setRot(a){try{g.setAttribute('transform','rotate('+a+' 300 300)');}catch(e){}}
+  function wa(t){return 'https://wa.me/201099146879?text='+encodeURIComponent(t);}
 
-  var rot=-54, spinning=false;
+  function el(name,attrs,text){
+    var n=doc.createElementNS(NS,name),k;
+    for(k in attrs){if(attrs.hasOwnProperty(k))n.setAttribute(k,attrs[k]);}
+    if(text!=null)n.textContent=text;
+    return n;
+  }
 
-  function wa(text){return 'https://wa.me/201099146879?text='+encodeURIComponent(text);}
+  function build(){
+    var defs=el('defs',{});
+    var lg1=el('linearGradient',{id:'gold',x1:'0',y1:'0',x2:'0',y2:'1'});
+    lg1.appendChild(el('stop',{offset:'0','stop-color':'#f3d78e'}));
+    lg1.appendChild(el('stop',{offset:'1','stop-color':'#c99b34'}));
+    var lg2=el('linearGradient',{id:'goldStrong',x1:'0',y1:'0',x2:'0',y2:'1'});
+    lg2.appendChild(el('stop',{offset:'0','stop-color':'#fff0bf'}));
+    lg2.appendChild(el('stop',{offset:'1','stop-color':'#e0b34a'}));
+    defs.appendChild(lg1);defs.appendChild(lg2);
+    wheelSvg.insertBefore(defs,wheelSvg.firstChild);
+
+    for(var i=0;i<N;i++){
+      var s=SEGS[i], a0=i*SEG, a1=a0+SEG;
+      var r0=(a0-90)*Math.PI/180, r1=(a1-90)*Math.PI/180;
+      var x0=(CX+R*Math.cos(r0)).toFixed(2), y0=(CY+R*Math.sin(r0)).toFixed(2);
+      var x1=(CX+R*Math.cos(r1)).toFixed(2), y1=(CY+R*Math.sin(r1)).toFixed(2);
+      var fill = s.t==='w20' ? 'url(#goldStrong)' : s.t==='w5' ? 'url(#gold)' :
+                 s.t==='try' ? '#5e2130' : (i%2===0 ? '#16283f' : '#1e3555');
+      g.appendChild(el('path',{d:'M'+CX+' '+CY+' L'+x0+' '+y0+' A'+R+' '+R+' 0 0 1 '+x1+' '+y1+' Z',
+        fill:fill,stroke:'rgba(11,22,38,.9)','stroke-width':'2'}));
+      var c=a0+SEG/2, rc=(c-90)*Math.PI/180;
+      var tx=(CX+TR*Math.cos(rc)).toFixed(1), ty=(CY+TR*Math.sin(rc)).toFixed(1);
+      g.appendChild(el('text',{
+        x:tx,y:ty,'text-anchor':'middle','dominant-baseline':'central',
+        'font-size':(s.t==='w20'?27:(s.t==='w5'?24:20)),'font-weight':'800',
+        'font-family':'"Segoe UI",Tahoma,sans-serif',
+        fill:(s.t==='try'?'#ffe9c9':(s.t==='room'?'#d7e6fa':'#2a1c05')),
+        stroke:'#0b1626','stroke-width':'3','paint-order':'stroke','stroke-linejoin':'round',
+        transform:'rotate('+((c>90&&c<270)?-90:90)+' '+tx+' '+ty+')'
+      },s.label));
+    }
+  }
 
   function show(o){
-    var win = o.type!=='try';
-    document.getElementById('kicker').textContent = win ? 'مبروك! كسبت' : 'معلش';
-    document.getElementById('prize').textContent = win ? o.label : 'حاول تاني';
-    document.getElementById('codeWrap').style.display = win ? '' : 'none';
-    document.getElementById('code').textContent = o.code||'';
-    document.getElementById('msg').textContent = win
-      ? 'ابعت الكود ده على واتساب، وهنحسب لك الخصم على طلبك.'
-      : 'المرة الجاية حظك يكون أحسن. تقدر تدور تاني بكرة.';
-    document.getElementById('waText').textContent = win ? 'ابعته على واتساب' : 'كلمنا على واتساب';
-    document.getElementById('waLink').href = win
-      ? wa('السلام عليكم، كسبت في عجلة الحظ كود '+o.code+' ('+o.label+') وعايز أستخدمه في موبيليات المصطفى.')
-      : wa('السلام عليكم، عايز أعرف عروض موبيليات المصطفى.');
-    document.getElementById('smallNote').textContent = win
-      ? 'الكود لمرة واحدة، ولفة واحدة كل يوم.'
-      : 'لفة واحدة كل يوم.';
-    modal.classList.remove('hidden');
+    try{
+      var win = o.type!=='try';
+      doc.getElementById('kicker').textContent = win ? 'مبروك! كسبت' : 'معلش';
+      doc.getElementById('prize').textContent = win ? o.label : 'حاول تاني';
+      doc.getElementById('codeWrap').style.display = win ? '' : 'none';
+      doc.getElementById('code').textContent = o.code||'';
+      doc.getElementById('msg').textContent = win
+        ? 'ابعت الكود ده على واتساب، وهنحسب لك الخصم على طلبك.'
+        : 'المرة الجاية حظك يكون أحسن. تقدر تدور تاني بكرة.';
+      doc.getElementById('waText').textContent = win ? 'ابعته على واتساب' : 'كلمنا على واتساب';
+      doc.getElementById('waLink').href = win
+        ? wa('السلام عليكم، كسبت في عجلة الحظ كود '+o.code+' ('+o.label+') وعايز أستخدمه في موبيليات المصطفى.')
+        : wa('السلام عليكم، عايز أعرف عروض موبيليات المصطفى.');
+      doc.getElementById('smallNote').textContent = win ? 'الكود لمرة واحدة، ولفة واحدة كل يوم.' : 'لفة واحدة كل يوم.';
+      modal.className='modal';
+    }catch(e){}
   }
 
-  var x=document.createElement('button');
-  x.textContent='×';
-  x.setAttribute('aria-label','إغلاق');
-  x.style.cssText='position:absolute;top:8px;left:10px;background:none;border:0;color:#e8c469;font-size:24px;line-height:1;cursor:pointer;padding:4px';
-  card.style.position='relative';
-  x.addEventListener('click',function(){modal.classList.add('hidden');});
-  card.appendChild(x);
-  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.add('hidden');});
+  function complete(idx,to){
+    var s=SEGS[idx], o={day:day(),type:s.t,label:s.label};
+    if(s.t!=='try')o.code=(s.t==='w20'?'M20-':'M5-')+rnd();
+    save(o);setRot(to);show(o);
+    spinning=false;finished=false;
+    try{btn.disabled=false;btn.textContent='شوف نتيجتك';hint.textContent='لفة واحدة كل يوم، تعال بكرة';}catch(e){}
+  }
 
   function spin(){
     if(spinning)return;
     var st=load();
     if(st){show(st);return;}
-    spinning=true;btn.disabled=true;hint.textContent='العجلة بتلف…';
-    var idx=pick(), c=idx*SEG+SEG/2, jitter=(Math.random()*2-1)*11;
+    spinning=true;
+    var idx=2;
+    try{btn.disabled=true;}catch(e){}
+    hint.textContent='العجلة بتلف…';
+    try{ if(navigator.vibrate)navigator.vibrate([12,70,12,70,12]); }catch(e){}
+    idx=pick();
+    var c=idx*SEG+SEG/2, jitter=(Math.random()*2-1)*11;
     var target=((-(c+jitter))%360+360)%360;
-    var cur=((rot%360)+360)%360;
-    var delta=target-cur; if(delta<0)delta+=360;
-    rot+=360*6+delta;
-    wheelEl.style.transition='transform 4.6s cubic-bezier(.12,.72,.05,1)';
-    wheelEl.style.transform='rotate('+rot+'deg)';
-    if(navigator.vibrate)navigator.vibrate([12,70,12,70,12]);
-    setTimeout(function(){
-      var s=SEGS[idx], o={day:day(),type:s.t,label:s.label};
-      if(s.t!=='try')o.code=(s.t==='w20'?'M20-':'M5-')+rnd();
-      save(o);show(o);spinning=false;
-      btn.textContent='شوف نتيجتك';
-      hint.textContent='لفة واحدة كل يوم، تعال بكرة';
-    },4700);
+    var cur=((rot%360)+360)%360, delta=target-cur;
+    if(delta<0)delta+=360;
+    var from=rot, to=rot+360*6+delta, dur=4400, t0=0, done=false;
+    rot=to;
+    function finish(){ if(done)return; done=true; complete(idx,to); }
+    function step(ts){
+      try{
+        if(!t0)t0=ts||new Date().getTime();
+        var p=(ts-t0)/dur; if(p>1)p=1; if(p<0)p=0;
+        var e=1-Math.pow(1-p,3);
+        setRot(from+(to-from)*e);
+        if(p<1){raf(step);} else {finish();}
+      }catch(e){finish();}
+    }
+    raf(step);
+    setTimeout(finish,dur+700);
   }
 
-  var saved=load();
-  if(saved){btn.textContent='شوف نتيجتك';hint.textContent='انت لعبت النهاردة، تقدر تدور تاني بكرة';}
-  btn.addEventListener('click',spin);
+  function onTap(e){
+    try{ if(e&&e.preventDefault)e.preventDefault(); }catch(err){}
+    spin();
+  }
+
+  // 1) الزرار يتوصّل الأول قبل أي حاجة تانية
+  try{
+    btn.addEventListener('click',onTap,false);
+    btn.addEventListener('touchend',function(e){},false);
+  }catch(e){ btn.onclick=onTap; }
+
+  // 2) بناء العجلة
+  try{ setRot(rot); build(); }catch(e){}
+
+  // 3) شاشة النتيجة: قفل ومتابعة
+  try{
+    var x=doc.createElement('button');
+    x.textContent='×';
+    x.setAttribute('aria-label','إغلاق');
+    x.style.cssText='position:absolute;top:8px;left:10px;background:none;border:0;color:#e8c469;font-size:24px;line-height:1;cursor:pointer;padding:4px';
+    card.style.position='relative';
+    x.addEventListener('click',function(){modal.className='modal hidden';},false);
+    card.appendChild(x);
+    modal.addEventListener('click',function(e){if(e.target===modal)modal.className='modal hidden';},false);
+  }catch(e){}
+
+  // 4) لو لعب النهاردة، الزرار يعرض نتيجته
+  try{
+    var saved=load();
+    if(saved){btn.textContent='شوف نتيجتك';hint.textContent='انت لعبت النهاردة، تقدر تدور تاني بكرة';}
+  }catch(e){}
 })();
 </script>
 </body>
