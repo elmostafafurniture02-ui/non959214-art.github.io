@@ -69,6 +69,13 @@
       "image": "/photos/decor/o01.jpg",
       "count": 0,
       "autoImage": "auto"
+    },
+    {
+      "id": "731",
+      "name": "سفرة أطفال",
+      "image": "/photos/dining/mos-2144.jpg",
+      "count": 0,
+      "autoImage": "auto"
     }
   ]
 }
